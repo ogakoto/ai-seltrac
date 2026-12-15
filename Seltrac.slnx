@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Seltrac.Guideway/Seltrac.Guideway.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Seltrac.Guideway.Tests/Seltrac.Guideway.Tests.csproj" />
+  </Folder>
+</Solution>
