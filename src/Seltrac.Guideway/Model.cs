@@ -14,6 +14,20 @@ public enum EdgeSense
     Against,
 }
 
+/// <summary>GD0 is increasing chainage. GD1 is decreasing chainage. Both running tracks use the same sense.</summary>
+public enum GuidewayDirection
+{
+    Gd0,
+    Gd1,
+}
+
+/// <summary>Running edges are stored from→to along GD0. A crossover is lateral and does not change GD.</summary>
+public enum EdgeAlignment
+{
+    Gd0,
+    Lateral,
+}
+
 public enum SwitchPosition
 {
     Normal,
@@ -31,7 +45,8 @@ public sealed record Edge(
     double NominalSpeedMps,
     string VirtualBlockId,
     string TrackCircuitId,
-    string AxleCounterSectionId);
+    string AxleCounterSectionId,
+    EdgeAlignment Alignment);
 
 public sealed record Switch(
     string Id,

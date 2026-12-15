@@ -3,7 +3,8 @@ using Seltrac.Guideway;
 namespace Seltrac.Guideway.Ma;
 
 /// <summary>
-/// Deterministic movement-authority scan: train set plus route locks in, authority end and speed profile out.
+/// Deterministic movement-authority scan in one commanded GD.
+/// A crossover may change tracks. It may not reverse the commanded GD.
 /// </summary>
 public static class MovementAuthorityScan
 {
@@ -12,6 +13,11 @@ public static class MovementAuthorityScan
         ArgumentNullException.ThrowIfNull(guideway);
         ArgumentNullException.ThrowIfNull(request);
         var train = RequireSubject(guideway, request);
+        if (train.Facing != request.CommandedGd)
+        {
+            return StopAtFront(train, request.CommandedGd, MaEndReason.WrongDirection);
+        }
+
         var locks = new List<RouteLock>();
         foreach (var route in request.RouteLocks)
         {
@@ -26,20 +32,20 @@ public static class MovementAuthorityScan
             throw new InvalidOperationException($"Multiple route locks for train {train.TrainId}.");
         }
 
-        if (locks.Count == 0 || locks[0].Path.Count == 0)
+        if (locks.Count == 0 || locks[0].EdgeIds.Count == 0)
         {
-            return StopAtFront(train, MaEndReason.NoRoute);
+            return StopAtFront(train, request.CommandedGd, MaEndReason.NoRoute);
         }
 
         var routeLock = locks[0];
-        var match = FindStep(routeLock, train);
-        if (match.Index < 0)
+        var index = FindStep(routeLock, train);
+        if (index < 0)
         {
-            return StopAtFront(train, match.Miss);
+            return StopAtFront(train, request.CommandedGd, MaEndReason.NoRoute);
         }
 
         var sector = guideway.SectorOwning(train.EdgeId);
-        var built = BuildSpans(guideway, sector, routeLock, train, match.Index);
+        var built = BuildSpans(guideway, sector, routeLock, train, index, request.CommandedGd);
         var limit = 0d;
         foreach (var span in built.Spans)
         {
@@ -63,7 +69,7 @@ public static class MovementAuthorityScan
             }
         }
 
-        return Finish(train, built.Spans, limit, reason);
+        return Finish(train, request.CommandedGd, built.Spans, limit, reason);
     }
 
     private static TrainPose RequireSubject(GuidewayGraph guideway, MaScanRequest request)
@@ -71,6 +77,11 @@ public static class MovementAuthorityScan
         if (string.IsNullOrWhiteSpace(request.SubjectTrainId))
         {
             throw new ArgumentException("Subject train id is required.", nameof(request));
+        }
+
+        if (request.CommandedGd is not (GuidewayDirection.Gd0 or GuidewayDirection.Gd1))
+        {
+            throw new ArgumentException("Commanded GD must be GD0 or GD1.", nameof(request));
         }
 
         ArgumentNullException.ThrowIfNull(request.Trains);
@@ -112,12 +123,11 @@ public static class MovementAuthorityScan
                 throw new ArgumentException("Every route lock needs a route id and a train id.", nameof(request));
             }
 
-            ArgumentNullException.ThrowIfNull(route.Path);
+            ArgumentNullException.ThrowIfNull(route.EdgeIds);
             ArgumentNullException.ThrowIfNull(route.SwitchPositions);
-            foreach (var step in route.Path)
+            foreach (var edgeId in route.EdgeIds)
             {
-                ArgumentNullException.ThrowIfNull(step);
-                if (string.IsNullOrWhiteSpace(step.EdgeId))
+                if (string.IsNullOrWhiteSpace(edgeId))
                 {
                     throw new ArgumentException($"Route {route.RouteId} has an empty path step.", nameof(request));
                 }
@@ -162,31 +172,23 @@ public static class MovementAuthorityScan
             throw new ArgumentException($"Train {train.TrainId} length must be positive.");
         }
 
-        if (train.Heading is not (EdgeSense.With or EdgeSense.Against))
+        if (train.Facing is not (GuidewayDirection.Gd0 or GuidewayDirection.Gd1))
         {
-            throw new ArgumentException($"Train {train.TrainId} has an invalid heading.");
+            throw new ArgumentException($"Train {train.TrainId} has an invalid facing.");
         }
     }
 
-    private static StepMatch FindStep(RouteLock route, TrainPose train)
+    private static int FindStep(RouteLock route, TrainPose train)
     {
-        var sawEdge = false;
-        for (var i = 0; i < route.Path.Count; i++)
+        for (var i = 0; i < route.EdgeIds.Count; i++)
         {
-            var step = route.Path[i];
-            if (!string.Equals(step.EdgeId, train.EdgeId, StringComparison.Ordinal))
+            if (string.Equals(route.EdgeIds[i], train.EdgeId, StringComparison.Ordinal))
             {
-                continue;
-            }
-
-            sawEdge = true;
-            if (step.Sense == train.Heading)
-            {
-                return new StepMatch(i, MaEndReason.EndOfLock);
+                return i;
             }
         }
 
-        return new StepMatch(-1, sawEdge ? MaEndReason.WrongDirection : MaEndReason.NoRoute);
+        return -1;
     }
 
     private static SpanBuild BuildSpans(
@@ -194,30 +196,31 @@ public static class MovementAuthorityScan
         Sector sector,
         RouteLock route,
         TrainPose train,
-        int startIndex)
+        int startIndex,
+        GuidewayDirection gd)
     {
         var spans = new List<ForwardSpan>();
         var reason = MaEndReason.EndOfLock;
         Edge? previous = null;
         var previousSense = EdgeSense.With;
 
-        for (var i = startIndex; i < route.Path.Count; i++)
+        for (var i = startIndex; i < route.EdgeIds.Count; i++)
         {
-            var step = route.Path[i];
-            if (!guideway.Edges.TryGetValue(step.EdgeId, out var edge) || !guideway.SectorOwns(sector.Id, step.EdgeId))
+            var edgeId = route.EdgeIds[i];
+            if (!guideway.Edges.TryGetValue(edgeId, out var edge) || !guideway.SectorOwns(sector.Id, edgeId))
             {
                 reason = MaEndReason.SectorBoundary;
                 break;
             }
 
+            if (!TrySense(edge, gd, previous, previousSense, out var sense, out var senseFailure))
+            {
+                reason = senseFailure;
+                break;
+            }
+
             if (previous is not null)
             {
-                if (!Meets(previous, previousSense, edge, step.Sense))
-                {
-                    reason = MaEndReason.PathDiscontinuous;
-                    break;
-                }
-
                 var toeId = ExitNode(previous, previousSense);
                 var sw = guideway.SwitchAtToe(toeId);
                 if (sw is not null)
@@ -234,9 +237,9 @@ public static class MovementAuthorityScan
 
             var entry = previous is null
                 ? train.OffsetM
-                : step.Sense == EdgeSense.With ? 0d : edge.LengthM;
-            var exit = step.Sense == EdgeSense.With ? edge.LengthM : 0d;
-            var travel = step.Sense == EdgeSense.With ? exit - entry : entry - exit;
+                : sense == EdgeSense.With ? 0d : edge.LengthM;
+            var exit = sense == EdgeSense.With ? edge.LengthM : 0d;
+            var travel = sense == EdgeSense.With ? exit - entry : entry - exit;
             if (travel < 0)
             {
                 throw new InvalidOperationException($"Route {route.RouteId} travels against {edge.Id}.");
@@ -244,14 +247,65 @@ public static class MovementAuthorityScan
 
             if (travel > 0)
             {
-                spans.Add(new ForwardSpan(edge, step.Sense, entry, exit, travel, CivilSpeed(guideway, route, edge)));
+                spans.Add(new ForwardSpan(edge, sense, entry, exit, travel, CivilSpeed(guideway, route, edge), gd));
             }
 
             previous = edge;
-            previousSense = step.Sense;
+            previousSense = sense;
         }
 
         return new SpanBuild(spans, reason);
+    }
+
+    private static bool TrySense(
+        Edge edge,
+        GuidewayDirection gd,
+        Edge? previous,
+        EdgeSense previousSense,
+        out EdgeSense sense,
+        out MaEndReason failure)
+    {
+        if (edge.Alignment == EdgeAlignment.Gd0)
+        {
+            sense = gd == GuidewayDirection.Gd0 ? EdgeSense.With : EdgeSense.Against;
+            if (previous is null || Meets(previous, previousSense, edge, sense))
+            {
+                failure = default;
+                return true;
+            }
+
+            var flipped = sense == EdgeSense.With ? EdgeSense.Against : EdgeSense.With;
+            failure = Meets(previous, previousSense, edge, flipped)
+                ? MaEndReason.DirectionReversed
+                : MaEndReason.PathDiscontinuous;
+            return false;
+        }
+
+        if (previous is null)
+        {
+            sense = gd == GuidewayDirection.Gd0 ? EdgeSense.With : EdgeSense.Against;
+            failure = default;
+            return true;
+        }
+
+        var exit = ExitNode(previous, previousSense);
+        if (exit == edge.FromNodeId)
+        {
+            sense = EdgeSense.With;
+            failure = default;
+            return true;
+        }
+
+        if (exit == edge.ToNodeId)
+        {
+            sense = EdgeSense.Against;
+            failure = default;
+            return true;
+        }
+
+        sense = default;
+        failure = MaEndReason.PathDiscontinuous;
+        return false;
     }
 
     private static double CivilSpeed(GuidewayGraph guideway, RouteLock route, Edge edge)
@@ -309,7 +363,7 @@ public static class MovementAuthorityScan
 
     private static (double Lo, double Hi) Occupancy(TrainPose train, Edge edge)
     {
-        if (train.Heading == EdgeSense.With)
+        if (train.Facing == GuidewayDirection.Gd0)
         {
             return (Math.Max(0d, train.OffsetM - train.LengthM), train.OffsetM);
         }
@@ -357,7 +411,12 @@ public static class MovementAuthorityScan
         return span.EntryOffset - hi;
     }
 
-    private static MaScanResult Finish(TrainPose train, List<ForwardSpan> spans, double limit, MaEndReason reason)
+    private static MaScanResult Finish(
+        TrainPose train,
+        GuidewayDirection gd,
+        List<ForwardSpan> spans,
+        double limit,
+        MaEndReason reason)
     {
         var segments = Clip(spans, limit);
         var (edgeId, offset) = PoseAt(train, spans, limit);
@@ -377,7 +436,7 @@ public static class MovementAuthorityScan
             points.Add(new SpeedPoint(limit, 0));
         }
 
-        return new MaScanResult(train.TrainId, end, MaScanConstants.DecelerationMps2, segments, points);
+        return new MaScanResult(train.TrainId, gd, end, MaScanConstants.DecelerationMps2, segments, points);
     }
 
     private static double SpeedAt(List<CivilSegment> segments, double limit, double distance)
@@ -421,7 +480,7 @@ public static class MovementAuthorityScan
             var take = Math.Min(span.Length, limit - cursor);
             if (take > 0)
             {
-                segments.Add(new CivilSegment(cursor, cursor + take, span.CivilSpeedMps, span.Edge.Id));
+                segments.Add(new CivilSegment(cursor, cursor + take, span.CivilSpeedMps, span.Edge.Id, span.Gd));
             }
 
             cursor += span.Length;
@@ -456,10 +515,11 @@ public static class MovementAuthorityScan
         return (train.EdgeId, train.OffsetM);
     }
 
-    private static MaScanResult StopAtFront(TrainPose train, MaEndReason reason)
+    private static MaScanResult StopAtFront(TrainPose train, GuidewayDirection gd, MaEndReason reason)
     {
         return new MaScanResult(
             train.TrainId,
+            gd,
             new MaEnd(train.EdgeId, train.OffsetM, reason, 0),
             MaScanConstants.DecelerationMps2,
             [],
@@ -475,15 +535,14 @@ public static class MovementAuthorityScan
     private static string EntryNode(Edge edge, EdgeSense sense)
         => sense == EdgeSense.With ? edge.FromNodeId : edge.ToNodeId;
 
-    private readonly record struct StepMatch(int Index, MaEndReason Miss);
-
     private readonly record struct ForwardSpan(
         Edge Edge,
         EdgeSense Sense,
         double EntryOffset,
         double ExitOffset,
         double Length,
-        double CivilSpeedMps);
+        double CivilSpeedMps,
+        GuidewayDirection Gd);
 
     private readonly record struct SpanBuild(List<ForwardSpan> Spans, MaEndReason Reason);
 }

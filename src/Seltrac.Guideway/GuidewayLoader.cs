@@ -201,6 +201,8 @@ public static class GuidewayLoader
             crossovers.Add(new Crossover(id, edge.Id, switchIds));
         }
 
+        ValidateAlignment(edges, crossovers, errors);
+
         var platforms = new List<Platform>();
         foreach (var (id, dto) in platformFiles)
         {
@@ -449,6 +451,12 @@ public static class GuidewayLoader
             ok = false;
         }
 
+        if (!TryParseAlignment(dto.Alignment, out var alignment))
+        {
+            errors.Add($"Edge {id} has unknown alignment '{dto.Alignment}'.");
+            ok = false;
+        }
+
         if (!ok)
         {
             return false;
@@ -463,8 +471,54 @@ public static class GuidewayLoader
             dto.NominalSpeedMps,
             dto.VirtualBlockId!,
             dto.TrackCircuitId!,
-            dto.AxleCounterSectionId!);
+            dto.AxleCounterSectionId!,
+            alignment);
         return true;
+    }
+
+    private static void ValidateAlignment(
+        Dictionary<string, Edge> edges,
+        List<Crossover> crossovers,
+        List<string> errors)
+    {
+        var lateral = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var crossover in crossovers)
+        {
+            if (!lateral.Add(crossover.EdgeId))
+            {
+                errors.Add($"Edge {crossover.EdgeId} belongs to more than one crossover.");
+            }
+        }
+
+        foreach (var edge in edges.Values)
+        {
+            var isCrossover = lateral.Contains(edge.Id);
+            if (edge.Alignment == EdgeAlignment.Lateral && !isCrossover)
+            {
+                errors.Add($"Lateral edge {edge.Id} is not a crossover.");
+            }
+
+            if (edge.Alignment == EdgeAlignment.Gd0 && isCrossover)
+            {
+                errors.Add($"Crossover edge {edge.Id} must be lateral so taking it does not reverse GD.");
+            }
+        }
+    }
+
+    private static bool TryParseAlignment(string? alignment, out EdgeAlignment parsed)
+    {
+        switch (alignment)
+        {
+            case "gd0":
+                parsed = EdgeAlignment.Gd0;
+                return true;
+            case "lateral":
+                parsed = EdgeAlignment.Lateral;
+                return true;
+            default:
+                parsed = default;
+                return false;
+        }
     }
 
     private static bool TrySwitch(

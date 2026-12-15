@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "guideway.schema.json",
   "title": "Seltrac logical guideway",
-  "description": "Logical guideway for one or more VCC sectors. Lengths are metres along the rail. Geographic coordinates are not part of this schema.",
+  "description": "Logical guideway for one or more VCC sectors. Lengths are metres along the rail. Running edges point from→to along GD0 (increasing chainage). Crossover edges are lateral and do not change GD. Geographic coordinates are not part of this schema.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -93,12 +93,17 @@
         "nominalSpeedMps",
         "virtualBlockId",
         "trackCircuitId",
-        "axleCounterSectionId"
+        "axleCounterSectionId",
+        "alignment"
       ],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "fromNodeId": { "$ref": "#/$defs/id" },
         "toNodeId": { "$ref": "#/$defs/id" },
+        "alignment": {
+          "enum": ["gd0", "lateral"],
+          "description": "gd0: from→to is increasing chainage, the same sense on every running track. lateral: a crossover; traversing it must not reverse GD."
+        },
         "lengthM": { "type": "number", "exclusiveMinimum": 0 },
         "trackId": { "$ref": "#/$defs/id" },
         "nominalSpeedMps": {
