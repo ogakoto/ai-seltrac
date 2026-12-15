@@ -13,14 +13,6 @@ public sealed class MaScanTests
         yield return ["DN", GuidewayDirection.Gd1];
     }
 
-    public static IEnumerable<object[]> CrossoverCases()
-    {
-        yield return ["XO-HK", GuidewayDirection.Gd0];
-        yield return ["XO-HK", GuidewayDirection.Gd1];
-        yield return ["XO-DIH", GuidewayDirection.Gd0];
-        yield return ["XO-DIH", GuidewayDirection.Gd1];
-    }
-
     [Theory]
     [MemberData(nameof(StraightCases))]
     public void Straight_route_runs_through_each_platform_in_the_commanded_gd(string track, GuidewayDirection gd)
@@ -51,19 +43,93 @@ public sealed class MaScanTests
         Assert.Equal(EdgeAlignment.Gd0, end.Alignment);
     }
 
-    [Theory]
-    [MemberData(nameof(CrossoverCases))]
-    public void Crossover_route_keeps_the_commanded_gd(string crossover, GuidewayDirection gd)
+    public static IEnumerable<object[]> ScissorRoutes()
     {
-        string[] lowToHigh = crossover == "XO-HK"
-            ? ["E-UP-HK-PF", "E-UP-HK-THROAT", "E-XO-HK", "E-DN-MID", "E-DN-DIH-PF"]
-            : ["E-DN-DIH-PF", "E-DN-DIH-THROAT", "E-XO-DIH", "E-UP-DIH-DEP"];
+        yield return new object[]
+        {
+            "XO-HK",
+            GuidewayDirection.Gd0,
+            new[] { "E-UP-HK-PF", "E-UP-HK-THROAT", "E-XO-HK-GD0", "E-DN-MID", "E-DN-DIH-PF" },
+        };
+        yield return new object[]
+        {
+            "XO-HK",
+            GuidewayDirection.Gd1,
+            new[] { "E-DN-DIH-PF", "E-DN-MID", "E-XO-HK-GD1", "E-UP-HK-THROAT", "E-UP-HK-PF" },
+        };
+        yield return new object[]
+        {
+            "XO-DIH",
+            GuidewayDirection.Gd0,
+            new[] { "E-DN-DIH-PF", "E-DN-DIH-THROAT", "E-XO-DIH-GD0", "E-UP-DIH-DEP" },
+        };
+        yield return new object[]
+        {
+            "XO-DIH",
+            GuidewayDirection.Gd1,
+            new[] { "E-UP-DIH-DEP", "E-XO-DIH-GD1", "E-DN-DIH-THROAT", "E-DN-DIH-PF" },
+        };
+    }
+
+    public static IEnumerable<object[]> UTurnRoutes()
+    {
+        yield return new object[]
+        {
+            GuidewayDirection.Gd0,
+            "E-UP-HK-THROAT",
+            0d,
+            new[] { "E-UP-HK-THROAT", "E-XO-HK-GD0", "E-DN-HK-THROAT" },
+            "HK",
+            "E-XO-HK-GD0",
+            45d,
+            105d,
+            "E-DN-HK-THROAT",
+        };
+        yield return new object[]
+        {
+            GuidewayDirection.Gd1,
+            "E-DN-MID",
+            200d,
+            new[] { "E-DN-MID", "E-XO-HK-GD1", "E-UP-MID" },
+            "HK",
+            "E-XO-HK-GD1",
+            45d,
+            245d,
+            "E-UP-MID",
+        };
+        yield return new object[]
+        {
+            GuidewayDirection.Gd0,
+            "E-DN-DIH-THROAT",
+            0d,
+            new[] { "E-DN-DIH-THROAT", "E-XO-DIH-GD0", "E-UP-DIH-THROAT" },
+            "DIH",
+            "E-XO-DIH-GD0",
+            45d,
+            105d,
+            "E-UP-DIH-THROAT",
+        };
+        yield return new object[]
+        {
+            GuidewayDirection.Gd1,
+            "E-UP-DIH-DEP",
+            120d,
+            new[] { "E-UP-DIH-DEP", "E-XO-DIH-GD1", "E-DN-DIH-DEP" },
+            "DIH",
+            "E-XO-DIH-GD1",
+            45d,
+            165d,
+            "E-DN-DIH-DEP",
+        };
+    }
+
+    [Theory]
+    [MemberData(nameof(ScissorRoutes))]
+    public void Scissor_route_keeps_the_commanded_gd(string crossover, GuidewayDirection gd, string[] ordered)
+    {
         var switches = crossover == "XO-HK"
             ? new[] { ("SW-HK-UP", SwitchPosition.Reverse), ("SW-HK-DN", SwitchPosition.Reverse) }
             : new[] { ("SW-DIH-DN", SwitchPosition.Reverse), ("SW-DIH-UP", SwitchPosition.Reverse) };
-        var ordered = gd == GuidewayDirection.Gd0
-            ? lowToHigh
-            : lowToHigh.Reverse().ToArray();
         var start = GuidewayFixture.Graph.Edges[ordered[0]];
         var offset = gd == GuidewayDirection.Gd0 ? 0 : start.LengthM;
         var train = GuidewayFixture.Pose("T1", start.Id, offset, gd);
@@ -72,36 +138,87 @@ public sealed class MaScanTests
         var result = MovementAuthorityScan.Scan(GuidewayFixture.Graph, GuidewayFixture.Request(gd, train, route));
 
         var end = GuidewayFixture.Graph.Edges[ordered[^1]];
+        var crossingId = ordered.Single(id => id.StartsWith("E-XO-", StringComparison.Ordinal));
+        var crossing = GuidewayFixture.Graph.Edges[crossingId];
         Assert.Equal(MaEndReason.EndOfLock, result.End.Reason);
         Assert.Equal(gd, result.CommandedGd);
         Assert.Equal(end.Id, result.End.EdgeId);
+        Assert.Equal(EdgeRole.Running, end.Role);
         Assert.Equal(EdgeAlignment.Gd0, end.Alignment);
         GuidewayFixture.Eq(gd == GuidewayDirection.Gd0 ? end.LengthM : 0, result.End.OffsetM);
-        GuidewayFixture.Eq(lowToHigh.Sum(id => GuidewayFixture.Graph.Edges[id].LengthM), result.End.DistanceFromFrontM);
-        var lateral = Assert.Single(result.CivilSegments, segment => segment.EdgeId.StartsWith("E-XO-", StringComparison.Ordinal));
-        Assert.Equal(gd, lateral.Gd);
-        GuidewayFixture.Eq(8, lateral.SpeedMps);
+        GuidewayFixture.Eq(ordered.Sum(id => GuidewayFixture.Graph.Edges[id].LengthM), result.End.DistanceFromFrontM);
+        var granted = Assert.Single(result.CivilSegments, segment => segment.EdgeId == crossingId);
+        Assert.Equal(gd, granted.Gd);
+        Assert.Equal(EdgeRole.Crossing, crossing.Role);
+        Assert.Equal(gd == GuidewayDirection.Gd0 ? EdgeAlignment.Gd0 : EdgeAlignment.Gd1, crossing.Alignment);
+        GuidewayFixture.Eq(8, granted.SpeedMps);
         Assert.All(result.CivilSegments, segment => Assert.Equal(gd, segment.Gd));
-        Assert.NotEqual(GuidewayFixture.Graph.Edges[ordered[0]].TrackId, end.TrackId);
+        Assert.NotEqual(start.TrackId, end.TrackId);
     }
 
-    [Fact]
-    public void Path_that_would_flip_gd_stops_as_direction_reversed()
+    [Theory]
+    [MemberData(nameof(UTurnRoutes))]
+    public void U_turn_through_a_scissor_is_not_a_valid_route(
+        GuidewayDirection gd,
+        string startEdge,
+        double startOffset,
+        string[] path,
+        string station,
+        string crossingId,
+        double endOffset,
+        double distance,
+        string flippedEdge)
     {
-        var train = GuidewayFixture.Pose("T1", "E-XO-HK", 45, GuidewayDirection.Gd0);
-        var route = GuidewayFixture.Route(
-            "T1",
-            ["E-XO-HK", "E-DN-HK-THROAT"],
-            ("SW-HK-DN", SwitchPosition.Reverse));
+        var switches = station == "HK"
+            ? new[] { ("SW-HK-UP", SwitchPosition.Reverse), ("SW-HK-DN", SwitchPosition.Reverse) }
+            : new[] { ("SW-DIH-DN", SwitchPosition.Reverse), ("SW-DIH-UP", SwitchPosition.Reverse) };
+        var train = GuidewayFixture.Pose("T1", startEdge, startOffset, gd);
+        var route = GuidewayFixture.Route("T1", path, switches);
 
         var result = MovementAuthorityScan.Scan(
             GuidewayFixture.Graph,
-            GuidewayFixture.Request(GuidewayDirection.Gd0, train, route));
+            GuidewayFixture.Request(gd, train, route));
 
         Assert.Equal(MaEndReason.DirectionReversed, result.End.Reason);
-        GuidewayFixture.Eq(0, result.End.DistanceFromFrontM);
-        Assert.Equal("E-XO-HK", result.End.EdgeId);
-        GuidewayFixture.Eq(45, result.End.OffsetM);
+        Assert.NotEqual(MaEndReason.EndOfLock, result.End.Reason);
+        Assert.Equal(crossingId, result.End.EdgeId);
+        GuidewayFixture.Eq(endOffset, result.End.OffsetM);
+        GuidewayFixture.Eq(distance, result.End.DistanceFromFrontM);
+        Assert.Contains(result.CivilSegments, segment => segment.EdgeId == crossingId);
+        Assert.DoesNotContain(result.CivilSegments, segment => segment.EdgeId == flippedEdge);
+        Assert.All(result.CivilSegments, segment => Assert.Equal(gd, segment.Gd));
+    }
+
+    [Theory]
+    [InlineData(GuidewayDirection.Gd0, "E-UP-HK-THROAT", 0d, "E-XO-HK-GD1", 60d, 60d)]
+    [InlineData(GuidewayDirection.Gd1, "E-DN-MID", 200d, "E-XO-HK-GD0", 0d, 200d)]
+    [InlineData(GuidewayDirection.Gd0, "E-DN-DIH-THROAT", 0d, "E-XO-DIH-GD1", 60d, 60d)]
+    [InlineData(GuidewayDirection.Gd1, "E-UP-DIH-DEP", 120d, "E-XO-DIH-GD0", 0d, 120d)]
+    public void Opposite_scissor_edge_is_not_a_valid_route(
+        GuidewayDirection gd,
+        string startEdge,
+        double startOffset,
+        string oppositeEdge,
+        double endOffset,
+        double distance)
+    {
+        var switches = oppositeEdge.Contains("-HK-", StringComparison.Ordinal)
+            ? new[] { ("SW-HK-UP", SwitchPosition.Reverse), ("SW-HK-DN", SwitchPosition.Reverse) }
+            : new[] { ("SW-DIH-DN", SwitchPosition.Reverse), ("SW-DIH-UP", SwitchPosition.Reverse) };
+        var train = GuidewayFixture.Pose("T1", startEdge, startOffset, gd);
+        var route = GuidewayFixture.Route("T1", [startEdge, oppositeEdge], switches);
+
+        var result = MovementAuthorityScan.Scan(
+            GuidewayFixture.Graph,
+            GuidewayFixture.Request(gd, train, route));
+
+        Assert.Equal(MaEndReason.DirectionReversed, result.End.Reason);
+        Assert.NotEqual(MaEndReason.EndOfLock, result.End.Reason);
+        Assert.Equal(startEdge, result.End.EdgeId);
+        GuidewayFixture.Eq(endOffset, result.End.OffsetM);
+        GuidewayFixture.Eq(distance, result.End.DistanceFromFrontM);
+        Assert.DoesNotContain(result.CivilSegments, segment => segment.EdgeId == oppositeEdge);
+        Assert.All(result.CivilSegments, segment => Assert.Equal(gd, segment.Gd));
     }
 
     [Fact]
@@ -110,7 +227,7 @@ public sealed class MaScanTests
         var train = GuidewayFixture.Pose("T1", "E-UP-HK-THROAT", 0, GuidewayDirection.Gd0);
         var route = GuidewayFixture.Route(
             "T1",
-            ["E-UP-HK-THROAT", "E-XO-HK"],
+            ["E-UP-HK-THROAT", "E-XO-HK-GD0"],
             ("SW-HK-UP", SwitchPosition.Normal));
 
         var result = MovementAuthorityScan.Scan(
@@ -218,7 +335,7 @@ public sealed class MaScanTests
         var train = GuidewayFixture.Pose("T1", "E-UP-HK-PF", 0, GuidewayDirection.Gd0);
         var route = GuidewayFixture.Route(
             "T1",
-            ["E-UP-HK-PF", "E-UP-HK-THROAT", "E-XO-HK", "E-DN-MID", "E-DN-DIH-PF"],
+            ["E-UP-HK-PF", "E-UP-HK-THROAT", "E-XO-HK-GD0", "E-DN-MID", "E-DN-DIH-PF"],
             ("SW-HK-UP", SwitchPosition.Reverse),
             ("SW-HK-DN", SwitchPosition.Reverse));
         var request = GuidewayFixture.Request(GuidewayDirection.Gd0, train, route);

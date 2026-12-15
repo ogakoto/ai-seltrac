@@ -27,9 +27,11 @@ public sealed class GuidewayDocumentTests
 
         Assert.Equal(2, graph.Crossovers.Count);
         Assert.Equal("XO-HK", graph.Crossovers[0].Id);
-        Assert.Equal("E-XO-HK", graph.Crossovers[0].EdgeId);
+        Assert.Equal("E-XO-HK-GD0", graph.Crossovers[0].Gd0EdgeId);
+        Assert.Equal("E-XO-HK-GD1", graph.Crossovers[0].Gd1EdgeId);
         Assert.Equal("XO-DIH", graph.Crossovers[1].Id);
-        Assert.Equal("E-XO-DIH", graph.Crossovers[1].EdgeId);
+        Assert.Equal("E-XO-DIH-GD0", graph.Crossovers[1].Gd0EdgeId);
+        Assert.Equal("E-XO-DIH-GD1", graph.Crossovers[1].Gd1EdgeId);
         Assert.Equal(4, graph.Switches.Count);
 
         var sector = Assert.Single(graph.Sectors);
@@ -43,7 +45,7 @@ public sealed class GuidewayDocumentTests
     }
 
     [Fact]
-    public void Running_edges_share_gd0_and_crossovers_are_lateral()
+    public void Running_edges_are_gd0_and_scissors_are_directed()
     {
         AssertEdge("E-UP-HK-APPR", "N-LO-UP", "N-UP-HK-PF-W", 150, 22, "TK-UP", EdgeAlignment.Gd0);
         AssertEdge("E-UP-HK-PF", "N-UP-HK-PF-W", "N-UP-HK-PF-E", 210, 18, "TK-UP", EdgeAlignment.Gd0);
@@ -59,26 +61,37 @@ public sealed class GuidewayDocumentTests
         AssertEdge("E-DN-DIH-PF", "N-DN-DIH-PF-W", "N-DN-DIH-PF-E", 210, 18, "TK-DN", EdgeAlignment.Gd0);
         AssertEdge("E-DN-DIH-THROAT", "N-DN-DIH-PF-E", "N-SW-DIH-DN", 60, 18, "TK-DN", EdgeAlignment.Gd0);
         AssertEdge("E-DN-DIH-DEP", "N-SW-DIH-DN", "N-HI-DN", 120, 22, "TK-DN", EdgeAlignment.Gd0);
-        AssertEdge("E-XO-HK", "N-SW-HK-UP", "N-SW-HK-DN", 45, 14, "TK-XO-HK", EdgeAlignment.Lateral);
-        AssertEdge("E-XO-DIH", "N-SW-DIH-DN", "N-SW-DIH-UP", 45, 14, "TK-XO-DIH", EdgeAlignment.Lateral);
+        AssertEdge("E-XO-HK-GD0", "N-SW-HK-UP", "N-SW-HK-DN", 45, 14, "TK-XO-HK", EdgeAlignment.Gd0, EdgeRole.Crossing);
+        AssertEdge("E-XO-HK-GD1", "N-SW-HK-DN", "N-SW-HK-UP", 45, 14, "TK-XO-HK", EdgeAlignment.Gd1, EdgeRole.Crossing);
+        AssertEdge("E-XO-DIH-GD0", "N-SW-DIH-DN", "N-SW-DIH-UP", 45, 14, "TK-XO-DIH", EdgeAlignment.Gd0, EdgeRole.Crossing);
+        AssertEdge("E-XO-DIH-GD1", "N-SW-DIH-UP", "N-SW-DIH-DN", 45, 14, "TK-XO-DIH", EdgeAlignment.Gd1, EdgeRole.Crossing);
+        Assert.DoesNotContain(GuidewayFixture.Graph.Edges.Keys, id => id is "E-XO-HK" or "E-XO-DIH");
 
         var hkUp = GuidewayFixture.Graph.Switches["SW-HK-UP"];
         var hkDn = GuidewayFixture.Graph.Switches["SW-HK-DN"];
         Assert.Equal("E-UP-HK-THROAT", hkUp.CommonEdgeId);
         Assert.Equal("E-UP-MID", hkUp.NormalEdgeId);
-        Assert.Equal("E-XO-HK", hkUp.ReverseEdgeId);
+        Assert.Equal("E-XO-HK-GD0", hkUp.Gd0ReverseEdgeId);
+        Assert.Equal("E-XO-HK-GD1", hkUp.Gd1ReverseEdgeId);
         Assert.Equal("E-DN-MID", hkDn.CommonEdgeId);
         Assert.Equal("E-DN-HK-THROAT", hkDn.NormalEdgeId);
-        Assert.Equal("E-XO-HK", hkDn.ReverseEdgeId);
+        Assert.Equal("E-XO-HK-GD0", hkDn.Gd0ReverseEdgeId);
+        Assert.Equal("E-XO-HK-GD1", hkDn.Gd1ReverseEdgeId);
+        Assert.True(hkUp.Connects("E-UP-HK-THROAT", "E-XO-HK-GD0", SwitchPosition.Reverse, GuidewayDirection.Gd0));
+        Assert.False(hkUp.Connects("E-UP-HK-THROAT", "E-XO-HK-GD1", SwitchPosition.Reverse, GuidewayDirection.Gd0));
+        Assert.True(hkDn.Connects("E-DN-MID", "E-XO-HK-GD1", SwitchPosition.Reverse, GuidewayDirection.Gd1));
+        Assert.False(hkDn.Connects("E-DN-MID", "E-XO-HK-GD0", SwitchPosition.Reverse, GuidewayDirection.Gd1));
 
         var dihUp = GuidewayFixture.Graph.Switches["SW-DIH-UP"];
         var dihDn = GuidewayFixture.Graph.Switches["SW-DIH-DN"];
         Assert.Equal("E-UP-DIH-DEP", dihUp.CommonEdgeId);
         Assert.Equal("E-UP-DIH-THROAT", dihUp.NormalEdgeId);
-        Assert.Equal("E-XO-DIH", dihUp.ReverseEdgeId);
+        Assert.Equal("E-XO-DIH-GD0", dihUp.Gd0ReverseEdgeId);
+        Assert.Equal("E-XO-DIH-GD1", dihUp.Gd1ReverseEdgeId);
         Assert.Equal("E-DN-DIH-THROAT", dihDn.CommonEdgeId);
         Assert.Equal("E-DN-DIH-DEP", dihDn.NormalEdgeId);
-        Assert.Equal("E-XO-DIH", dihDn.ReverseEdgeId);
+        Assert.Equal("E-XO-DIH-GD0", dihDn.Gd0ReverseEdgeId);
+        Assert.Equal("E-XO-DIH-GD1", dihDn.Gd1ReverseEdgeId);
     }
 
     [Fact]
@@ -138,9 +151,14 @@ public sealed class GuidewayDocumentTests
         Assert.False(props.TryGetProperty("x", out _));
         var names = props.GetProperty("alignment").GetProperty("enum").EnumerateArray().Select(item => item.GetString()).ToArray();
         Assert.Contains("gd0", names);
-        Assert.Contains("lateral", names);
+        Assert.Contains("gd1", names);
+        Assert.DoesNotContain("lateral", names);
+        var roles = props.GetProperty("role").GetProperty("enum").EnumerateArray().Select(item => item.GetString()).ToArray();
+        Assert.Contains("running", roles);
+        Assert.Contains("crossing", roles);
         var required = edge.GetProperty("required").EnumerateArray().Select(item => item.GetString());
         Assert.Contains("alignment", required);
+        Assert.Contains("role", required);
     }
 
     [Fact]
@@ -162,7 +180,8 @@ public sealed class GuidewayDocumentTests
         double length,
         double speed,
         string track,
-        EdgeAlignment alignment)
+        EdgeAlignment alignment,
+        EdgeRole role = EdgeRole.Running)
     {
         var edge = GuidewayFixture.Graph.Edges[id];
         Assert.Equal(from, edge.FromNodeId);
@@ -171,5 +190,6 @@ public sealed class GuidewayDocumentTests
         GuidewayFixture.Eq(speed, edge.NominalSpeedMps);
         Assert.Equal(track, edge.TrackId);
         Assert.Equal(alignment, edge.Alignment);
+        Assert.Equal(role, edge.Role);
     }
 }
