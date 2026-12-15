@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "guideway.v1",
+  "lineId": "TML",
+  "sliceId": "hin-keng-diamond-hill",
+  "description": "Logical Hin Keng and Diamond Hill sandbox. Running edges point along GD0. Crossovers are lateral. Lengths are metres along the rail. Not a survey and not a signalling diagram.",
+  "nodes": [
+    {
+      "id": "N-LO-UP",
+      "kind": "sector-boundary"
+    },
+    {
+      "id": "N-UP-HK-PF-W",
+      "kind": "joint"
+    },
+    {
+      "id": "N-UP-HK-PF-E",
+      "kind": "joint"
+    },
+    {
+      "id": "N-SW-HK-UP",
+      "kind": "switch-toe"
+    },
+    {
+      "id": "N-UP-DIH-PF-W",
+      "kind": "joint"
+    },
+    {
+      "id": "N-UP-DIH-PF-E",
+      "kind": "joint"
+    },
+    {
+      "id": "N-SW-DIH-UP",
+      "kind": "switch-toe"
+    },
+    {
+      "id": "N-HI-UP",
+      "kind": "sector-boundary"
+    },
+    {
+      "id": "N-LO-DN",
+      "kind": "sector-boundary"
+    },
+    {
+      "id": "N-DN-HK-PF-W",
+      "kind": "joint"
+    },
+    {
+      "id": "N-DN-HK-PF-E",
+      "kind": "joint"
+    },
+    {
+      "id": "N-SW-HK-DN",
+      "kind": "switch-toe"
+    },
+    {
+      "id": "N-DN-DIH-PF-W",
+      "kind": "joint"
+    },
+    {
+      "id": "N-DN-DIH-PF-E",
+      "kind": "joint"
+    },
+    {
+      "id": "N-SW-DIH-DN",
+      "kind": "switch-toe"
+    },
+    {
+      "id": "N-HI-DN",
+      "kind": "sector-boundary"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-UP-HK-APPR",
+      "fromNodeId": "N-LO-UP",
+      "toNodeId": "N-UP-HK-PF-W",
+      "lengthM": 150,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-UP-HK-APPR",
+      "trackCircuitId": "TC-UP-HK-APPR",
+      "axleCounterSectionId": "AC-UP-HK-APPR",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-UP-HK-PF",
+      "fromNodeId": "N-UP-HK-PF-W",
+      "toNodeId": "N-UP-HK-PF-E",
+      "lengthM": 210,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-UP-HK-PF",
+      "trackCircuitId": "TC-UP-HK-PF",
+      "axleCounterSectionId": "AC-UP-HK-PF",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-UP-HK-THROAT",
+      "fromNodeId": "N-UP-HK-PF-E",
+      "toNodeId": "N-SW-HK-UP",
+      "lengthM": 60,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-UP-HK-THROAT",
+      "trackCircuitId": "TC-UP-HK-THROAT",
+      "axleCounterSectionId": "AC-UP-HK-THROAT",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-UP-MID",
+      "fromNodeId": "N-SW-HK-UP",
+      "toNodeId": "N-UP-DIH-PF-W",
+      "lengthM": 200,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-UP-MID",
+      "trackCircuitId": "TC-UP-MID",
+      "axleCounterSectionId": "AC-UP-MID",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-UP-DIH-PF",
+      "fromNodeId": "N-UP-DIH-PF-W",
+      "toNodeId": "N-UP-DIH-PF-E",
+      "lengthM": 210,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-UP-DIH-PF",
+      "trackCircuitId": "TC-UP-DIH-PF",
+      "axleCounterSectionId": "AC-UP-DIH-PF",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-UP-DIH-THROAT",
+      "fromNodeId": "N-UP-DIH-PF-E",
+      "toNodeId": "N-SW-DIH-UP",
+      "lengthM": 60,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-UP-DIH-THROAT",
+      "trackCircuitId": "TC-UP-DIH-THROAT",
+      "axleCounterSectionId": "AC-UP-DIH-THROAT",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-UP-DIH-DEP",
+      "fromNodeId": "N-SW-DIH-UP",
+      "toNodeId": "N-HI-UP",
+      "lengthM": 120,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-UP-DIH-DEP",
+      "trackCircuitId": "TC-UP-DIH-DEP",
+      "axleCounterSectionId": "AC-UP-DIH-DEP",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-HK-APPR",
+      "fromNodeId": "N-LO-DN",
+      "toNodeId": "N-DN-HK-PF-W",
+      "lengthM": 150,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-DN-HK-APPR",
+      "trackCircuitId": "TC-DN-HK-APPR",
+      "axleCounterSectionId": "AC-DN-HK-APPR",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-HK-PF",
+      "fromNodeId": "N-DN-HK-PF-W",
+      "toNodeId": "N-DN-HK-PF-E",
+      "lengthM": 210,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-DN-HK-PF",
+      "trackCircuitId": "TC-DN-HK-PF",
+      "axleCounterSectionId": "AC-DN-HK-PF",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-HK-THROAT",
+      "fromNodeId": "N-DN-HK-PF-E",
+      "toNodeId": "N-SW-HK-DN",
+      "lengthM": 60,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-DN-HK-THROAT",
+      "trackCircuitId": "TC-DN-HK-THROAT",
+      "axleCounterSectionId": "AC-DN-HK-THROAT",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-MID",
+      "fromNodeId": "N-SW-HK-DN",
+      "toNodeId": "N-DN-DIH-PF-W",
+      "lengthM": 200,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-DN-MID",
+      "trackCircuitId": "TC-DN-MID",
+      "axleCounterSectionId": "AC-DN-MID",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-DIH-PF",
+      "fromNodeId": "N-DN-DIH-PF-W",
+      "toNodeId": "N-DN-DIH-PF-E",
+      "lengthM": 210,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-DN-DIH-PF",
+      "trackCircuitId": "TC-DN-DIH-PF",
+      "axleCounterSectionId": "AC-DN-DIH-PF",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-DIH-THROAT",
+      "fromNodeId": "N-DN-DIH-PF-E",
+      "toNodeId": "N-SW-DIH-DN",
+      "lengthM": 60,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-DN-DIH-THROAT",
+      "trackCircuitId": "TC-DN-DIH-THROAT",
+      "axleCounterSectionId": "AC-DN-DIH-THROAT",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-DN-DIH-DEP",
+      "fromNodeId": "N-SW-DIH-DN",
+      "toNodeId": "N-HI-DN",
+      "lengthM": 120,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-DN-DIH-DEP",
+      "trackCircuitId": "TC-DN-DIH-DEP",
+      "axleCounterSectionId": "AC-DN-DIH-DEP",
+      "alignment": "gd0"
+    },
+    {
+      "id": "E-XO-HK",
+      "fromNodeId": "N-SW-HK-UP",
+      "toNodeId": "N-SW-HK-DN",
+      "lengthM": 45,
+      "trackId": "TK-XO-HK",
+      "nominalSpeedMps": 14,
+      "virtualBlockId": "VB-XO-HK",
+      "trackCircuitId": "TC-XO-HK",
+      "axleCounterSectionId": "AC-XO-HK",
+      "alignment": "lateral"
+    },
+    {
+      "id": "E-XO-DIH",
+      "fromNodeId": "N-SW-DIH-DN",
+      "toNodeId": "N-SW-DIH-UP",
+      "lengthM": 45,
+      "trackId": "TK-XO-DIH",
+      "nominalSpeedMps": 14,
+      "virtualBlockId": "VB-XO-DIH",
+      "trackCircuitId": "TC-XO-DIH",
+      "axleCounterSectionId": "AC-XO-DIH",
+      "alignment": "lateral"
+    }
+  ],
+  "switches": [
+    {
+      "id": "SW-HK-UP",
+      "toeNodeId": "N-SW-HK-UP",
+      "commonEdgeId": "E-UP-HK-THROAT",
+      "normalEdgeId": "E-UP-MID",
+      "reverseEdgeId": "E-XO-HK",
+      "divergingSpeedMps": 8
+    },
+    {
+      "id": "SW-HK-DN",
+      "toeNodeId": "N-SW-HK-DN",
+      "commonEdgeId": "E-DN-MID",
+      "normalEdgeId": "E-DN-HK-THROAT",
+      "reverseEdgeId": "E-XO-HK",
+      "divergingSpeedMps": 8
+    },
+    {
+      "id": "SW-DIH-UP",
+      "toeNodeId": "N-SW-DIH-UP",
+      "commonEdgeId": "E-UP-DIH-DEP",
+      "normalEdgeId": "E-UP-DIH-THROAT",
+      "reverseEdgeId": "E-XO-DIH",
+      "divergingSpeedMps": 8
+    },
+    {
+      "id": "SW-DIH-DN",
+      "toeNodeId": "N-SW-DIH-DN",
+      "commonEdgeId": "E-DN-DIH-THROAT",
+      "normalEdgeId": "E-DN-DIH-DEP",
+      "reverseEdgeId": "E-XO-DIH",
+      "divergingSpeedMps": 8
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "XO-HK",
+      "edgeId": "E-XO-HK",
+      "switchIds": [
+        "SW-HK-UP",
+        "SW-HK-DN"
+      ]
+    },
+    {
+      "id": "XO-DIH",
+      "edgeId": "E-XO-DIH",
+      "switchIds": [
+        "SW-DIH-UP",
+        "SW-DIH-DN"
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "id": "PF-HK-UP",
+      "name": "Hin Keng Platform 1",
+      "trackId": "TK-UP",
+      "edgeId": "E-UP-HK-PF",
+      "startM": 0,
+      "endM": 210
+    },
+    {
+      "id": "PF-HK-DN",
+      "name": "Hin Keng Platform 2",
+      "trackId": "TK-DN",
+      "edgeId": "E-DN-HK-PF",
+      "startM": 0,
+      "endM": 210
+    },
+    {
+      "id": "PF-DIH-UP",
+      "name": "Diamond Hill Platform 1",
+      "trackId": "TK-UP",
+      "edgeId": "E-UP-DIH-PF",
+      "startM": 0,
+      "endM": 210
+    },
+    {
+      "id": "PF-DIH-DN",
+      "name": "Diamond Hill Platform 2",
+      "trackId": "TK-DN",
+      "edgeId": "E-DN-DIH-PF",
+      "startM": 0,
+      "endM": 210
+    }
+  ],
+  "trackCircuits": [
+    {
+      "id": "TC-UP-HK-APPR",
+      "edgeIds": [
+        "E-UP-HK-APPR"
+      ]
+    },
+    {
+      "id": "TC-UP-HK-PF",
+      "edgeIds": [
+        "E-UP-HK-PF"
+      ]
+    },
+    {
+      "id": "TC-UP-HK-THROAT",
+      "edgeIds": [
+        "E-UP-HK-THROAT"
+      ]
+    },
+    {
+      "id": "TC-UP-MID",
+      "edgeIds": [
+        "E-UP-MID"
+      ]
+    },
+    {
+      "id": "TC-UP-DIH-PF",
+      "edgeIds": [
+        "E-UP-DIH-PF"
+      ]
+    },
+    {
+      "id": "TC-UP-DIH-THROAT",
+      "edgeIds": [
+        "E-UP-DIH-THROAT"
+      ]
+    },
+    {
+      "id": "TC-UP-DIH-DEP",
+      "edgeIds": [
+        "E-UP-DIH-DEP"
+      ]
+    },
+    {
+      "id": "TC-DN-HK-APPR",
+      "edgeIds": [
+        "E-DN-HK-APPR"
+      ]
+    },
+    {
+      "id": "TC-DN-HK-PF",
+      "edgeIds": [
+        "E-DN-HK-PF"
+      ]
+    },
+    {
+      "id": "TC-DN-HK-THROAT",
+      "edgeIds": [
+        "E-DN-HK-THROAT"
+      ]
+    },
+    {
+      "id": "TC-DN-MID",
+      "edgeIds": [
+        "E-DN-MID"
+      ]
+    },
+    {
+      "id": "TC-DN-DIH-PF",
+      "edgeIds": [
+        "E-DN-DIH-PF"
+      ]
+    },
+    {
+      "id": "TC-DN-DIH-THROAT",
+      "edgeIds": [
+        "E-DN-DIH-THROAT"
+      ]
+    },
+    {
+      "id": "TC-DN-DIH-DEP",
+      "edgeIds": [
+        "E-DN-DIH-DEP"
+      ]
+    },
+    {
+      "id": "TC-XO-HK",
+      "edgeIds": [
+        "E-XO-HK"
+      ]
+    },
+    {
+      "id": "TC-XO-DIH",
+      "edgeIds": [
+        "E-XO-DIH"
+      ]
+    }
+  ],
+  "axleCounterHeads": [
+    {
+      "id": "ACH-LO-UP",
+      "nodeId": "N-LO-UP"
+    },
+    {
+      "id": "ACH-UP-HK-PF-W",
+      "nodeId": "N-UP-HK-PF-W"
+    },
+    {
+      "id": "ACH-UP-HK-PF-E",
+      "nodeId": "N-UP-HK-PF-E"
+    },
+    {
+      "id": "ACH-SW-HK-UP",
+      "nodeId": "N-SW-HK-UP"
+    },
+    {
+      "id": "ACH-UP-DIH-PF-W",
+      "nodeId": "N-UP-DIH-PF-W"
+    },
+    {
+      "id": "ACH-UP-DIH-PF-E",
+      "nodeId": "N-UP-DIH-PF-E"
+    },
+    {
+      "id": "ACH-SW-DIH-UP",
+      "nodeId": "N-SW-DIH-UP"
+    },
+    {
+      "id": "ACH-HI-UP",
+      "nodeId": "N-HI-UP"
+    },
+    {
+      "id": "ACH-LO-DN",
+      "nodeId": "N-LO-DN"
+    },
+    {
+      "id": "ACH-DN-HK-PF-W",
+      "nodeId": "N-DN-HK-PF-W"
+    },
+    {
+      "id": "ACH-DN-HK-PF-E",
+      "nodeId": "N-DN-HK-PF-E"
+    },
+    {
+      "id": "ACH-SW-HK-DN",
+      "nodeId": "N-SW-HK-DN"
+    },
+    {
+      "id": "ACH-DN-DIH-PF-W",
+      "nodeId": "N-DN-DIH-PF-W"
+    },
+    {
+      "id": "ACH-DN-DIH-PF-E",
+      "nodeId": "N-DN-DIH-PF-E"
+    },
+    {
+      "id": "ACH-SW-DIH-DN",
+      "nodeId": "N-SW-DIH-DN"
+    },
+    {
+      "id": "ACH-HI-DN",
+      "nodeId": "N-HI-DN"
+    }
+  ],
+  "axleCounterSections": [
+    {
+      "id": "AC-UP-HK-APPR",
+      "edgeIds": [
+        "E-UP-HK-APPR"
+      ],
+      "headIds": [
+        "ACH-LO-UP",
+        "ACH-UP-HK-PF-W"
+      ]
+    },
+    {
+      "id": "AC-UP-HK-PF",
+      "edgeIds": [
+        "E-UP-HK-PF"
+      ],
+      "headIds": [
+        "ACH-UP-HK-PF-W",
+        "ACH-UP-HK-PF-E"
+      ]
+    },
+    {
+      "id": "AC-UP-HK-THROAT",
+      "edgeIds": [
+        "E-UP-HK-THROAT"
+      ],
+      "headIds": [
+        "ACH-UP-HK-PF-E",
+        "ACH-SW-HK-UP"
+      ]
+    },
+    {
+      "id": "AC-UP-MID",
+      "edgeIds": [
+        "E-UP-MID"
+      ],
+      "headIds": [
+        "ACH-SW-HK-UP",
+        "ACH-UP-DIH-PF-W"
+      ]
+    },
+    {
+      "id": "AC-UP-DIH-PF",
+      "edgeIds": [
+        "E-UP-DIH-PF"
+      ],
+      "headIds": [
+        "ACH-UP-DIH-PF-W",
+        "ACH-UP-DIH-PF-E"
+      ]
+    },
+    {
+      "id": "AC-UP-DIH-THROAT",
+      "edgeIds": [
+        "E-UP-DIH-THROAT"
+      ],
+      "headIds": [
+        "ACH-UP-DIH-PF-E",
+        "ACH-SW-DIH-UP"
+      ]
+    },
+    {
+      "id": "AC-UP-DIH-DEP",
+      "edgeIds": [
+        "E-UP-DIH-DEP"
+      ],
+      "headIds": [
+        "ACH-SW-DIH-UP",
+        "ACH-HI-UP"
+      ]
+    },
+    {
+      "id": "AC-DN-HK-APPR",
+      "edgeIds": [
+        "E-DN-HK-APPR"
+      ],
+      "headIds": [
+        "ACH-LO-DN",
+        "ACH-DN-HK-PF-W"
+      ]
+    },
+    {
+      "id": "AC-DN-HK-PF",
+      "edgeIds": [
+        "E-DN-HK-PF"
+      ],
+      "headIds": [
+        "ACH-DN-HK-PF-W",
+        "ACH-DN-HK-PF-E"
+      ]
+    },
+    {
+      "id": "AC-DN-HK-THROAT",
+      "edgeIds": [
+        "E-DN-HK-THROAT"
+      ],
+      "headIds": [
+        "ACH-DN-HK-PF-E",
+        "ACH-SW-HK-DN"
+      ]
+    },
+    {
+      "id": "AC-DN-MID",
+      "edgeIds": [
+        "E-DN-MID"
+      ],
+      "headIds": [
+        "ACH-SW-HK-DN",
+        "ACH-DN-DIH-PF-W"
+      ]
+    },
+    {
+      "id": "AC-DN-DIH-PF",
+      "edgeIds": [
+        "E-DN-DIH-PF"
+      ],
+      "headIds": [
+        "ACH-DN-DIH-PF-W",
+        "ACH-DN-DIH-PF-E"
+      ]
+    },
+    {
+      "id": "AC-DN-DIH-THROAT",
+      "edgeIds": [
+        "E-DN-DIH-THROAT"
+      ],
+      "headIds": [
+        "ACH-DN-DIH-PF-E",
+        "ACH-SW-DIH-DN"
+      ]
+    },
+    {
+      "id": "AC-DN-DIH-DEP",
+      "edgeIds": [
+        "E-DN-DIH-DEP"
+      ],
+      "headIds": [
+        "ACH-SW-DIH-DN",
+        "ACH-HI-DN"
+      ]
+    },
+    {
+      "id": "AC-XO-HK",
+      "edgeIds": [
+        "E-XO-HK"
+      ],
+      "headIds": [
+        "ACH-SW-HK-UP",
+        "ACH-SW-HK-DN"
+      ]
+    },
+    {
+      "id": "AC-XO-DIH",
+      "edgeIds": [
+        "E-XO-DIH"
+      ],
+      "headIds": [
+        "ACH-SW-DIH-DN",
+        "ACH-SW-DIH-UP"
+      ]
+    }
+  ],
+  "virtualBlocks": [
+    {
+      "id": "VB-UP-HK-APPR",
+      "edgeIds": [
+        "E-UP-HK-APPR"
+      ]
+    },
+    {
+      "id": "VB-UP-HK-PF",
+      "edgeIds": [
+        "E-UP-HK-PF"
+      ]
+    },
+    {
+      "id": "VB-UP-HK-THROAT",
+      "edgeIds": [
+        "E-UP-HK-THROAT"
+      ]
+    },
+    {
+      "id": "VB-UP-MID",
+      "edgeIds": [
+        "E-UP-MID"
+      ]
+    },
+    {
+      "id": "VB-UP-DIH-PF",
+      "edgeIds": [
+        "E-UP-DIH-PF"
+      ]
+    },
+    {
+      "id": "VB-UP-DIH-THROAT",
+      "edgeIds": [
+        "E-UP-DIH-THROAT"
+      ]
+    },
+    {
+      "id": "VB-UP-DIH-DEP",
+      "edgeIds": [
+        "E-UP-DIH-DEP"
+      ]
+    },
+    {
+      "id": "VB-DN-HK-APPR",
+      "edgeIds": [
+        "E-DN-HK-APPR"
+      ]
+    },
+    {
+      "id": "VB-DN-HK-PF",
+      "edgeIds": [
+        "E-DN-HK-PF"
+      ]
+    },
+    {
+      "id": "VB-DN-HK-THROAT",
+      "edgeIds": [
+        "E-DN-HK-THROAT"
+      ]
+    },
+    {
+      "id": "VB-DN-MID",
+      "edgeIds": [
+        "E-DN-MID"
+      ]
+    },
+    {
+      "id": "VB-DN-DIH-PF",
+      "edgeIds": [
+        "E-DN-DIH-PF"
+      ]
+    },
+    {
+      "id": "VB-DN-DIH-THROAT",
+      "edgeIds": [
+        "E-DN-DIH-THROAT"
+      ]
+    },
+    {
+      "id": "VB-DN-DIH-DEP",
+      "edgeIds": [
+        "E-DN-DIH-DEP"
+      ]
+    },
+    {
+      "id": "VB-XO-HK",
+      "edgeIds": [
+        "E-XO-HK"
+      ]
+    },
+    {
+      "id": "VB-XO-DIH",
+      "edgeIds": [
+        "E-XO-DIH"
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "id": "VCC-HK-DIH",
+      "edgeIds": [
+        "E-UP-HK-APPR",
+        "E-UP-HK-PF",
+        "E-UP-HK-THROAT",
+        "E-UP-MID",
+        "E-UP-DIH-PF",
+        "E-UP-DIH-THROAT",
+        "E-UP-DIH-DEP",
+        "E-DN-HK-APPR",
+        "E-DN-HK-PF",
+        "E-DN-HK-THROAT",
+        "E-DN-MID",
+        "E-DN-DIH-PF",
+        "E-DN-DIH-THROAT",
+        "E-DN-DIH-DEP",
+        "E-XO-HK",
+        "E-XO-DIH"
+      ],
+      "boundaryNodeIds": [
+        "N-LO-UP",
+        "N-HI-UP",
+        "N-LO-DN",
+        "N-HI-DN"
+      ],
+      "overlaps": []
+    }
+  ]
+}

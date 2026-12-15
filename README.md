@@ -1,10 +1,10 @@
 # ai-seltrac
 
-Seltrac-style CBTC sandbox. This repository currently holds the Phase 0 logical guideway for a Hin Keng slice and a deterministic movement-authority scan.
+Seltrac-style CBTC sandbox. The logical guideway is a Hin Keng and Diamond Hill slice, with a movement-authority scan that follows a commanded GD.
 
-- Spec: [docs/hin-keng-guideway.md](docs/hin-keng-guideway.md)
+- Spec: [docs/hin-keng-diamond-hill-guideway.md](docs/hin-keng-diamond-hill-guideway.md)
 - Schema: [schema/guideway.schema.json](schema/guideway.schema.json)
-- Hin Keng instance: [schema/hin-keng.guideway.json](schema/hin-keng.guideway.json)
+- Instance: [schema/hin-keng-diamond-hill.guideway.json](schema/hin-keng-diamond-hill.guideway.json)
 - Library: `src/Seltrac.Guideway` (.NET 10)
 
 ```bash

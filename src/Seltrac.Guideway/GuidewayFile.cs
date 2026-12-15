@@ -57,6 +57,8 @@ internal sealed class EdgeFile
     public string? TrackCircuitId { get; set; }
 
     public string? AxleCounterSectionId { get; set; }
+
+    public string? Alignment { get; set; }
 }
 
 internal sealed class SwitchFile

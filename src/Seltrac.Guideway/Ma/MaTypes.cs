@@ -20,25 +20,25 @@ public enum MaEndReason
     NoRoute,
     WrongDirection,
     PathDiscontinuous,
+    DirectionReversed,
 }
 
 public sealed record TrainPose(
     string TrainId,
     string EdgeId,
     double OffsetM,
-    EdgeSense Heading,
+    GuidewayDirection Facing,
     double LengthM);
-
-public sealed record DirectedEdge(string EdgeId, EdgeSense Sense);
 
 public sealed record RouteLock(
     string RouteId,
     string TrainId,
-    IReadOnlyList<DirectedEdge> Path,
+    IReadOnlyList<string> EdgeIds,
     IReadOnlyDictionary<string, SwitchPosition> SwitchPositions);
 
 public sealed record MaScanRequest(
     string SubjectTrainId,
+    GuidewayDirection CommandedGd,
     IReadOnlyList<TrainPose> Trains,
     IReadOnlyList<RouteLock> RouteLocks);
 
@@ -52,12 +52,14 @@ public sealed record CivilSegment(
     double StartDistanceM,
     double EndDistanceM,
     double SpeedMps,
-    string EdgeId);
+    string EdgeId,
+    GuidewayDirection Gd);
 
 public sealed record SpeedPoint(double DistanceFromFrontM, double SpeedMps);
 
 public sealed record MaScanResult(
     string TrainId,
+    GuidewayDirection CommandedGd,
     MaEnd End,
     double DecelerationMps2,
     IReadOnlyList<CivilSegment> CivilSegments,
