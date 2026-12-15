@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "guideway.schema.json",
   "title": "Seltrac logical guideway",
-  "description": "Logical guideway for one or more VCC sectors. Lengths are metres along the rail. Running edges point from→to along GD0 (increasing chainage). Crossover edges are lateral and do not change GD. Geographic coordinates are not part of this schema.",
+  "description": "Logical guideway for one or more VCC sectors. Lengths are metres along the rail. Running edges point from→to along GD0 (increasing chainage). A scissor is two directed crossing edges, one per GD, and neither can be walked into the opposite GD. Geographic coordinates are not part of this schema.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -94,15 +94,20 @@
         "virtualBlockId",
         "trackCircuitId",
         "axleCounterSectionId",
-        "alignment"
+        "alignment",
+        "role"
       ],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "fromNodeId": { "$ref": "#/$defs/id" },
         "toNodeId": { "$ref": "#/$defs/id" },
         "alignment": {
-          "enum": ["gd0", "lateral"],
-          "description": "gd0: from→to is increasing chainage, the same sense on every running track. lateral: a crossover; traversing it must not reverse GD."
+          "enum": ["gd0", "gd1"],
+          "description": "Which GD may travel this edge in its designed sense. Running edges are gd0, so from→to is increasing chainage. A crossing edge is one GD only."
+        },
+        "role": {
+          "enum": ["running", "crossing"],
+          "description": "running: GD0 travels from→to and GD1 travels to→from. crossing: one direction of a scissor, walked from→to only, and only in its alignment GD."
         },
         "lengthM": { "type": "number", "exclusiveMinimum": 0 },
         "trackId": { "$ref": "#/$defs/id" },
@@ -119,23 +124,25 @@
     "switch": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "toeNodeId", "commonEdgeId", "normalEdgeId", "reverseEdgeId", "divergingSpeedMps"],
+      "required": ["id", "toeNodeId", "commonEdgeId", "normalEdgeId", "gd0ReverseEdgeId", "gd1ReverseEdgeId", "divergingSpeedMps"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "toeNodeId": { "$ref": "#/$defs/id" },
         "commonEdgeId": { "$ref": "#/$defs/id" },
         "normalEdgeId": { "$ref": "#/$defs/id" },
-        "reverseEdgeId": { "$ref": "#/$defs/id" },
+        "gd0ReverseEdgeId": { "$ref": "#/$defs/id" },
+        "gd1ReverseEdgeId": { "$ref": "#/$defs/id" },
         "divergingSpeedMps": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
     "crossover": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "edgeId", "switchIds"],
+      "required": ["id", "gd0EdgeId", "gd1EdgeId", "switchIds"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "edgeId": { "$ref": "#/$defs/id" },
+        "gd0EdgeId": { "$ref": "#/$defs/id" },
+        "gd1EdgeId": { "$ref": "#/$defs/id" },
         "switchIds": {
           "type": "array",
           "minItems": 2,

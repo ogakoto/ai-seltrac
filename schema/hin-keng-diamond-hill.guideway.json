@@ -2,7 +2,7 @@
   "schemaVersion": "guideway.v1",
   "lineId": "TML",
   "sliceId": "hin-keng-diamond-hill",
-  "description": "Logical Hin Keng and Diamond Hill sandbox. Running edges point along GD0. Crossovers are lateral. Lengths are metres along the rail. Not a survey and not a signalling diagram.",
+  "description": "Logical Hin Keng and Diamond Hill sandbox. Running edges point along GD0. Each scissor is two directed crossing edges, one per GD. Lengths are metres along the rail. Not a survey and not a signalling diagram.",
   "nodes": [
     {
       "id": "N-LO-UP",
@@ -80,7 +80,8 @@
       "virtualBlockId": "VB-UP-HK-APPR",
       "trackCircuitId": "TC-UP-HK-APPR",
       "axleCounterSectionId": "AC-UP-HK-APPR",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-UP-HK-PF",
@@ -92,7 +93,8 @@
       "virtualBlockId": "VB-UP-HK-PF",
       "trackCircuitId": "TC-UP-HK-PF",
       "axleCounterSectionId": "AC-UP-HK-PF",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-UP-HK-THROAT",
@@ -104,7 +106,8 @@
       "virtualBlockId": "VB-UP-HK-THROAT",
       "trackCircuitId": "TC-UP-HK-THROAT",
       "axleCounterSectionId": "AC-UP-HK-THROAT",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-UP-MID",
@@ -116,7 +119,8 @@
       "virtualBlockId": "VB-UP-MID",
       "trackCircuitId": "TC-UP-MID",
       "axleCounterSectionId": "AC-UP-MID",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-UP-DIH-PF",
@@ -128,7 +132,8 @@
       "virtualBlockId": "VB-UP-DIH-PF",
       "trackCircuitId": "TC-UP-DIH-PF",
       "axleCounterSectionId": "AC-UP-DIH-PF",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-UP-DIH-THROAT",
@@ -140,7 +145,8 @@
       "virtualBlockId": "VB-UP-DIH-THROAT",
       "trackCircuitId": "TC-UP-DIH-THROAT",
       "axleCounterSectionId": "AC-UP-DIH-THROAT",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-UP-DIH-DEP",
@@ -152,7 +158,8 @@
       "virtualBlockId": "VB-UP-DIH-DEP",
       "trackCircuitId": "TC-UP-DIH-DEP",
       "axleCounterSectionId": "AC-UP-DIH-DEP",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-HK-APPR",
@@ -164,7 +171,8 @@
       "virtualBlockId": "VB-DN-HK-APPR",
       "trackCircuitId": "TC-DN-HK-APPR",
       "axleCounterSectionId": "AC-DN-HK-APPR",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-HK-PF",
@@ -176,7 +184,8 @@
       "virtualBlockId": "VB-DN-HK-PF",
       "trackCircuitId": "TC-DN-HK-PF",
       "axleCounterSectionId": "AC-DN-HK-PF",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-HK-THROAT",
@@ -188,7 +197,8 @@
       "virtualBlockId": "VB-DN-HK-THROAT",
       "trackCircuitId": "TC-DN-HK-THROAT",
       "axleCounterSectionId": "AC-DN-HK-THROAT",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-MID",
@@ -200,7 +210,8 @@
       "virtualBlockId": "VB-DN-MID",
       "trackCircuitId": "TC-DN-MID",
       "axleCounterSectionId": "AC-DN-MID",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-DIH-PF",
@@ -212,7 +223,8 @@
       "virtualBlockId": "VB-DN-DIH-PF",
       "trackCircuitId": "TC-DN-DIH-PF",
       "axleCounterSectionId": "AC-DN-DIH-PF",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-DIH-THROAT",
@@ -224,7 +236,8 @@
       "virtualBlockId": "VB-DN-DIH-THROAT",
       "trackCircuitId": "TC-DN-DIH-THROAT",
       "axleCounterSectionId": "AC-DN-DIH-THROAT",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
       "id": "E-DN-DIH-DEP",
@@ -236,31 +249,60 @@
       "virtualBlockId": "VB-DN-DIH-DEP",
       "trackCircuitId": "TC-DN-DIH-DEP",
       "axleCounterSectionId": "AC-DN-DIH-DEP",
-      "alignment": "gd0"
+      "alignment": "gd0",
+      "role": "running"
     },
     {
-      "id": "E-XO-HK",
+      "id": "E-XO-HK-GD0",
       "fromNodeId": "N-SW-HK-UP",
       "toNodeId": "N-SW-HK-DN",
       "lengthM": 45,
       "trackId": "TK-XO-HK",
       "nominalSpeedMps": 14,
-      "virtualBlockId": "VB-XO-HK",
-      "trackCircuitId": "TC-XO-HK",
-      "axleCounterSectionId": "AC-XO-HK",
-      "alignment": "lateral"
+      "virtualBlockId": "VB-XO-HK-GD0",
+      "trackCircuitId": "TC-XO-HK-GD0",
+      "axleCounterSectionId": "AC-XO-HK-GD0",
+      "alignment": "gd0",
+      "role": "crossing"
     },
     {
-      "id": "E-XO-DIH",
+      "id": "E-XO-HK-GD1",
+      "fromNodeId": "N-SW-HK-DN",
+      "toNodeId": "N-SW-HK-UP",
+      "lengthM": 45,
+      "trackId": "TK-XO-HK",
+      "nominalSpeedMps": 14,
+      "virtualBlockId": "VB-XO-HK-GD1",
+      "trackCircuitId": "TC-XO-HK-GD1",
+      "axleCounterSectionId": "AC-XO-HK-GD1",
+      "alignment": "gd1",
+      "role": "crossing"
+    },
+    {
+      "id": "E-XO-DIH-GD0",
       "fromNodeId": "N-SW-DIH-DN",
       "toNodeId": "N-SW-DIH-UP",
       "lengthM": 45,
       "trackId": "TK-XO-DIH",
       "nominalSpeedMps": 14,
-      "virtualBlockId": "VB-XO-DIH",
-      "trackCircuitId": "TC-XO-DIH",
-      "axleCounterSectionId": "AC-XO-DIH",
-      "alignment": "lateral"
+      "virtualBlockId": "VB-XO-DIH-GD0",
+      "trackCircuitId": "TC-XO-DIH-GD0",
+      "axleCounterSectionId": "AC-XO-DIH-GD0",
+      "alignment": "gd0",
+      "role": "crossing"
+    },
+    {
+      "id": "E-XO-DIH-GD1",
+      "fromNodeId": "N-SW-DIH-UP",
+      "toNodeId": "N-SW-DIH-DN",
+      "lengthM": 45,
+      "trackId": "TK-XO-DIH",
+      "nominalSpeedMps": 14,
+      "virtualBlockId": "VB-XO-DIH-GD1",
+      "trackCircuitId": "TC-XO-DIH-GD1",
+      "axleCounterSectionId": "AC-XO-DIH-GD1",
+      "alignment": "gd1",
+      "role": "crossing"
     }
   ],
   "switches": [
@@ -269,7 +311,8 @@
       "toeNodeId": "N-SW-HK-UP",
       "commonEdgeId": "E-UP-HK-THROAT",
       "normalEdgeId": "E-UP-MID",
-      "reverseEdgeId": "E-XO-HK",
+      "gd0ReverseEdgeId": "E-XO-HK-GD0",
+      "gd1ReverseEdgeId": "E-XO-HK-GD1",
       "divergingSpeedMps": 8
     },
     {
@@ -277,7 +320,8 @@
       "toeNodeId": "N-SW-HK-DN",
       "commonEdgeId": "E-DN-MID",
       "normalEdgeId": "E-DN-HK-THROAT",
-      "reverseEdgeId": "E-XO-HK",
+      "gd0ReverseEdgeId": "E-XO-HK-GD0",
+      "gd1ReverseEdgeId": "E-XO-HK-GD1",
       "divergingSpeedMps": 8
     },
     {
@@ -285,7 +329,8 @@
       "toeNodeId": "N-SW-DIH-UP",
       "commonEdgeId": "E-UP-DIH-DEP",
       "normalEdgeId": "E-UP-DIH-THROAT",
-      "reverseEdgeId": "E-XO-DIH",
+      "gd0ReverseEdgeId": "E-XO-DIH-GD0",
+      "gd1ReverseEdgeId": "E-XO-DIH-GD1",
       "divergingSpeedMps": 8
     },
     {
@@ -293,14 +338,16 @@
       "toeNodeId": "N-SW-DIH-DN",
       "commonEdgeId": "E-DN-DIH-THROAT",
       "normalEdgeId": "E-DN-DIH-DEP",
-      "reverseEdgeId": "E-XO-DIH",
+      "gd0ReverseEdgeId": "E-XO-DIH-GD0",
+      "gd1ReverseEdgeId": "E-XO-DIH-GD1",
       "divergingSpeedMps": 8
     }
   ],
   "crossovers": [
     {
       "id": "XO-HK",
-      "edgeId": "E-XO-HK",
+      "gd0EdgeId": "E-XO-HK-GD0",
+      "gd1EdgeId": "E-XO-HK-GD1",
       "switchIds": [
         "SW-HK-UP",
         "SW-HK-DN"
@@ -308,7 +355,8 @@
     },
     {
       "id": "XO-DIH",
-      "edgeId": "E-XO-DIH",
+      "gd0EdgeId": "E-XO-DIH-GD0",
+      "gd1EdgeId": "E-XO-DIH-GD1",
       "switchIds": [
         "SW-DIH-UP",
         "SW-DIH-DN"
@@ -435,15 +483,27 @@
       ]
     },
     {
-      "id": "TC-XO-HK",
+      "id": "TC-XO-HK-GD0",
       "edgeIds": [
-        "E-XO-HK"
+        "E-XO-HK-GD0"
       ]
     },
     {
-      "id": "TC-XO-DIH",
+      "id": "TC-XO-HK-GD1",
       "edgeIds": [
-        "E-XO-DIH"
+        "E-XO-HK-GD1"
+      ]
+    },
+    {
+      "id": "TC-XO-DIH-GD0",
+      "edgeIds": [
+        "E-XO-DIH-GD0"
+      ]
+    },
+    {
+      "id": "TC-XO-DIH-GD1",
+      "edgeIds": [
+        "E-XO-DIH-GD1"
       ]
     }
   ],
@@ -655,9 +715,9 @@
       ]
     },
     {
-      "id": "AC-XO-HK",
+      "id": "AC-XO-HK-GD0",
       "edgeIds": [
-        "E-XO-HK"
+        "E-XO-HK-GD0"
       ],
       "headIds": [
         "ACH-SW-HK-UP",
@@ -665,13 +725,33 @@
       ]
     },
     {
-      "id": "AC-XO-DIH",
+      "id": "AC-XO-HK-GD1",
       "edgeIds": [
-        "E-XO-DIH"
+        "E-XO-HK-GD1"
+      ],
+      "headIds": [
+        "ACH-SW-HK-DN",
+        "ACH-SW-HK-UP"
+      ]
+    },
+    {
+      "id": "AC-XO-DIH-GD0",
+      "edgeIds": [
+        "E-XO-DIH-GD0"
       ],
       "headIds": [
         "ACH-SW-DIH-DN",
         "ACH-SW-DIH-UP"
+      ]
+    },
+    {
+      "id": "AC-XO-DIH-GD1",
+      "edgeIds": [
+        "E-XO-DIH-GD1"
+      ],
+      "headIds": [
+        "ACH-SW-DIH-UP",
+        "ACH-SW-DIH-DN"
       ]
     }
   ],
@@ -761,15 +841,27 @@
       ]
     },
     {
-      "id": "VB-XO-HK",
+      "id": "VB-XO-HK-GD0",
       "edgeIds": [
-        "E-XO-HK"
+        "E-XO-HK-GD0"
       ]
     },
     {
-      "id": "VB-XO-DIH",
+      "id": "VB-XO-HK-GD1",
       "edgeIds": [
-        "E-XO-DIH"
+        "E-XO-HK-GD1"
+      ]
+    },
+    {
+      "id": "VB-XO-DIH-GD0",
+      "edgeIds": [
+        "E-XO-DIH-GD0"
+      ]
+    },
+    {
+      "id": "VB-XO-DIH-GD1",
+      "edgeIds": [
+        "E-XO-DIH-GD1"
       ]
     }
   ],
@@ -791,8 +883,10 @@
         "E-DN-DIH-PF",
         "E-DN-DIH-THROAT",
         "E-DN-DIH-DEP",
-        "E-XO-HK",
-        "E-XO-DIH"
+        "E-XO-HK-GD0",
+        "E-XO-HK-GD1",
+        "E-XO-DIH-GD0",
+        "E-XO-DIH-GD1"
       ],
       "boundaryNodeIds": [
         "N-LO-UP",

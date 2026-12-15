@@ -21,11 +21,21 @@ public enum GuidewayDirection
     Gd1,
 }
 
-/// <summary>Running edges are stored from→to along GD0. A crossover is lateral and does not change GD.</summary>
+/// <summary>
+/// Which GD may traverse the edge in its designed sense.
+/// Running edges are GD0, so From→To is increasing chainage. A crossing edge is one GD only.
+/// </summary>
 public enum EdgeAlignment
 {
     Gd0,
-    Lateral,
+    Gd1,
+}
+
+/// <summary>Running edges follow chainage. Crossing edges are one direction of a scissor.</summary>
+public enum EdgeRole
+{
+    Running,
+    Crossing,
 }
 
 public enum SwitchPosition
@@ -46,25 +56,34 @@ public sealed record Edge(
     string VirtualBlockId,
     string TrackCircuitId,
     string AxleCounterSectionId,
-    EdgeAlignment Alignment);
+    EdgeAlignment Alignment,
+    EdgeRole Role);
 
 public sealed record Switch(
     string Id,
     string ToeNodeId,
     string CommonEdgeId,
     string NormalEdgeId,
-    string ReverseEdgeId,
+    string Gd0ReverseEdgeId,
+    string Gd1ReverseEdgeId,
     double DivergingSpeedMps)
 {
-    public bool Connects(string fromEdgeId, string toEdgeId, SwitchPosition position)
+    public string ReverseEdgeId(GuidewayDirection gd)
+        => gd == GuidewayDirection.Gd0 ? Gd0ReverseEdgeId : Gd1ReverseEdgeId;
+
+    public bool Connects(string fromEdgeId, string toEdgeId, SwitchPosition position, GuidewayDirection gd)
     {
-        var selected = position == SwitchPosition.Normal ? NormalEdgeId : ReverseEdgeId;
+        var selected = position == SwitchPosition.Normal ? NormalEdgeId : ReverseEdgeId(gd);
         return (fromEdgeId == CommonEdgeId && toEdgeId == selected)
             || (fromEdgeId == selected && toEdgeId == CommonEdgeId);
     }
 }
 
-public sealed record Crossover(string Id, string EdgeId, IReadOnlyList<string> SwitchIds);
+public sealed record Crossover(
+    string Id,
+    string Gd0EdgeId,
+    string Gd1EdgeId,
+    IReadOnlyList<string> SwitchIds);
 
 public sealed record Platform(
     string Id,

@@ -169,9 +169,21 @@ public static class GuidewayLoader
         foreach (var (id, dto) in crossoverFiles)
         {
             var switchIds = ReadIds(dto.SwitchIds, $"crossover {id} switchIds", errors);
-            if (string.IsNullOrWhiteSpace(dto.EdgeId) || !edges.TryGetValue(dto.EdgeId, out var edge))
+            if (string.IsNullOrWhiteSpace(dto.Gd0EdgeId) || !edges.TryGetValue(dto.Gd0EdgeId, out var gd0Edge))
             {
-                errors.Add($"Crossover {id} names unknown edge '{dto.EdgeId}'.");
+                errors.Add($"Crossover {id} names unknown GD0 edge '{dto.Gd0EdgeId}'.");
+                continue;
+            }
+
+            if (string.IsNullOrWhiteSpace(dto.Gd1EdgeId) || !edges.TryGetValue(dto.Gd1EdgeId, out var gd1Edge))
+            {
+                errors.Add($"Crossover {id} names unknown GD1 edge '{dto.Gd1EdgeId}'.");
+                continue;
+            }
+
+            if (gd0Edge.Id == gd1Edge.Id)
+            {
+                errors.Add($"Crossover {id} must use two different crossing edges.");
                 continue;
             }
 
@@ -187,18 +199,16 @@ public static class GuidewayLoader
                 continue;
             }
 
-            if (first.ReverseEdgeId != edge.Id || second.ReverseEdgeId != edge.Id)
+            if (first.Gd0ReverseEdgeId != gd0Edge.Id || second.Gd0ReverseEdgeId != gd0Edge.Id
+                || first.Gd1ReverseEdgeId != gd1Edge.Id || second.Gd1ReverseEdgeId != gd1Edge.Id)
             {
-                errors.Add($"Crossover {id} edge {edge.Id} must be the reverse leg of both switches.");
+                errors.Add($"Crossover {id} switches must reverse onto {gd0Edge.Id} for GD0 and {gd1Edge.Id} for GD1.");
             }
 
             var toes = new HashSet<string>(StringComparer.Ordinal) { first.ToeNodeId, second.ToeNodeId };
-            if (!toes.SetEquals([edge.FromNodeId, edge.ToNodeId]))
-            {
-                errors.Add($"Crossover {id} edge {edge.Id} must join the two switch toes.");
-            }
-
-            crossovers.Add(new Crossover(id, edge.Id, switchIds));
+            CheckCrossing(id, gd0Edge, EdgeAlignment.Gd0, toes, errors);
+            CheckCrossing(id, gd1Edge, EdgeAlignment.Gd1, toes, errors);
+            crossovers.Add(new Crossover(id, gd0Edge.Id, gd1Edge.Id, switchIds));
         }
 
         ValidateAlignment(edges, crossovers, errors);
@@ -457,6 +467,12 @@ public static class GuidewayLoader
             ok = false;
         }
 
+        if (!TryParseRole(dto.Role, out var role))
+        {
+            errors.Add($"Edge {id} has unknown role '{dto.Role}'.");
+            ok = false;
+        }
+
         if (!ok)
         {
             return false;
@@ -472,8 +488,32 @@ public static class GuidewayLoader
             dto.VirtualBlockId!,
             dto.TrackCircuitId!,
             dto.AxleCounterSectionId!,
-            alignment);
+            alignment,
+            role);
         return true;
+    }
+
+    private static void CheckCrossing(
+        string crossoverId,
+        Edge edge,
+        EdgeAlignment expected,
+        HashSet<string> toes,
+        List<string> errors)
+    {
+        if (edge.Role != EdgeRole.Crossing)
+        {
+            errors.Add($"Crossover {crossoverId} edge {edge.Id} must be a crossing.");
+        }
+
+        if (edge.Alignment != expected)
+        {
+            errors.Add($"Crossover {crossoverId} edge {edge.Id} must be alignment {AlignmentName(expected)}.");
+        }
+
+        if (!toes.SetEquals([edge.FromNodeId, edge.ToNodeId]))
+        {
+            errors.Add($"Crossover {crossoverId} edge {edge.Id} must join the two switch toes.");
+        }
     }
 
     private static void ValidateAlignment(
@@ -481,29 +521,56 @@ public static class GuidewayLoader
         List<Crossover> crossovers,
         List<string> errors)
     {
-        var lateral = new HashSet<string>(StringComparer.Ordinal);
+        var crossing = new Dictionary<string, EdgeAlignment>(StringComparer.Ordinal);
         foreach (var crossover in crossovers)
         {
-            if (!lateral.Add(crossover.EdgeId))
-            {
-                errors.Add($"Edge {crossover.EdgeId} belongs to more than one crossover.");
-            }
+            NoteCrossing(crossing, crossover.Gd0EdgeId, EdgeAlignment.Gd0, errors);
+            NoteCrossing(crossing, crossover.Gd1EdgeId, EdgeAlignment.Gd1, errors);
         }
 
         foreach (var edge in edges.Values)
         {
-            var isCrossover = lateral.Contains(edge.Id);
-            if (edge.Alignment == EdgeAlignment.Lateral && !isCrossover)
+            var isCrossing = crossing.TryGetValue(edge.Id, out var expected);
+            if (edge.Role == EdgeRole.Running)
             {
-                errors.Add($"Lateral edge {edge.Id} is not a crossover.");
-            }
+                if (edge.Alignment != EdgeAlignment.Gd0)
+                {
+                    errors.Add($"Running edge {edge.Id} must be alignment gd0.");
+                }
 
-            if (edge.Alignment == EdgeAlignment.Gd0 && isCrossover)
+                if (isCrossing)
+                {
+                    errors.Add($"Running edge {edge.Id} cannot be a scissor crossing.");
+                }
+            }
+            else if (!isCrossing)
             {
-                errors.Add($"Crossover edge {edge.Id} must be lateral so taking it does not reverse GD.");
+                errors.Add($"Crossing edge {edge.Id} is not part of a scissor.");
+            }
+            else if (edge.Alignment != expected)
+            {
+                errors.Add($"Crossing edge {edge.Id} must be alignment {AlignmentName(expected)}.");
             }
         }
     }
+
+    private static void NoteCrossing(
+        Dictionary<string, EdgeAlignment> crossing,
+        string edgeId,
+        EdgeAlignment alignment,
+        List<string> errors)
+    {
+        if (crossing.ContainsKey(edgeId))
+        {
+            errors.Add($"Edge {edgeId} belongs to more than one scissor direction.");
+            return;
+        }
+
+        crossing[edgeId] = alignment;
+    }
+
+    private static string AlignmentName(EdgeAlignment alignment)
+        => alignment == EdgeAlignment.Gd0 ? "gd0" : "gd1";
 
     private static bool TryParseAlignment(string? alignment, out EdgeAlignment parsed)
     {
@@ -512,8 +579,24 @@ public static class GuidewayLoader
             case "gd0":
                 parsed = EdgeAlignment.Gd0;
                 return true;
-            case "lateral":
-                parsed = EdgeAlignment.Lateral;
+            case "gd1":
+                parsed = EdgeAlignment.Gd1;
+                return true;
+            default:
+                parsed = default;
+                return false;
+        }
+    }
+
+    private static bool TryParseRole(string? role, out EdgeRole parsed)
+    {
+        switch (role)
+        {
+            case "running":
+                parsed = EdgeRole.Running;
+                return true;
+            case "crossing":
+                parsed = EdgeRole.Crossing;
                 return true;
             default:
                 parsed = default;
@@ -546,10 +629,10 @@ public static class GuidewayLoader
             errors.Add($"Switch {id} divergingSpeedMps must be a positive finite number.");
         }
 
-        var legIds = new[] { dto.CommonEdgeId, dto.NormalEdgeId, dto.ReverseEdgeId };
-        if (legIds.Any(string.IsNullOrWhiteSpace) || legIds.Distinct(StringComparer.Ordinal).Count() != 3)
+        var legIds = new[] { dto.CommonEdgeId, dto.NormalEdgeId, dto.Gd0ReverseEdgeId, dto.Gd1ReverseEdgeId };
+        if (legIds.Any(string.IsNullOrWhiteSpace) || legIds.Distinct(StringComparer.Ordinal).Count() != 4)
         {
-            errors.Add($"Switch {id} must name three different legs.");
+            errors.Add($"Switch {id} must name four different legs.");
             return false;
         }
 
@@ -572,7 +655,8 @@ public static class GuidewayLoader
             dto.ToeNodeId,
             dto.CommonEdgeId!,
             dto.NormalEdgeId!,
-            dto.ReverseEdgeId!,
+            dto.Gd0ReverseEdgeId!,
+            dto.Gd1ReverseEdgeId!,
             dto.DivergingSpeedMps);
         return true;
     }

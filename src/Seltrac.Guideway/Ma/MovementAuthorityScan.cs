@@ -226,7 +226,7 @@ public static class MovementAuthorityScan
                 if (sw is not null)
                 {
                     var allowed = route.SwitchPositions.TryGetValue(sw.Id, out var position)
-                        && sw.Connects(previous.Id, edge.Id, position);
+                        && sw.Connects(previous.Id, edge.Id, position, gd);
                     if (!allowed)
                     {
                         reason = MaEndReason.SwitchNotSet;
@@ -265,46 +265,53 @@ public static class MovementAuthorityScan
         out EdgeSense sense,
         out MaEndReason failure)
     {
-        if (edge.Alignment == EdgeAlignment.Gd0)
+        if (edge.Role == EdgeRole.Crossing)
         {
-            sense = gd == GuidewayDirection.Gd0 ? EdgeSense.With : EdgeSense.Against;
-            if (previous is null || Meets(previous, previousSense, edge, sense))
-            {
-                failure = default;
-                return true;
-            }
+            return TryCrossingSense(edge, gd, previous, previousSense, out sense, out failure);
+        }
 
-            var flipped = sense == EdgeSense.With ? EdgeSense.Against : EdgeSense.With;
-            failure = Meets(previous, previousSense, edge, flipped)
-                ? MaEndReason.DirectionReversed
-                : MaEndReason.PathDiscontinuous;
+        sense = gd == GuidewayDirection.Gd0 ? EdgeSense.With : EdgeSense.Against;
+        if (previous is null || Meets(previous, previousSense, edge, sense))
+        {
+            failure = default;
+            return true;
+        }
+
+        var flipped = sense == EdgeSense.With ? EdgeSense.Against : EdgeSense.With;
+        failure = Meets(previous, previousSense, edge, flipped)
+            ? MaEndReason.DirectionReversed
+            : MaEndReason.PathDiscontinuous;
+        return false;
+    }
+
+    private static bool TryCrossingSense(
+        Edge edge,
+        GuidewayDirection gd,
+        Edge? previous,
+        EdgeSense previousSense,
+        out EdgeSense sense,
+        out MaEndReason failure)
+    {
+        var designed = edge.Alignment == EdgeAlignment.Gd0
+            ? GuidewayDirection.Gd0
+            : GuidewayDirection.Gd1;
+        if (gd != designed)
+        {
+            sense = default;
+            failure = MaEndReason.DirectionReversed;
             return false;
         }
 
-        if (previous is null)
+        sense = EdgeSense.With;
+        if (previous is null || Meets(previous, previousSense, edge, sense))
         {
-            sense = gd == GuidewayDirection.Gd0 ? EdgeSense.With : EdgeSense.Against;
             failure = default;
             return true;
         }
 
-        var exit = ExitNode(previous, previousSense);
-        if (exit == edge.FromNodeId)
-        {
-            sense = EdgeSense.With;
-            failure = default;
-            return true;
-        }
-
-        if (exit == edge.ToNodeId)
-        {
-            sense = EdgeSense.Against;
-            failure = default;
-            return true;
-        }
-
-        sense = default;
-        failure = MaEndReason.PathDiscontinuous;
+        failure = Meets(previous, previousSense, edge, EdgeSense.Against)
+            ? MaEndReason.DirectionReversed
+            : MaEndReason.PathDiscontinuous;
         return false;
     }
 
@@ -313,7 +320,7 @@ public static class MovementAuthorityScan
         var speed = edge.NominalSpeedMps;
         foreach (var sw in guideway.Switches.Values)
         {
-            if (sw.ReverseEdgeId != edge.Id)
+            if (sw.Gd0ReverseEdgeId != edge.Id && sw.Gd1ReverseEdgeId != edge.Id)
             {
                 continue;
             }
@@ -363,12 +370,25 @@ public static class MovementAuthorityScan
 
     private static (double Lo, double Hi) Occupancy(TrainPose train, Edge edge)
     {
-        if (train.Facing == GuidewayDirection.Gd0)
+        if (FrontTowardTo(train, edge))
         {
             return (Math.Max(0d, train.OffsetM - train.LengthM), train.OffsetM);
         }
 
         return (train.OffsetM, Math.Min(edge.LengthM, train.OffsetM + train.LengthM));
+    }
+
+    private static bool FrontTowardTo(TrainPose train, Edge edge)
+    {
+        if (edge.Role == EdgeRole.Crossing)
+        {
+            var designed = edge.Alignment == EdgeAlignment.Gd0
+                ? GuidewayDirection.Gd0
+                : GuidewayDirection.Gd1;
+            return train.Facing == designed;
+        }
+
+        return train.Facing == GuidewayDirection.Gd0;
     }
 
     private static double? DistanceAlongSpan(ForwardSpan span, bool includeStart, double lo, double hi)

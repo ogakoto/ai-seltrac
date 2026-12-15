@@ -59,6 +59,8 @@ internal sealed class EdgeFile
     public string? AxleCounterSectionId { get; set; }
 
     public string? Alignment { get; set; }
+
+    public string? Role { get; set; }
 }
 
 internal sealed class SwitchFile
@@ -71,7 +73,9 @@ internal sealed class SwitchFile
 
     public string? NormalEdgeId { get; set; }
 
-    public string? ReverseEdgeId { get; set; }
+    public string? Gd0ReverseEdgeId { get; set; }
+
+    public string? Gd1ReverseEdgeId { get; set; }
 
     public double DivergingSpeedMps { get; set; }
 }
@@ -80,7 +84,9 @@ internal sealed class CrossoverFile
 {
     public string? Id { get; set; }
 
-    public string? EdgeId { get; set; }
+    public string? Gd0EdgeId { get; set; }
+
+    public string? Gd1EdgeId { get; set; }
 
     public List<string>? SwitchIds { get; set; }
 }
