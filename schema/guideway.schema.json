@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guideway.schema.json",
+  "title": "Seltrac logical guideway",
+  "description": "Logical guideway for one or more VCC sectors. Lengths are metres along the rail. Geographic coordinates are not part of this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lineId",
+    "sliceId",
+    "description",
+    "nodes",
+    "edges",
+    "switches",
+    "crossovers",
+    "platforms",
+    "trackCircuits",
+    "axleCounterSections",
+    "axleCounterHeads",
+    "virtualBlocks",
+    "sectors"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "guideway.v1" },
+    "lineId": { "type": "string", "minLength": 1 },
+    "sliceId": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "switches": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/switch" }
+    },
+    "crossovers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/crossover" }
+    },
+    "platforms": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/platform" }
+    },
+    "trackCircuits": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edgeDevice" }
+    },
+    "axleCounterSections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/axleCounterSection" }
+    },
+    "axleCounterHeads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/axleCounterHead" }
+    },
+    "virtualBlocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edgeDevice" }
+    },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sector" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["sector-boundary", "joint", "switch-toe"] }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fromNodeId",
+        "toNodeId",
+        "lengthM",
+        "trackId",
+        "nominalSpeedMps",
+        "virtualBlockId",
+        "trackCircuitId",
+        "axleCounterSectionId"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "fromNodeId": { "$ref": "#/$defs/id" },
+        "toNodeId": { "$ref": "#/$defs/id" },
+        "lengthM": { "type": "number", "exclusiveMinimum": 0 },
+        "trackId": { "$ref": "#/$defs/id" },
+        "nominalSpeedMps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Civil speed cap for this edge, metres per second, before switch diverging caps."
+        },
+        "virtualBlockId": { "$ref": "#/$defs/id" },
+        "trackCircuitId": { "$ref": "#/$defs/id" },
+        "axleCounterSectionId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "switch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "toeNodeId", "commonEdgeId", "normalEdgeId", "reverseEdgeId", "divergingSpeedMps"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "toeNodeId": { "$ref": "#/$defs/id" },
+        "commonEdgeId": { "$ref": "#/$defs/id" },
+        "normalEdgeId": { "$ref": "#/$defs/id" },
+        "reverseEdgeId": { "$ref": "#/$defs/id" },
+        "divergingSpeedMps": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "crossover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "edgeId", "switchIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "edgeId": { "$ref": "#/$defs/id" },
+        "switchIds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "trackId", "edgeId", "startM", "endM"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "trackId": { "$ref": "#/$defs/id" },
+        "edgeId": { "$ref": "#/$defs/id" },
+        "startM": { "type": "number", "minimum": 0 },
+        "endM": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "edgeDevice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "edgeIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "edgeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "axleCounterSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "edgeIds", "headIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "edgeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "headIds": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "axleCounterHead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nodeId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "nodeId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "sector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "edgeIds", "boundaryNodeIds", "overlaps"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "edgeIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "boundaryNodeIds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "overlaps": {
+          "type": "array",
+          "description": "Edges of this sector that a neighbour may need. Empty when the slice has a single sector.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["neighborSectorId", "edgeIds"],
+            "properties": {
+              "neighborSectorId": { "$ref": "#/$defs/id" },
+              "edgeIds": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

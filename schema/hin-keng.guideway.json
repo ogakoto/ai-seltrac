@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "guideway.v1",
+  "lineId": "TML",
+  "sliceId": "hin-keng",
+  "description": "Logical Hin Keng sandbox for one VCC sector. Lengths are metres along the rail. Not a survey and not a signalling diagram.",
+  "nodes": [
+    { "id": "N-W-UP", "kind": "sector-boundary" },
+    { "id": "N-UP-PF-W", "kind": "joint" },
+    { "id": "N-UP-PF-E", "kind": "joint" },
+    { "id": "N-SW-UP", "kind": "switch-toe" },
+    { "id": "N-E-UP", "kind": "sector-boundary" },
+    { "id": "N-E-DN", "kind": "sector-boundary" },
+    { "id": "N-SW-DN", "kind": "switch-toe" },
+    { "id": "N-DN-PF-E", "kind": "joint" },
+    { "id": "N-DN-PF-W", "kind": "joint" },
+    { "id": "N-W-DN", "kind": "sector-boundary" }
+  ],
+  "edges": [
+    {
+      "id": "E-UP-WEST",
+      "fromNodeId": "N-W-UP",
+      "toNodeId": "N-UP-PF-W",
+      "lengthM": 150,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-UP-WEST",
+      "trackCircuitId": "TC-UP-WEST",
+      "axleCounterSectionId": "AC-UP-WEST"
+    },
+    {
+      "id": "E-UP-PF",
+      "fromNodeId": "N-UP-PF-W",
+      "toNodeId": "N-UP-PF-E",
+      "lengthM": 210,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-UP-PF",
+      "trackCircuitId": "TC-UP-PF",
+      "axleCounterSectionId": "AC-UP-PF"
+    },
+    {
+      "id": "E-UP-THROAT",
+      "fromNodeId": "N-UP-PF-E",
+      "toNodeId": "N-SW-UP",
+      "lengthM": 60,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-UP-THROAT",
+      "trackCircuitId": "TC-UP-THROAT",
+      "axleCounterSectionId": "AC-UP-THROAT"
+    },
+    {
+      "id": "E-UP-EAST",
+      "fromNodeId": "N-SW-UP",
+      "toNodeId": "N-E-UP",
+      "lengthM": 120,
+      "trackId": "TK-UP",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-UP-EAST",
+      "trackCircuitId": "TC-UP-EAST",
+      "axleCounterSectionId": "AC-UP-EAST"
+    },
+    {
+      "id": "E-XO",
+      "fromNodeId": "N-SW-UP",
+      "toNodeId": "N-SW-DN",
+      "lengthM": 45,
+      "trackId": "TK-XO",
+      "nominalSpeedMps": 14,
+      "virtualBlockId": "VB-XO",
+      "trackCircuitId": "TC-XO",
+      "axleCounterSectionId": "AC-XO"
+    },
+    {
+      "id": "E-DN-EAST",
+      "fromNodeId": "N-E-DN",
+      "toNodeId": "N-SW-DN",
+      "lengthM": 120,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-DN-EAST",
+      "trackCircuitId": "TC-DN-EAST",
+      "axleCounterSectionId": "AC-DN-EAST"
+    },
+    {
+      "id": "E-DN-THROAT",
+      "fromNodeId": "N-SW-DN",
+      "toNodeId": "N-DN-PF-E",
+      "lengthM": 60,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-DN-THROAT",
+      "trackCircuitId": "TC-DN-THROAT",
+      "axleCounterSectionId": "AC-DN-THROAT"
+    },
+    {
+      "id": "E-DN-PF",
+      "fromNodeId": "N-DN-PF-E",
+      "toNodeId": "N-DN-PF-W",
+      "lengthM": 210,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 18,
+      "virtualBlockId": "VB-DN-PF",
+      "trackCircuitId": "TC-DN-PF",
+      "axleCounterSectionId": "AC-DN-PF"
+    },
+    {
+      "id": "E-DN-WEST",
+      "fromNodeId": "N-DN-PF-W",
+      "toNodeId": "N-W-DN",
+      "lengthM": 150,
+      "trackId": "TK-DN",
+      "nominalSpeedMps": 22,
+      "virtualBlockId": "VB-DN-WEST",
+      "trackCircuitId": "TC-DN-WEST",
+      "axleCounterSectionId": "AC-DN-WEST"
+    }
+  ],
+  "switches": [
+    {
+      "id": "SW-E-UP",
+      "toeNodeId": "N-SW-UP",
+      "commonEdgeId": "E-UP-THROAT",
+      "normalEdgeId": "E-UP-EAST",
+      "reverseEdgeId": "E-XO",
+      "divergingSpeedMps": 8
+    },
+    {
+      "id": "SW-E-DN",
+      "toeNodeId": "N-SW-DN",
+      "commonEdgeId": "E-DN-THROAT",
+      "normalEdgeId": "E-DN-EAST",
+      "reverseEdgeId": "E-XO",
+      "divergingSpeedMps": 8
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "XO-E",
+      "edgeId": "E-XO",
+      "switchIds": ["SW-E-UP", "SW-E-DN"]
+    }
+  ],
+  "platforms": [
+    {
+      "id": "PF-UP",
+      "name": "Platform 1",
+      "trackId": "TK-UP",
+      "edgeId": "E-UP-PF",
+      "startM": 0,
+      "endM": 210
+    },
+    {
+      "id": "PF-DN",
+      "name": "Platform 2",
+      "trackId": "TK-DN",
+      "edgeId": "E-DN-PF",
+      "startM": 0,
+      "endM": 210
+    }
+  ],
+  "trackCircuits": [
+    { "id": "TC-UP-WEST", "edgeIds": ["E-UP-WEST"] },
+    { "id": "TC-UP-PF", "edgeIds": ["E-UP-PF"] },
+    { "id": "TC-UP-THROAT", "edgeIds": ["E-UP-THROAT"] },
+    { "id": "TC-UP-EAST", "edgeIds": ["E-UP-EAST"] },
+    { "id": "TC-XO", "edgeIds": ["E-XO"] },
+    { "id": "TC-DN-EAST", "edgeIds": ["E-DN-EAST"] },
+    { "id": "TC-DN-THROAT", "edgeIds": ["E-DN-THROAT"] },
+    { "id": "TC-DN-PF", "edgeIds": ["E-DN-PF"] },
+    { "id": "TC-DN-WEST", "edgeIds": ["E-DN-WEST"] }
+  ],
+  "axleCounterHeads": [
+    { "id": "ACH-W-UP", "nodeId": "N-W-UP" },
+    { "id": "ACH-UP-PF-W", "nodeId": "N-UP-PF-W" },
+    { "id": "ACH-UP-PF-E", "nodeId": "N-UP-PF-E" },
+    { "id": "ACH-SW-UP", "nodeId": "N-SW-UP" },
+    { "id": "ACH-E-UP", "nodeId": "N-E-UP" },
+    { "id": "ACH-E-DN", "nodeId": "N-E-DN" },
+    { "id": "ACH-SW-DN", "nodeId": "N-SW-DN" },
+    { "id": "ACH-DN-PF-E", "nodeId": "N-DN-PF-E" },
+    { "id": "ACH-DN-PF-W", "nodeId": "N-DN-PF-W" },
+    { "id": "ACH-W-DN", "nodeId": "N-W-DN" }
+  ],
+  "axleCounterSections": [
+    { "id": "AC-UP-WEST", "edgeIds": ["E-UP-WEST"], "headIds": ["ACH-W-UP", "ACH-UP-PF-W"] },
+    { "id": "AC-UP-PF", "edgeIds": ["E-UP-PF"], "headIds": ["ACH-UP-PF-W", "ACH-UP-PF-E"] },
+    { "id": "AC-UP-THROAT", "edgeIds": ["E-UP-THROAT"], "headIds": ["ACH-UP-PF-E", "ACH-SW-UP"] },
+    { "id": "AC-UP-EAST", "edgeIds": ["E-UP-EAST"], "headIds": ["ACH-SW-UP", "ACH-E-UP"] },
+    { "id": "AC-XO", "edgeIds": ["E-XO"], "headIds": ["ACH-SW-UP", "ACH-SW-DN"] },
+    { "id": "AC-DN-EAST", "edgeIds": ["E-DN-EAST"], "headIds": ["ACH-E-DN", "ACH-SW-DN"] },
+    { "id": "AC-DN-THROAT", "edgeIds": ["E-DN-THROAT"], "headIds": ["ACH-SW-DN", "ACH-DN-PF-E"] },
+    { "id": "AC-DN-PF", "edgeIds": ["E-DN-PF"], "headIds": ["ACH-DN-PF-E", "ACH-DN-PF-W"] },
+    { "id": "AC-DN-WEST", "edgeIds": ["E-DN-WEST"], "headIds": ["ACH-DN-PF-W", "ACH-W-DN"] }
+  ],
+  "virtualBlocks": [
+    { "id": "VB-UP-WEST", "edgeIds": ["E-UP-WEST"] },
+    { "id": "VB-UP-PF", "edgeIds": ["E-UP-PF"] },
+    { "id": "VB-UP-THROAT", "edgeIds": ["E-UP-THROAT"] },
+    { "id": "VB-UP-EAST", "edgeIds": ["E-UP-EAST"] },
+    { "id": "VB-XO", "edgeIds": ["E-XO"] },
+    { "id": "VB-DN-EAST", "edgeIds": ["E-DN-EAST"] },
+    { "id": "VB-DN-THROAT", "edgeIds": ["E-DN-THROAT"] },
+    { "id": "VB-DN-PF", "edgeIds": ["E-DN-PF"] },
+    { "id": "VB-DN-WEST", "edgeIds": ["E-DN-WEST"] }
+  ],
+  "sectors": [
+    {
+      "id": "VCC-HK",
+      "edgeIds": [
+        "E-UP-WEST",
+        "E-UP-PF",
+        "E-UP-THROAT",
+        "E-UP-EAST",
+        "E-XO",
+        "E-DN-EAST",
+        "E-DN-THROAT",
+        "E-DN-PF",
+        "E-DN-WEST"
+      ],
+      "boundaryNodeIds": ["N-W-UP", "N-E-UP", "N-E-DN", "N-W-DN"],
+      "overlaps": []
+    }
+  ]
+}
