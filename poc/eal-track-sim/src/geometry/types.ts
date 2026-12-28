@@ -1,0 +1,36 @@
+export interface Vec2 {
+  x: number;
+  y: number;
+}
+
+export interface Pose extends Vec2 {
+  /** Radians, math angle from +X (east), CCW toward +Y (north). */
+  heading: number;
+  /** Curvature κ = 1/R (signed: + = left / CCW). */
+  kappa: number;
+  chainage: number;
+}
+
+export type ElementKind = "straight" | "clothoid" | "arc";
+
+export interface TrackElement {
+  kind: ElementKind;
+  s0: number;
+  s1: number;
+  /** Pose at s0 in local metres (x=east, y=north). */
+  start: Pose;
+  /** Absolute radius; Infinity for straight. */
+  radius: number;
+  length: number;
+  label: string;
+  /** Signed constant kappa for arcs; unused for straight. */
+  kappa?: number;
+  /** Clothoid start/end curvature. */
+  kappa0?: number;
+  kappa1?: number;
+}
+
+export interface SampledPoint extends Pose {
+  elementIndex: number;
+  label: string;
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EAL Track Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Alignment POC</p>
+          <h1>EAL Track Runner</h1>
+          <p class="lede">
+            Drive a train on reconstructed <span>EAL_Down_HUH</span> centerline
+            geometry (straights, clothoids, arcs).
+          </p>
+        </div>
+        <div class="hud" id="hud">
+          <div class="metric">
+            <span class="label">Chainage</span>
+            <span class="value" id="hud-chainage">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Speed</span>
+            <span class="value" id="hud-speed">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Element</span>
+            <span class="value" id="hud-element">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Radius</span>
+            <span class="value" id="hud-radius">—</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="track" aria-label="Track plan view"></canvas>
+        <div class="controls">
+          <p class="hint">
+            <kbd>W</kbd>/<kbd>↑</kbd> accelerate · <kbd>S</kbd>/<kbd>↓</kbd>
+            brake · <kbd>Space</kbd> emergency brake · drag to pan · scroll to
+            zoom
+          </p>
+          <div class="buttons">
+            <button type="button" id="btn-reset">Reset train</button>
+            <button type="button" id="btn-fit">Fit alignment</button>
+            <label class="toggle">
+              <input type="checkbox" id="chk-labels" checked />
+              Control points
+            </label>
+          </div>
+        </div>
+      </main>
+
+      <footer class="note">
+        Sample data digitized from an <code>EAL_Down_HUH</code> alignment
+        export. PC northing/easting adjusted so ST→PC stays a true tangent
+        (OCR digit ambiguity). Cant not present in sample → treated as 0.
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
