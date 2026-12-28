@@ -92,6 +92,12 @@ body {
   animation: rise 0.7s ease-out 0.08s both;
 }
 
+.brand .lede code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
 .metric {
   display: grid;
   gap: 0.15rem;
@@ -196,6 +202,81 @@ button:hover {
   align-items: center;
   color: var(--muted);
   padding: 0.35rem 0.5rem;
+}
+
+.switch-panel {
+  padding: 0.9rem 1rem 1.1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  animation: rise 0.75s ease-out 0.16s both;
+}
+
+.switch-panel h2 {
+  margin: 0 0 0.35rem;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.switch-help {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.switch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.switch-btn {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  min-width: 9.5rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.switch-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.switch-btn .sw-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.switch-btn .sw-pos {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.switch-btn.normal {
+  border-color: rgba(31, 111, 139, 0.45);
+  box-shadow: inset 3px 0 0 #1f6f8b;
+}
+
+.switch-btn.normal .sw-pos {
+  color: #1f6f8b;
+}
+
+.switch-btn.reverse {
+  border-color: rgba(196, 92, 38, 0.5);
+  box-shadow: inset 3px 0 0 #c45c26;
+}
+
+.switch-btn.reverse .sw-pos {
+  color: #c45c26;
 }
 
 .note {

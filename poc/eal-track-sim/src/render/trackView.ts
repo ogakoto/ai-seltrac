@@ -1,5 +1,6 @@
 import type { AlignmentModel } from "../geometry/alignment";
 import { leftNormal } from "../geometry/math";
+import type { TrackNetwork } from "../network/trackNetwork";
 import type { TrainState } from "../sim/train";
 
 const GAUGE = 1.435;
@@ -46,7 +47,7 @@ function worldToScreen(
 ): { sx: number; sy: number } {
   return {
     sx: width / 2 + (x - cam.x) * cam.scale,
-    sy: height / 2 - (y - cam.y) * cam.scale, // Y up in world
+    sy: height / 2 - (y - cam.y) * cam.scale,
   };
 }
 
@@ -63,15 +64,33 @@ export function screenToWorld(
   };
 }
 
-const ELEMENT_COLORS: Record<string, string> = {
-  straight: "#6b7280",
-  clothoid: "#c45c26",
-  arc: "#1f6f8b",
+const TRACK_STYLE: Record<
+  string,
+  { center: string; ballast: string; dim: string }
+> = {
+  NSL_Down: { center: "#1f6f8b", ballast: "rgba(31,111,139,0.22)", dim: "rgba(31,111,139,0.35)" },
+  NSL_Up: { center: "#c45c26", ballast: "rgba(196,92,38,0.18)", dim: "rgba(196,92,38,0.32)" },
+  NSL_CES_Down: { center: "#3d6b4f", ballast: "rgba(61,107,79,0.18)", dim: "rgba(61,107,79,0.32)" },
+  NSL_CES_Up: { center: "#8a6d3b", ballast: "rgba(138,109,59,0.18)", dim: "rgba(138,109,59,0.32)" },
+  NSL_HUH_XOVER_1: { center: "#6b4f8b", ballast: "rgba(107,79,139,0.15)", dim: "rgba(107,79,139,0.45)" },
+  NSL_HUH_XOVER_2: { center: "#6b4f8b", ballast: "rgba(107,79,139,0.15)", dim: "rgba(107,79,139,0.45)" },
+  NSL_CES_XOVER_1: { center: "#5a6a7a", ballast: "rgba(90,106,122,0.15)", dim: "rgba(90,106,122,0.45)" },
+  NSL_CES_XOVER_2: { center: "#5a6a7a", ballast: "rgba(90,106,122,0.15)", dim: "rgba(90,106,122,0.45)" },
 };
+
+function styleFor(id: string) {
+  return (
+    TRACK_STYLE[id] ?? {
+      center: "#6b7280",
+      ballast: "rgba(72,68,62,0.2)",
+      dim: "rgba(107,114,128,0.35)",
+    }
+  );
+}
 
 export function drawScene(
   ctx: CanvasRenderingContext2D,
-  alignment: AlignmentModel,
+  network: TrackNetwork,
   train: TrainState,
   cam: Camera,
   opts: { showLabels: boolean; t: number },
@@ -79,7 +98,6 @@ export function drawScene(
   const { width, height } = ctx.canvas;
   ctx.clearRect(0, 0, width, height);
 
-  // Atmospheric ground
   const g = ctx.createLinearGradient(0, 0, width, height);
   g.addColorStop(0, "#e7e2d6");
   g.addColorStop(0.55, "#d9e0e4");
@@ -88,13 +106,23 @@ export function drawScene(
   ctx.fillRect(0, 0, width, height);
 
   drawGrid(ctx, cam, width, height);
-  drawBallast(ctx, alignment, cam, width, height);
-  drawRails(ctx, alignment, cam, width, height);
-  if (opts.showLabels) {
-    drawControlPoints(ctx, alignment, cam, width, height);
+
+  // Inactive tracks first, active on top
+  for (const id of network.trackOrder) {
+    if (id === train.trackId) continue;
+    drawTrack(ctx, network.tracks[id], cam, width, height, false);
   }
-  drawTrain(ctx, alignment, train, cam, width, height, opts.t);
+  drawTrack(ctx, network.tracks[train.trackId], cam, width, height, true);
+
+  drawSwitches(ctx, network, train, cam, width, height, opts.t);
+
+  if (opts.showLabels && cam.scale > 0.35) {
+    drawControlPoints(ctx, network.tracks[train.trackId], cam, width, height);
+  }
+
+  drawTrain(ctx, network.tracks[train.trackId], train, cam, width, height, opts.t);
   drawCompass(ctx, width, height);
+  drawLegend(ctx, network, train, width);
 }
 
 function drawGrid(
@@ -132,111 +160,147 @@ function drawGrid(
   ctx.restore();
 }
 
-function drawBallast(
+function drawTrack(
   ctx: CanvasRenderingContext2D,
   alignment: AlignmentModel,
   cam: Camera,
   width: number,
   height: number,
+  active: boolean,
 ): void {
-  const half = 2.2;
+  if (!alignment?.samples.length) return;
+  const style = styleFor(alignment.name);
+  const alpha = active ? 1 : 0.55;
+
+  // Ballast
+  const half = active ? 2.0 : 1.4;
   ctx.beginPath();
   for (let i = 0; i < alignment.samples.length; i++) {
     const p = alignment.samples[i];
     const n = leftNormal(p.heading);
-    const x = p.x + n.x * half;
-    const y = p.y + n.y * half;
-    const s = worldToScreen(cam, width, height, x, y);
+    const s = worldToScreen(cam, width, height, p.x + n.x * half, p.y + n.y * half);
     if (i === 0) ctx.moveTo(s.sx, s.sy);
     else ctx.lineTo(s.sx, s.sy);
   }
   for (let i = alignment.samples.length - 1; i >= 0; i--) {
     const p = alignment.samples[i];
     const n = leftNormal(p.heading);
-    const x = p.x - n.x * half;
-    const y = p.y - n.y * half;
-    const s = worldToScreen(cam, width, height, x, y);
+    const s = worldToScreen(cam, width, height, p.x - n.x * half, p.y - n.y * half);
     ctx.lineTo(s.sx, s.sy);
   }
   ctx.closePath();
-  ctx.fillStyle = "rgba(72, 68, 62, 0.35)";
+  ctx.fillStyle = style.ballast;
+  ctx.globalAlpha = alpha;
   ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Centerline
+  ctx.beginPath();
+  for (let k = 0; k < alignment.samples.length; k++) {
+    const p = alignment.samples[k];
+    const s = worldToScreen(cam, width, height, p.x, p.y);
+    if (k === 0) ctx.moveTo(s.sx, s.sy);
+    else ctx.lineTo(s.sx, s.sy);
+  }
+  ctx.strokeStyle = active ? style.center : style.dim;
+  ctx.lineWidth = Math.max(active ? 2.2 : 1.4, cam.scale * (active ? 0.4 : 0.22));
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  if (active || cam.scale > 0.8) {
+    for (const side of [-RAIL_HALF, RAIL_HALF]) {
+      ctx.beginPath();
+      for (let k = 0; k < alignment.samples.length; k++) {
+        const p = alignment.samples[k];
+        const n = leftNormal(p.heading);
+        const s = worldToScreen(
+          cam,
+          width,
+          height,
+          p.x + n.x * side,
+          p.y + n.y * side,
+        );
+        if (k === 0) ctx.moveTo(s.sx, s.sy);
+        else ctx.lineTo(s.sx, s.sy);
+      }
+      ctx.strokeStyle = active
+        ? "rgba(28, 32, 36, 0.85)"
+        : "rgba(28, 32, 36, 0.35)";
+      ctx.lineWidth = Math.max(1, cam.scale * 0.1);
+      ctx.stroke();
+    }
+  }
 }
 
-function drawRails(
+function drawSwitches(
   ctx: CanvasRenderingContext2D,
-  alignment: AlignmentModel,
+  network: TrackNetwork,
+  train: TrainState,
   cam: Camera,
   width: number,
   height: number,
+  t: number,
 ): void {
-  // Centerline colored by element
-  let i = 0;
-  while (i < alignment.samples.length - 1) {
-    const el = alignment.elements[alignment.samples[i].elementIndex];
-    const color = ELEMENT_COLORS[el.kind] ?? "#444";
-    ctx.beginPath();
-    const start = worldToScreen(
-      cam,
-      width,
-      height,
-      alignment.samples[i].x,
-      alignment.samples[i].y,
-    );
-    ctx.moveTo(start.sx, start.sy);
-    let j = i + 1;
-    while (
-      j < alignment.samples.length &&
-      alignment.samples[j].elementIndex === alignment.samples[i].elementIndex
-    ) {
-      const s = worldToScreen(
-        cam,
-        width,
-        height,
-        alignment.samples[j].x,
-        alignment.samples[j].y,
-      );
-      ctx.lineTo(s.sx, s.sy);
-      j++;
-    }
-    // include first point of next element for continuity
-    if (j < alignment.samples.length) {
-      const s = worldToScreen(
-        cam,
-        width,
-        height,
-        alignment.samples[j].x,
-        alignment.samples[j].y,
-      );
-      ctx.lineTo(s.sx, s.sy);
-    }
-    ctx.strokeStyle = color;
-    ctx.lineWidth = Math.max(2, cam.scale * 0.35);
-    ctx.lineJoin = "round";
-    ctx.stroke();
-    i = Math.max(j, i + 1);
-  }
+  ctx.save();
+  ctx.font = "700 10px 'IBM Plex Mono', monospace";
+  for (const sw of network.switches) {
+    const pos = network.positions[sw.id] ?? "normal";
+    const reversed = pos === "reverse";
+    const s = worldToScreen(cam, width, height, sw.x, sw.y);
+    const r = Math.max(6, Math.min(14, cam.scale * 2.5));
 
-  // Twin rails
-  for (const side of [-RAIL_HALF, RAIL_HALF]) {
+    const nearTrain =
+      hypotScreen(s.sx, s.sy, width, height, network, train, cam) < 90;
+    const pulse = nearTrain ? 0.55 + 0.25 * Math.sin(t * 4) : 0.9;
+
     ctx.beginPath();
-    for (let k = 0; k < alignment.samples.length; k++) {
-      const p = alignment.samples[k];
-      const n = leftNormal(p.heading);
-      const s = worldToScreen(
-        cam,
-        width,
-        height,
-        p.x + n.x * side,
-        p.y + n.y * side,
-      );
-      if (k === 0) ctx.moveTo(s.sx, s.sy);
-      else ctx.lineTo(s.sx, s.sy);
-    }
-    ctx.strokeStyle = "rgba(28, 32, 36, 0.85)";
-    ctx.lineWidth = Math.max(1.2, cam.scale * 0.12);
+    ctx.arc(s.sx, s.sy, r + 3, 0, Math.PI * 2);
+    ctx.fillStyle = reversed
+      ? `rgba(196, 92, 38, ${0.25 * pulse})`
+      : `rgba(31, 111, 139, ${0.2 * pulse})`;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(s.sx, s.sy, r, 0, Math.PI * 2);
+    ctx.fillStyle = reversed ? "#c45c26" : "#1f6f8b";
+    ctx.fill();
+    ctx.strokeStyle = "#f7f3ec";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
+
+    ctx.fillStyle = "#f7f3ec";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(reversed ? "R" : "N", s.sx, s.sy + 0.5);
+
+    if (cam.scale > 0.25) {
+      ctx.fillStyle = "rgba(26,31,36,0.85)";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      const label = sw.name.replace(/^NSL_/, "");
+      ctx.fillText(label, s.sx + r + 5, s.sy - 2);
+      ctx.fillStyle = reversed ? "#c45c26" : "#1f6f8b";
+      ctx.textBaseline = "top";
+      ctx.fillText(reversed ? "REVERSE" : "NORMAL", s.sx + r + 5, s.sy + 2);
+    }
   }
+  ctx.restore();
+}
+
+function hypotScreen(
+  sx: number,
+  sy: number,
+  width: number,
+  height: number,
+  network: TrackNetwork,
+  train: TrainState,
+  cam: Camera,
+): number {
+  const track = network.tracks[train.trackId];
+  if (!track) return Infinity;
+  const pose = track.poseAt(train.chainage);
+  const p = worldToScreen(cam, width, height, pose.x, pose.y);
+  return Math.hypot(p.sx - sx, p.sy - sy);
 }
 
 function drawControlPoints(
@@ -247,15 +311,17 @@ function drawControlPoints(
   height: number,
 ): void {
   ctx.save();
-  ctx.font = "600 11px 'IBM Plex Mono', monospace";
+  ctx.font = "600 10px 'IBM Plex Mono', monospace";
   for (const p of alignment.controlLocal) {
     const s = worldToScreen(cam, width, height, p.x, p.y);
     ctx.fillStyle = "#1a1f24";
     ctx.beginPath();
-    ctx.arc(s.sx, s.sy, 4, 0, Math.PI * 2);
+    ctx.arc(s.sx, s.sy, 3, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "rgba(26, 31, 36, 0.8)";
-    ctx.fillText(p.type, s.sx + 8, s.sy - 6);
+    if (cam.scale > 1.2) {
+      ctx.fillStyle = "rgba(26, 31, 36, 0.75)";
+      ctx.fillText(p.type, s.sx + 6, s.sy - 5);
+    }
   }
   ctx.restore();
 }
@@ -269,6 +335,7 @@ function drawTrain(
   height: number,
   t: number,
 ): void {
+  if (!alignment) return;
   const pose = alignment.poseAt(train.chainage);
   const s = worldToScreen(cam, width, height, pose.x, pose.y);
   const len = Math.max(18, cam.scale * 8);
@@ -276,10 +343,8 @@ function drawTrain(
 
   ctx.save();
   ctx.translate(s.sx, s.sy);
-  // Screen rotation: world heading from +X, screen Y is flipped
   ctx.rotate(-pose.heading);
 
-  // Soft pulse shadow
   const pulse = 0.35 + 0.15 * Math.sin(t * 3);
   ctx.fillStyle = `rgba(196, 92, 38, ${pulse})`;
   ctx.beginPath();
@@ -293,10 +358,42 @@ function drawTrain(
   ctx.fill();
   ctx.stroke();
 
-  // Cab window toward +chainage (nose)
   ctx.fillStyle = "#f2b705";
   ctx.fillRect(len / 2 - len * 0.22, -wid * 0.28, len * 0.16, wid * 0.56);
 
+  ctx.restore();
+}
+
+function drawLegend(
+  ctx: CanvasRenderingContext2D,
+  network: TrackNetwork,
+  train: TrainState,
+  width: number,
+): void {
+  const items = network.trackOrder.filter((id) => !id.includes("XOVER"));
+  const xovers = network.trackOrder.filter((id) => id.includes("XOVER"));
+  const rows = [...items, ...xovers.slice(0, 1)];
+  ctx.save();
+  ctx.font = "600 10px Manrope, sans-serif";
+  let y = 14;
+  const x = 12;
+  for (const id of rows) {
+    const style = styleFor(id);
+    const active = id === train.trackId;
+    ctx.fillStyle = style.center;
+    ctx.fillRect(x, y - 6, 14, 4);
+    ctx.fillStyle = active ? "#1a1f24" : "rgba(26,31,36,0.55)";
+    const label = id.replace(/^NSL_/, "").replace(/_/g, " ");
+    ctx.fillText(active ? `● ${label}` : label, x + 20, y);
+    y += 14;
+  }
+  if (xovers.length) {
+    ctx.fillStyle = styleFor(xovers[0]).center;
+    ctx.fillRect(x, y - 6, 14, 4);
+    ctx.fillStyle = "rgba(26,31,36,0.55)";
+    ctx.fillText("crossovers", x + 20, y);
+  }
+  void width;
   ctx.restore();
 }
 
@@ -338,4 +435,23 @@ function drawCompass(
   ctx.font = "700 10px Manrope, sans-serif";
   ctx.fillText("N", x - 4, y - 18);
   ctx.restore();
+}
+
+/** Hit-test switches in screen space; returns switch id or null. */
+export function hitSwitch(
+  network: TrackNetwork,
+  cam: Camera,
+  width: number,
+  height: number,
+  sx: number,
+  sy: number,
+  radiusPx = 16,
+): string | null {
+  let best: { id: string; d: number } | null = null;
+  for (const sw of network.switches) {
+    const p = worldToScreen(cam, width, height, sw.x, sw.y);
+    const d = Math.hypot(p.sx - sx, p.sy - sy);
+    if (d <= radiusPx && (!best || d < best.d)) best = { id: sw.id, d };
+  }
+  return best?.id ?? null;
 }

@@ -1,41 +1,58 @@
-import { EAL_DOWN_HUH } from "./data/ealDownHuh";
+import csvText from "./data/test_alignment.csv?raw";
+import { parseAlignmentCsv } from "./data/parseAlignmentCsv";
+import { formatChainage, formatRadius } from "./geometry/alignment";
 import {
-  buildAlignment,
-  formatChainage,
-  formatRadius,
-} from "./geometry/alignment";
+  buildTrackNetwork,
+  fitNetworkCamera,
+  nearestSwitch,
+  toggleSwitch,
+} from "./network/trackNetwork";
 import {
   drawScene,
-  fitCamera,
+  hitSwitch,
   screenToWorld,
   type Camera,
 } from "./render/trackView";
 import { createTrain, stepTrain, type TrainState } from "./sim/train";
 import "./style.css";
 
-const alignment = buildAlignment(EAL_DOWN_HUH.name, EAL_DOWN_HUH.points, 0.5);
-console.info(
-  `[${alignment.name}] elements=${alignment.elements.length}`,
-  "residuals(m)=",
-  alignment.residuals.map((r) => `${r.type}:${r.errorM.toFixed(3)}`).join(", "),
-);
+const alignments = parseAlignmentCsv(csvText);
+const network = buildTrackNetwork(alignments, 1);
+
+for (const id of network.trackOrder) {
+  const t = network.tracks[id];
+  const worst = t.residuals
+    .slice()
+    .sort((a, b) => b.errorM - a.errorM)[0];
+  console.info(
+    `[${id}] elements=${t.elements.length} maxResidual=${worst?.errorM.toFixed(3) ?? "—"}`,
+  );
+}
 
 const canvas = document.querySelector<HTMLCanvasElement>("#track")!;
 const ctx = canvas.getContext("2d")!;
 
+const hudTrack = document.querySelector("#hud-track")!;
 const hudChainage = document.querySelector("#hud-chainage")!;
 const hudSpeed = document.querySelector("#hud-speed")!;
 const hudElement = document.querySelector("#hud-element")!;
 const hudRadius = document.querySelector("#hud-radius")!;
+const hudSwitch = document.querySelector("#hud-switch")!;
 const chkLabels = document.querySelector<HTMLInputElement>("#chk-labels")!;
+const switchList = document.querySelector("#switch-list")!;
 
-let train: TrainState = createTrain(alignment);
+let train: TrainState = createTrain(network, "NSL_Down");
 let camera: Camera = { x: 0, y: 0, scale: 1 };
 let showLabels = true;
 let keys = new Set<string>();
 let dragging = false;
 let lastPointer = { x: 0, y: 0 };
 let followTrain = true;
+let suppressClick = false;
+
+function shortName(id: string): string {
+  return id.replace(/^NSL_/, "").replace(/_/g, " ");
+}
 
 function resize(): void {
   const rect = canvas.getBoundingClientRect();
@@ -47,13 +64,39 @@ function resize(): void {
 
 function fit(): void {
   const rect = canvas.getBoundingClientRect();
-  camera = fitCamera(alignment, rect.width, rect.height);
+  camera = fitNetworkCamera(network, rect.width, rect.height);
   followTrain = false;
 }
 
 function resetTrain(): void {
-  train = createTrain(alignment);
+  train = createTrain(network, "NSL_Down");
   followTrain = true;
+}
+
+function renderSwitchPanel(): void {
+  switchList.innerHTML = "";
+  for (const sw of network.switches) {
+    const pos = network.positions[sw.id] ?? "normal";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `switch-btn ${pos}`;
+    btn.dataset.switchId = sw.id;
+    btn.innerHTML = `<span class="sw-name">${sw.name}</span><span class="sw-pos">${pos === "reverse" ? "REVERSE" : "NORMAL"}</span>`;
+    btn.title =
+      pos === "reverse" ? sw.reverseLabel : sw.normalLabel;
+    btn.addEventListener("click", () => {
+      toggleSwitch(network, sw.id);
+      renderSwitchPanel();
+    });
+    switchList.appendChild(btn);
+  }
+}
+
+function toggleNearestSwitch(): void {
+  const sw = nearestSwitch(network, train.trackId, train.chainage, 120);
+  if (!sw) return;
+  toggleSwitch(network, sw.id);
+  renderSwitchPanel();
 }
 
 document.querySelector("#btn-reset")!.addEventListener("click", resetTrain);
@@ -66,11 +109,26 @@ window.addEventListener("keydown", (e) => {
   keys.add(e.code);
   if (["ArrowUp", "ArrowDown", "Space"].includes(e.code)) e.preventDefault();
   if (e.code === "Space") train = { ...train, throttle: 0, speed: 0 };
+  if (e.code === "KeyT") {
+    e.preventDefault();
+    toggleNearestSwitch();
+  }
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 
 canvas.addEventListener("pointerdown", (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left;
+  const sy = e.clientY - rect.top;
+  const hit = hitSwitch(network, camera, rect.width, rect.height, sx, sy, 18);
+  if (hit) {
+    toggleSwitch(network, hit);
+    renderSwitchPanel();
+    suppressClick = true;
+    return;
+  }
   dragging = true;
+  suppressClick = false;
   followTrain = false;
   lastPointer = { x: e.clientX, y: e.clientY };
   canvas.setPointerCapture(e.pointerId);
@@ -80,14 +138,19 @@ canvas.addEventListener("pointerup", () => {
 });
 canvas.addEventListener("pointermove", (e) => {
   if (!dragging) return;
-  const rect = canvas.getBoundingClientRect();
+  if (Math.hypot(e.clientX - lastPointer.x, e.clientY - lastPointer.y) > 3) {
+    suppressClick = true;
+  }
   const dx = e.clientX - lastPointer.x;
   const dy = e.clientY - lastPointer.y;
   lastPointer = { x: e.clientX, y: e.clientY };
-  // Convert screen delta to world
   camera.x -= dx / camera.scale;
   camera.y += dy / camera.scale;
-  void rect;
+});
+canvas.addEventListener("click", () => {
+  if (suppressClick) {
+    suppressClick = false;
+  }
 });
 canvas.addEventListener(
   "wheel",
@@ -98,7 +161,7 @@ canvas.addEventListener(
     const sy = e.clientY - rect.top;
     const before = screenToWorld(camera, rect.width, rect.height, sx, sy);
     const factor = e.deltaY > 0 ? 0.9 : 1.1;
-    camera.scale = Math.min(40, Math.max(0.4, camera.scale * factor));
+    camera.scale = Math.min(40, Math.max(0.05, camera.scale * factor));
     const after = screenToWorld(camera, rect.width, rect.height, sx, sy);
     camera.x += before.x - after.x;
     camera.y += before.y - after.y;
@@ -120,31 +183,42 @@ function frame(now: number): void {
   if (keys.has("KeyW") || keys.has("ArrowUp")) throttle += 1;
   if (keys.has("KeyS") || keys.has("ArrowDown")) throttle -= 1;
   train = { ...train, throttle };
-  train = stepTrain(train, alignment, dt);
+  train = stepTrain(train, network, dt);
 
-  if (followTrain) {
-    const pose = alignment.poseAt(train.chainage);
+  const track = network.tracks[train.trackId];
+  if (followTrain && track) {
+    const pose = track.poseAt(train.chainage);
     camera.x += (pose.x - camera.x) * Math.min(1, dt * 4);
     camera.y += (pose.y - camera.y) * Math.min(1, dt * 4);
   }
 
-  const rect = canvas.getBoundingClientRect();
-  drawScene(ctx, alignment, train, camera, {
+  drawScene(ctx, network, train, camera, {
     showLabels,
     t: now / 1000,
   });
 
-  const pose = alignment.poseAt(train.chainage);
-  hudChainage.textContent = formatChainage(pose.chainage);
-  hudSpeed.textContent = `${((train.speed * 3.6).toFixed(1))} km/h`;
-  hudElement.textContent = pose.label;
-  hudRadius.textContent = formatRadius(pose.radius);
+  if (track) {
+    const pose = track.poseAt(train.chainage);
+    hudTrack.textContent = shortName(train.trackId);
+    hudChainage.textContent = formatChainage(pose.chainage);
+    hudSpeed.textContent = `${(train.speed * 3.6).toFixed(1)} km/h`;
+    hudElement.textContent = pose.label;
+    hudRadius.textContent = formatRadius(pose.radius);
 
-  void rect;
+    const near = nearestSwitch(network, train.trackId, train.chainage, 120);
+    if (near) {
+      const pos = network.positions[near.id] ?? "normal";
+      hudSwitch.textContent = `${near.name}: ${pos === "reverse" ? "REVERSE" : "NORMAL"} (T)`;
+    } else {
+      hudSwitch.textContent = "—";
+    }
+  }
+
   requestAnimationFrame(frame);
 }
 
 resize();
 fit();
 followTrain = true;
+renderSwitchPanel();
 requestAnimationFrame(frame);

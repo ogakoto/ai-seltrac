@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EAL Track Runner</title>
+    <title>NSL Track Runner</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,13 +16,17 @@
       <header class="top">
         <div class="brand">
           <p class="eyebrow">Alignment POC</p>
-          <h1>EAL Track Runner</h1>
+          <h1>NSL Track Runner</h1>
           <p class="lede">
-            Drive a train on reconstructed <span>EAL_Down_HUH</span> centerline
-            geometry (straights, clothoids, arcs).
+            All alignments from <code>test_alignment.csv</code>, linked by
+            switches at HUH / CES crossovers so the train can change tracks.
           </p>
         </div>
         <div class="hud" id="hud">
+          <div class="metric">
+            <span class="label">Track</span>
+            <span class="value" id="hud-track">—</span>
+          </div>
           <div class="metric">
             <span class="label">Chainage</span>
             <span class="value" id="hud-chainage">—</span>
@@ -39,6 +43,10 @@
             <span class="label">Radius</span>
             <span class="value" id="hud-radius">—</span>
           </div>
+          <div class="metric">
+            <span class="label">Nearest switch</span>
+            <span class="value" id="hud-switch">—</span>
+          </div>
         </div>
       </header>
 
@@ -46,13 +54,13 @@
         <canvas id="track" aria-label="Track plan view"></canvas>
         <div class="controls">
           <p class="hint">
-            <kbd>W</kbd>/<kbd>↑</kbd> accelerate · <kbd>S</kbd>/<kbd>↓</kbd>
-            brake · <kbd>Space</kbd> emergency brake · drag to pan · scroll to
-            zoom
+            <kbd>W</kbd>/<kbd>↑</kbd> accel · <kbd>S</kbd>/<kbd>↓</kbd> brake ·
+            <kbd>Space</kbd> stop · <kbd>T</kbd> toggle nearest switch · click
+            switch marker / panel · drag pan · scroll zoom
           </p>
           <div class="buttons">
             <button type="button" id="btn-reset">Reset train</button>
-            <button type="button" id="btn-fit">Fit alignment</button>
+            <button type="button" id="btn-fit">Fit network</button>
             <label class="toggle">
               <input type="checkbox" id="chk-labels" checked />
               Control points
@@ -61,10 +69,20 @@
         </div>
       </main>
 
+      <section class="switch-panel" aria-label="Switch levers">
+        <h2>Switches</h2>
+        <p class="switch-help">
+          <strong>NORMAL</strong> stays on the through route.
+          <strong>REVERSE</strong> takes the crossover / branch. Click a lever
+          or the map marker; press <kbd>T</kbd> for the nearest one.
+        </p>
+        <div id="switch-list" class="switch-list"></div>
+      </section>
+
       <footer class="note">
-        Sample data digitized from an <code>EAL_Down_HUH</code> alignment
-        export. PC northing/easting adjusted so ST→PC stays a true tangent
-        (OCR digit ambiguity). Cant not present in sample → treated as 0.
+        Tracks: NSL Up/Down, CES Up/Down, HUH &amp; CES crossovers. Shared
+        HK1980 origin at NSL_Down POB. Chainage equations remapped to continuous
+        stationing.
       </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
