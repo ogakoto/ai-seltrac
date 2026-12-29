@@ -1,0 +1,5 @@
+# Proprietary — never ship in a package publish
+src/data/*.csv
+scripts/tml_join_report.json
+scripts/control_points.*
+dist/

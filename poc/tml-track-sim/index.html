@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TML Track Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Alignment POC</p>
+          <h1>TML Track Runner</h1>
+          <p class="lede">
+            Separated Tuen Ma Line package from
+            <code>tml_alignment.csv</code> — mains plus auto-wired crossovers.
+          </p>
+        </div>
+        <div class="hud" id="hud">
+          <div class="metric">
+            <span class="label">Track</span>
+            <span class="value" id="hud-track">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Chainage</span>
+            <span class="value" id="hud-chainage">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Speed</span>
+            <span class="value" id="hud-speed">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Element</span>
+            <span class="value" id="hud-element">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Radius</span>
+            <span class="value" id="hud-radius">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Nearest switch</span>
+            <span class="value" id="hud-switch">—</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="track" aria-label="Track plan view"></canvas>
+        <div class="controls">
+          <p class="hint">
+            <kbd>W</kbd>/<kbd>↑</kbd> accel · <kbd>S</kbd>/<kbd>↓</kbd> brake ·
+            <kbd>Space</kbd> stop · <kbd>T</kbd> toggle nearest switch · click
+            switch marker / panel · drag pan · scroll zoom
+          </p>
+          <div class="buttons">
+            <button type="button" id="btn-reset">Reset train</button>
+            <button type="button" id="btn-fit">Fit network</button>
+            <label class="toggle">
+              <input type="checkbox" id="chk-labels" checked />
+              Control points
+            </label>
+            <label class="toggle" title="Internal = continuous after EQN; Raw = sheet prefix + value, and show EQNBK/EQNAHD">
+              <input type="checkbox" id="chk-raw-ch" />
+              Raw chainage + EQN
+            </label>
+          </div>
+        </div>
+      </main>
+
+      <section class="switch-panel" aria-label="Switch levers">
+        <h2>Switches</h2>
+        <p class="switch-help">
+          <strong>NORMAL</strong> stays on the through route.
+          <strong>REVERSE</strong> takes the crossover. Auto-detected from tips
+          that snap onto opposite mains within 2&nbsp;m.
+        </p>
+        <div id="switch-list" class="switch-list"></div>
+      </section>
+
+      <section class="switch-panel" aria-label="Data warnings">
+        <h2>Alignment warnings</h2>
+        <ul id="warn-list" class="switch-help"></ul>
+      </section>
+
+      <section class="switch-panel cp-panel" aria-label="Control points">
+        <h2>Control points</h2>
+        <p class="switch-help">
+          Toggle <strong>Raw chainage + EQN</strong> above to switch columns.
+          Filter by alignment; click a row to centre the map on that point.
+        </p>
+        <div class="cp-toolbar">
+          <label>
+            Alignment
+            <select id="cp-align"></select>
+          </label>
+          <span class="cp-count" id="cp-count">—</span>
+          <span class="cp-mode" id="cp-mode">Mode: internal</span>
+        </div>
+        <div class="cp-table-wrap">
+          <table class="cp-table" id="cp-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Chainage (m)</th>
+              </tr>
+            </thead>
+            <tbody id="cp-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="note">
+        Source: OneDrive <code>test_alignment.csv</code> filtered to TML mains and
+        near vias. See <code>ANALYSIS.md</code> for join findings (plan-stacked
+        ~99000–101100 and ~104280–104370 are vertical separation, not joins).
+        Chainage equations remapped to continuous stationing.
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

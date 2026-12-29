@@ -1,0 +1,5 @@
+# Proprietary — never ship in a package publish
+src/data/*.csv
+ANALYSIS.md
+scripts/control_points.*
+dist/

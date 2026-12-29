@@ -1,5 +1,11 @@
 # NSL Track Runner (POC)
 
+**Proprietary data:** `src/data/test_alignment.csv` (and related alignment CSVs)
+may be committed to **private** git for this project. Do **not** include them in
+public publish / packages / redistributed builds. Agents (Grok / Cursor) must not
+disclose coordinates or sheet contents outside this workspace, nor use them for
+model training.
+
 Browser proof-of-concept: reconstruct every alignment in `test_alignment.csv`,
 draw the full network, and drive a train that can change tracks through switches
 at HUH and CES crossovers.

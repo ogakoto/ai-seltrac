@@ -112,6 +112,7 @@ function evalElement(el: TrackElement, chainage: number): Pose {
 function isArcPair(a: string, b: string): boolean {
   return (
     (a === "SC" && b === "CS") ||
+    (a === "SC" && b === "CC") ||
     (a === "PC" && b === "PT") ||
     (a === "PC" && b === "CS") ||
     (a === "SC" && b === "PT") ||
@@ -178,7 +179,11 @@ export function buildAlignment(
     const a = local[i];
     const b = local[i + 1];
     const ds = b.chainage - a.chainage;
-    if (ds < 1e-9) {
+    const chordLen = hypot(b.x - a.x, b.y - a.y);
+    // Near-coincident splices (PT→PC, ST→TS, EQN seams): keep heading.
+    // Using headingOf on a ~0 chord invents a garbage tangent (e.g. -90°)
+    // and cascades into large arc residuals downstream.
+    if (ds < 1e-9 || chordLen < 1e-3) {
       pose = { ...pose, x: b.x, y: b.y, chainage: b.chainage };
       continue;
     }

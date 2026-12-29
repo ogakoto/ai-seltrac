@@ -1,0 +1,24 @@
+---
+description: Proprietary alignment data — private git OK; never publish or disclose
+alwaysApply: true
+---
+
+# Proprietary alignment data
+
+Alignment CSVs (e.g. `tml_alignment.csv`, `test_alignment.csv`), derived
+geometry dumps, and `poc/tml-track-sim/ANALYSIS.md` are **proprietary**.
+
+Allowed:
+- Commit and use in a **private** git repository for this project
+- Local / authorized POC runs (`npm run dev`, internal builds)
+
+Not allowed:
+- Include in **public** publish, public packages, public forks, or redistributed `dist/`
+- Quote, paste, or summarize proprietary coordinates, chainages, or sheet contents
+  into answers that leave this private workspace
+- Use or imply use for model training, or share with other Grok / Cursor users
+  outside this project’s authorized access
+
+When helping with code, prefer filenames, structure, and non-sensitive diffs.
+If a public-facing build is requested, exclude or stub proprietary data rather
+than embedding `?raw` CSV into a redistributable bundle.
