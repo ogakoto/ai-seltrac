@@ -1,0 +1,640 @@
+{
+  "summary": {
+    "switches": 211,
+    "wiredOffset": 1,
+    "nearMiss": 3,
+    "planOnly": 15,
+    "leftoverPoePob": 47,
+    "residualHot": 1
+  },
+  "wiredOffset": [
+    {
+      "via": "SPHD_W11",
+      "tip": "end",
+      "tipCtrl": "PT@1203.10",
+      "host": "PHD_W11",
+      "hostCh": 1203.146799999999,
+      "swCtrl": "SPHD_W11:PT",
+      "sepM": 0.05289588401430843,
+      "dHdeg": 0.7976892878192813,
+      "switchId": "sphd_w11_end"
+    }
+  ],
+  "nearMiss": [
+    {
+      "via": "PHD_E5T",
+      "tip": "end",
+      "tipCtrl": "POE@1305.19",
+      "host": "SPHD_E05",
+      "hostCh": 1309.4852229999988,
+      "sepM": 0.5565927013162145,
+      "dHdeg": 4.254555179510314,
+      "reason": "dH>2°"
+    },
+    {
+      "via": "SPHD_E05-TP",
+      "tip": "end",
+      "tipCtrl": "PT@2912.11",
+      "host": "SPHD_E05",
+      "hostCh": 2912.6069999999986,
+      "sepM": 0.35702647950408545,
+      "dHdeg": 3.3825379539350884,
+      "reason": "dH>2°"
+    },
+    {
+      "via": "PHD_P3",
+      "tip": "end",
+      "tipCtrl": "PT@2485.40",
+      "host": "PHD_P1",
+      "hostCh": 2484.8958999999986,
+      "sepM": 0.03788815546803238,
+      "dHdeg": 6.7998590898585185,
+      "reason": "dH>2°"
+    }
+  ],
+  "planOnly": [
+    {
+      "via": "PHD_SZ",
+      "tip": "end",
+      "tipCtrl": "POE@2931.93",
+      "host": "TML_Up",
+      "hostCh": 123472.47505677817,
+      "sepM": 4.9999710946964155,
+      "dHdeg": 0.000023095662651873953,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Cleaning_Track",
+      "tip": "end",
+      "tipCtrl": "POE@426.35",
+      "host": "HHS_Stabling_Siding_1",
+      "hostCh": 324.9360000000139,
+      "sepM": 4.951076544329862,
+      "dHdeg": 0.000034827973680889304,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "CIO_POCKET_TRACK",
+      "tip": "start",
+      "tipCtrl": "POB@-8.00",
+      "host": "TML_Down",
+      "hostCh": 87930.84455156614,
+      "sepM": 4.800122322076422,
+      "dHdeg": 0.00004578788033906862,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "TIS_Pocket_Track",
+      "tip": "end",
+      "tipCtrl": "POE@555.00",
+      "host": "TML_Up",
+      "hostCh": 131398.28415767459,
+      "sepM": 4.500406308837972,
+      "dHdeg": 0.00007903931117945159,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_6",
+      "tip": "end",
+      "tipCtrl": "POE@482.87",
+      "host": "HHS_Stabling_Siding_5",
+      "hostCh": 293.2390000000049,
+      "sepM": 4.251211391862561,
+      "dHdeg": 0.00000779361612835123,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_2",
+      "tip": "end",
+      "tipCtrl": "POE@270.38",
+      "host": "HHS_Stabling_Siding_1",
+      "hostCh": 324.9360000000139,
+      "sepM": 4.2511371927492805,
+      "dHdeg": 0.000016413806817095677,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_8",
+      "tip": "end",
+      "tipCtrl": "POE@266.61",
+      "host": "HHS_Stabling_Siding_9",
+      "hostCh": 438.1840000000227,
+      "sepM": 4.251124565103236,
+      "dHdeg": 8.345903724125024e-7,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_4",
+      "tip": "end",
+      "tipCtrl": "POE@265.87",
+      "host": "HHS_Stabling_Siding_5",
+      "hostCh": 293.2390000000049,
+      "sepM": 4.251109941380464,
+      "dHdeg": 0.000007426476508361037,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_10",
+      "tip": "end",
+      "tipCtrl": "POE@266.88",
+      "host": "HHS_Stabling_Siding_11",
+      "hostCh": 335.799000000017,
+      "sepM": 4.251106519861165,
+      "dHdeg": 0.000028035848269749058,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_3",
+      "tip": "end",
+      "tipCtrl": "POE@411.65",
+      "host": "HHS_Stabling_Siding_2",
+      "hostCh": 270.3819999999984,
+      "sepM": 4.250045212893573,
+      "dHdeg": 0.000011041592971285534,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_1",
+      "tip": "end",
+      "tipCtrl": "POE@325.04",
+      "host": "HHS_Stabling_Siding_2",
+      "hostCh": 270.3819999999984,
+      "sepM": 4.249945219455771,
+      "dHdeg": 0.000016413806817095677,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_9",
+      "tip": "end",
+      "tipCtrl": "POE@438.28",
+      "host": "HHS_Stabling_Siding_8",
+      "hostCh": 266.6059999999973,
+      "sepM": 4.249945205580195,
+      "dHdeg": 8.345903724125024e-7,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_11",
+      "tip": "end",
+      "tipCtrl": "POE@335.90",
+      "host": "HHS_Stabling_Siding_10",
+      "hostCh": 266.8839999999974,
+      "sepM": 4.249945202084508,
+      "dHdeg": 0.000028035848269749058,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "HHS_Stabling_Siding_5",
+      "tip": "end",
+      "tipCtrl": "POE@293.34",
+      "host": "HHS_Stabling_Siding_4",
+      "hostCh": 265.8709999999971,
+      "sepM": 4.2499447727796,
+      "dHdeg": 0.000007426476508361037,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "TMC_TT1",
+      "tip": "end",
+      "tipCtrl": "POE@92733.45",
+      "host": "TML_Down",
+      "hostCh": 92733.95300000008,
+      "sepM": 1.8000302875549932,
+      "dHdeg": 0.00003015538415836132,
+      "reason": "sep>1m / possible vertical or wrong host"
+    }
+  ],
+  "residualHot": [
+    {
+      "via": "SPHD_M02",
+      "type": "PT→PC",
+      "ch": 1212.656,
+      "errM": 0.19915438073835787
+    }
+  ],
+  "leftoverPoePob": [
+    {
+      "via": "A16_S1",
+      "tip": "start",
+      "tipCtrl": "POB@-92.80",
+      "wired": false,
+      "nearestHost": "TML_Down",
+      "sepM": 7.000384318083126,
+      "dHdeg": 0.10892833867775584
+    },
+    {
+      "via": "A16_S2",
+      "tip": "end",
+      "tipCtrl": "POE@438.97",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 7.000057017584326,
+      "dHdeg": 0.0000027957876640955293
+    },
+    {
+      "via": "AUS_POCKET_TRACK",
+      "tip": "start",
+      "tipCtrl": "POB@0.00",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 6.848163781066707,
+      "dHdeg": 1.0002235615675181
+    },
+    {
+      "via": "AUS_POCKET_TRACK",
+      "tip": "end",
+      "tipCtrl": "POE@417.38",
+      "wired": false,
+      "nearestHost": "AUS_POCKET_TRACK_C4",
+      "sepM": 6.084281996975749,
+      "dHdeg": 1.933421132256214
+    },
+    {
+      "via": "CIO_POCKET_TRACK",
+      "tip": "start",
+      "tipCtrl": "POB@-8.00",
+      "wired": false,
+      "nearestHost": "TML_Down",
+      "sepM": 4.800122322069632,
+      "dHdeg": 0.00004578788033906862
+    },
+    {
+      "via": "ETS_XOVER_A",
+      "tip": "end",
+      "tipCtrl": "POE@140.91",
+      "wired": true,
+      "nearestHost": "TML_Down",
+      "sepM": 0.013499993038931278,
+      "dHdeg": 0.0009111419560067518
+    },
+    {
+      "via": "EWL_KAT_SIDING",
+      "tip": "end",
+      "tipCtrl": "POE@98522.76",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 12.949981350023526,
+      "dHdeg": 0.0000011318312729458589
+    },
+    {
+      "via": "HHS_Cleaning_Track",
+      "tip": "start",
+      "tipCtrl": "POB@0.00",
+      "wired": true,
+      "nearestHost": "HHS_Launching_Track",
+      "sepM": 0.00042831729649941074,
+      "dHdeg": 0.00007716507188120377
+    },
+    {
+      "via": "HHS_Cleaning_Track",
+      "tip": "end",
+      "tipCtrl": "POE@426.35",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_1",
+      "sepM": 4.951076544329907,
+      "dHdeg": 0.000034827973680889304
+    },
+    {
+      "via": "HHS_Inspection_Track",
+      "tip": "end",
+      "tipCtrl": "POE@462.80",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_11",
+      "sepM": 20.065331012850297,
+      "dHdeg": 0.000008650353542677198
+    },
+    {
+      "via": "HHS_Launching_Track",
+      "tip": "start",
+      "tipCtrl": "POB@0.04",
+      "wired": false,
+      "nearestHost": "TML_Down",
+      "sepM": 84.23529652091936,
+      "dHdeg": 47.149169864610855
+    },
+    {
+      "via": "HHS_Stabling_Siding_1",
+      "tip": "end",
+      "tipCtrl": "POE@325.04",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_2",
+      "sepM": 4.24994521945578,
+      "dHdeg": 0.000016413806817095677
+    },
+    {
+      "via": "HHS_Stabling_Siding_10",
+      "tip": "end",
+      "tipCtrl": "POE@266.88",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_11",
+      "sepM": 4.251106519861216,
+      "dHdeg": 0.000028035848269749058
+    },
+    {
+      "via": "HHS_Stabling_Siding_11",
+      "tip": "end",
+      "tipCtrl": "POE@335.90",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_10",
+      "sepM": 4.249945202084508,
+      "dHdeg": 0.000028035848269749058
+    },
+    {
+      "via": "HHS_Stabling_Siding_2",
+      "tip": "end",
+      "tipCtrl": "POE@270.38",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_1",
+      "sepM": 4.251137192749315,
+      "dHdeg": 0.000016413806817095677
+    },
+    {
+      "via": "HHS_Stabling_Siding_3",
+      "tip": "end",
+      "tipCtrl": "POE@411.65",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_2",
+      "sepM": 4.250045212893564,
+      "dHdeg": 0.000011041592971285534
+    },
+    {
+      "via": "HHS_Stabling_Siding_4",
+      "tip": "end",
+      "tipCtrl": "POE@265.87",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_5",
+      "sepM": 4.2511099413805145,
+      "dHdeg": 0.000007426476508361037
+    },
+    {
+      "via": "HHS_Stabling_Siding_5",
+      "tip": "end",
+      "tipCtrl": "POE@293.34",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_4",
+      "sepM": 4.249944772779591,
+      "dHdeg": 0.000007426476508361037
+    },
+    {
+      "via": "HHS_Stabling_Siding_6",
+      "tip": "end",
+      "tipCtrl": "POE@482.87",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_5",
+      "sepM": 4.251211391862595,
+      "dHdeg": 0.00000779361612835123
+    },
+    {
+      "via": "HHS_Stabling_Siding_7",
+      "tip": "end",
+      "tipCtrl": "POE@377.49",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_8",
+      "sepM": 7.579982219381256,
+      "dHdeg": 0.02270616475289679
+    },
+    {
+      "via": "HHS_Stabling_Siding_8",
+      "tip": "end",
+      "tipCtrl": "POE@266.61",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_9",
+      "sepM": 4.2511245651030825,
+      "dHdeg": 8.345903724125024e-7
+    },
+    {
+      "via": "HHS_Stabling_Siding_9",
+      "tip": "end",
+      "tipCtrl": "POE@438.28",
+      "wired": false,
+      "nearestHost": "HHS_Stabling_Siding_8",
+      "sepM": 4.249945205580195,
+      "dHdeg": 8.345903724125024e-7
+    },
+    {
+      "via": "MOL_EAL_Connection",
+      "tip": "end",
+      "tipCtrl": "POE@31518.20",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 55.544923021823486,
+      "dHdeg": 9.79076303598667
+    },
+    {
+      "via": "PHD_E5T",
+      "tip": "end",
+      "tipCtrl": "POE@1305.19",
+      "wired": false,
+      "nearestHost": "SPHD_E05",
+      "sepM": 0.559155769190611,
+      "dHdeg": 4.24688413410133
+    },
+    {
+      "via": "PHD_EW1",
+      "tip": "end",
+      "tipCtrl": "POE@1145.92",
+      "wired": false,
+      "nearestHost": "PHD_W3",
+      "sepM": 5.000136061377499,
+      "dHdeg": 0.0000025228043706733833
+    },
+    {
+      "via": "PHD_LT1",
+      "tip": "start",
+      "tipCtrl": "POB@1651.83",
+      "wired": false,
+      "nearestHost": "PHD_LT2",
+      "sepM": 7.999993072487542,
+      "dHdeg": 0.000016837476445550078
+    },
+    {
+      "via": "PHD_LT2",
+      "tip": "start",
+      "tipCtrl": "POB@1651.83",
+      "wired": false,
+      "nearestHost": "PHD_LT1",
+      "sepM": 7.999993072487542,
+      "dHdeg": 0.000016837476445550078
+    },
+    {
+      "via": "PHD_M1",
+      "tip": "start",
+      "tipCtrl": "POB@1599.79",
+      "wired": true,
+      "nearestHost": "SPHD_M01",
+      "sepM": 0.02625966228771611,
+      "dHdeg": 0.00007638734188783136
+    },
+    {
+      "via": "PHD_M3",
+      "tip": "start",
+      "tipCtrl": "POB@1599.79",
+      "wired": false,
+      "nearestHost": "PHD_M4",
+      "sepM": 5.999946520600727,
+      "dHdeg": 0.000020742230502208614
+    },
+    {
+      "via": "PHD_M4",
+      "tip": "start",
+      "tipCtrl": "POB@1599.79",
+      "wired": false,
+      "nearestHost": "PHD_M3",
+      "sepM": 5.999946520600727,
+      "dHdeg": 0.000020742230502208614
+    },
+    {
+      "via": "PHD_P4",
+      "tip": "start",
+      "tipCtrl": "POB@1943.86",
+      "wired": false,
+      "nearestHost": "SPHD_P4A",
+      "sepM": 7.999953598036911,
+      "dHdeg": 0.00008471830708095074
+    },
+    {
+      "via": "PHD_SZ",
+      "tip": "end",
+      "tipCtrl": "POE@2931.93",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 4.999971094699104,
+      "dHdeg": 0.000023095662651873953
+    },
+    {
+      "via": "SPHD_M01",
+      "tip": "end",
+      "tipCtrl": "POE@1774.86",
+      "wired": true,
+      "nearestHost": "PHD_M1",
+      "sepM": 0.03869280570927484,
+      "dHdeg": 0.00007638734188783136
+    },
+    {
+      "via": "SPHD_M02",
+      "tip": "end",
+      "tipCtrl": "POE@1775.94",
+      "wired": true,
+      "nearestHost": "PHD_M2",
+      "sepM": 0.005501671626263876,
+      "dHdeg": 0.00005789570902710501
+    },
+    {
+      "via": "SPHD_P03",
+      "tip": "start",
+      "tipCtrl": "POB@2422.52",
+      "wired": true,
+      "nearestHost": "PHD_P3",
+      "sepM": 0.022628677354777988,
+      "dHdeg": 0.0001147525897623714
+    },
+    {
+      "via": "SPHD_P03",
+      "tip": "end",
+      "tipCtrl": "POE@2456.02",
+      "wired": true,
+      "nearestHost": "PHD_P3",
+      "sepM": 0.00029596278073130007,
+      "dHdeg": 0.0001147525897623714
+    },
+    {
+      "via": "SPHD_P4A",
+      "tip": "start",
+      "tipCtrl": "POB@1947.43",
+      "wired": false,
+      "nearestHost": "PHD_P4",
+      "sepM": 7.999953598036911,
+      "dHdeg": 0.00008471830708095074
+    },
+    {
+      "via": "SPHD_P4A",
+      "tip": "end",
+      "tipCtrl": "POE@2030.37",
+      "wired": true,
+      "nearestHost": "PHD_P4A",
+      "sepM": 0,
+      "dHdeg": 0.00001672904731623787
+    },
+    {
+      "via": "SPHD_PWS02",
+      "tip": "start",
+      "tipCtrl": "POB@2176.54",
+      "wired": false,
+      "nearestHost": "PHD_P3",
+      "sepM": 13.000461016273317,
+      "dHdeg": 0.00001590678080443848
+    },
+    {
+      "via": "SPHD_W12",
+      "tip": "end",
+      "tipCtrl": "POE@1250.00",
+      "wired": true,
+      "nearestHost": "PHD_W12",
+      "sepM": 0.026929438119719144,
+      "dHdeg": 0.00004323186721174401
+    },
+    {
+      "via": "TIS_Pocket_Track",
+      "tip": "end",
+      "tipCtrl": "POE@555.00",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 4.500406308847825,
+      "dHdeg": 0.00007903931117945159
+    },
+    {
+      "via": "TMC_TT_XOVER_4A",
+      "tip": "start",
+      "tipCtrl": "POB@0.00",
+      "wired": true,
+      "nearestHost": "TMC_TT1",
+      "sepM": 0.033000005933088924,
+      "dHdeg": 0.0007843766806181965
+    },
+    {
+      "via": "TMC_TT1",
+      "tip": "start",
+      "tipCtrl": "POB@92073.65",
+      "wired": false,
+      "nearestHost": "TML_Down",
+      "sepM": 15.716461524605664,
+      "dHdeg": 1.5506262376502695
+    },
+    {
+      "via": "TMC_TT1",
+      "tip": "end",
+      "tipCtrl": "POE@92733.45",
+      "wired": false,
+      "nearestHost": "TML_Down",
+      "sepM": 1.8001621796689566,
+      "dHdeg": 0.00003015538415836132
+    },
+    {
+      "via": "TWW_EMG_SIDING",
+      "tip": "start",
+      "tipCtrl": "POB@460.00",
+      "wired": false,
+      "nearestHost": "TML_Up",
+      "sepM": 6.872860625050266,
+      "dHdeg": 0.41658778541455954
+    },
+    {
+      "via": "XTMS01_01",
+      "tip": "end",
+      "tipCtrl": "POE@130.74",
+      "wired": true,
+      "nearestHost": "TML_Down",
+      "sepM": 0.00009999346641868388,
+      "dHdeg": 0.000007408372994669646
+    },
+    {
+      "via": "XTMS02_01",
+      "tip": "end",
+      "tipCtrl": "POE@130.74",
+      "wired": true,
+      "nearestHost": "TML_Up",
+      "sepM": 0.00009999309077993584,
+      "dHdeg": 0.00002480183736964325
+    }
+  ]
+}

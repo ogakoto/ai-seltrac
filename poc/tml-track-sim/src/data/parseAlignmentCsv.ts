@@ -1,5 +1,6 @@
 import type { ControlPoint, NamedAlignment, PointType } from "./types";
 import { omitLegacyAlignments } from "./omitLegacyAlignments";
+import { applySheetCorrections } from "./sheetCorrections";
 
 const GEOM_TYPES = new Set<PointType>([
   "POB",
@@ -228,7 +229,8 @@ export function parseAlignmentCsv(text: string): NamedAlignment[] {
     }
   }
 
-  return omitLegacyAlignments(alignments);
+  const kept = omitLegacyAlignments(alignments);
+  return applySheetCorrections(kept).alignments;
 }
 
 export function requireAlignment(

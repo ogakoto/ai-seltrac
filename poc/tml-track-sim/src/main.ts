@@ -3,9 +3,8 @@ import type { ChainageDisplayMode, ControlPoint } from "./data/types";
 import {
   formatChainageAt,
   formatRawChainage,
-  parseAlignmentCsv,
 } from "./data/parseAlignmentCsv";
-import { normalizeNonMainlineToMainSense } from "./data/normalizeViaSense";
+import { prepareTmlAlignments } from "./data/prepareTmlAlignments";
 import { formatRadius } from "./geometry/alignment";
 import {
   buildTrackNetwork,
@@ -22,13 +21,12 @@ import {
 import { createTrain, stepTrain, type TrainState } from "./sim/train";
 import "./style.css";
 
-const parsed = parseAlignmentCsv(csvText);
-const normalized = normalizeNonMainlineToMainSense(parsed);
-const alignments = normalized.alignments;
-for (const n of normalized.notes) console.info(`[normalize] ${n}`);
-if (normalized.reversed.length) {
+const prepared = prepareTmlAlignments(csvText);
+const alignments = prepared.alignments;
+for (const n of prepared.notes) console.info(`[prepare] ${n}`);
+if (prepared.reversed.length) {
   console.info(
-    `[normalize] reversed ${normalized.reversed.length} non-mainline alignment(s) to TML chainage sense`,
+    `[prepare] reversed ${prepared.reversed.length} non-mainline alignment(s) to TML chainage sense`,
   );
 }
 

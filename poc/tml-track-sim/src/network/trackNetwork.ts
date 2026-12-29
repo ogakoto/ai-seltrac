@@ -1,6 +1,8 @@
 import type { NamedAlignment } from "../data/types";
 import {
   buildAlignment,
+  truncateAlignment,
+  truncateAlignmentStart,
   type AlignmentModel,
 } from "../geometry/alignment";
 import { hypot } from "../geometry/math";
@@ -28,6 +30,13 @@ export interface SwitchDef {
   chainage: number;
   x: number;
   y: number;
+  /**
+   * Sheet control the switch sits on: host main control when coincident,
+   * otherwise the trimmed via tip control (PC/PT/…).
+   */
+  controlType?: string;
+  /** Alignment that owns `controlType` (host main or via). */
+  controlTrackId?: string;
   normalLabel: string;
   reverseLabel: string;
 }
@@ -43,6 +52,35 @@ export interface TrackNetwork {
   /** Data-quality notes surfaced at boot. */
   warnings: string[];
 }
+
+type JoinHit = {
+  /** Chainage on the host (main) for transfers. */
+  s: number;
+  dist: number;
+  x: number;
+  y: number;
+  dH: number;
+  controlType?: string;
+  controlTrackId?: string;
+  /** True when seated on a sheet control (host or via tip). */
+  onControl: boolean;
+};
+
+const STUB_SEP_M = 0.5;
+const STUB_DH_DEG = 1.0;
+/** Opposite-main scissors (tips after stub trim are mm-close). */
+const JOIN_SNAP_M = 2.0;
+/** Single-tip pocket/siding joins — keep tighter to skip plan-only approaches. */
+const TIP_JOIN_SNAP_M = 1.0;
+const TIP_JOIN_DH_DEG = 2.0;
+/** Generic control search radius (UI / helpers). */
+const CONTROL_SNAP_M = 0.75;
+/**
+ * Prefer a host sheet control only when the tip is essentially on it.
+ * A via PC/PT often sits on the open ST–TS tangent a fraction of a metre
+ * from ST/TS — that must stay on the tangent, not snap onto ST/TS.
+ */
+const HOST_CONTROL_COINCIDENT_M = 0.05;
 
 export function nearestOnTrack(
   track: AlignmentModel,
@@ -65,8 +103,34 @@ export function nearestOnTrack(
 }
 
 function headingDeltaDeg(a: number, b: number): number {
-  const d = ((((a - b + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+  const d =
+    ((((a - b + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) -
+    Math.PI;
   return (Math.abs(d) * 180) / Math.PI;
+}
+
+function nearestOnHostLocal(
+  host: AlignmentModel,
+  x: number,
+  y: number,
+  hintS: number,
+  pad = 120,
+): { s: number; dist: number; x: number; y: number } {
+  const lo = Math.max(host.sMin, hintS - pad);
+  const hi = Math.min(host.sMax, hintS + pad);
+  let best = { s: hintS, dist: Infinity, x: 0, y: 0 };
+  for (let s = lo; s <= hi; s += 1) {
+    const p = host.poseAt(s);
+    const d = hypot(p.x - x, p.y - y);
+    if (d < best.dist) best = { s, dist: d, x: p.x, y: p.y };
+  }
+  for (let s = best.s - 1; s <= best.s + 1; s += 0.1) {
+    if (s < host.sMin || s > host.sMax) continue;
+    const p = host.poseAt(s);
+    const d = hypot(p.x - x, p.y - y);
+    if (d < best.dist) best = { s, dist: d, x: p.x, y: p.y };
+  }
+  return best;
 }
 
 export function tangentSnapToTrack(
@@ -103,6 +167,264 @@ export function tangentSnapToTrack(
   return best ?? { ...near, dH: 0 };
 }
 
+/** Nearest sheet control on a track to world-local XY. */
+export function controlNear(
+  track: AlignmentModel,
+  x: number,
+  y: number,
+  tol = CONTROL_SNAP_M,
+): { s: number; x: number; y: number; type: string; dist: number } | null {
+  let best: {
+    s: number;
+    x: number;
+    y: number;
+    type: string;
+    dist: number;
+  } | null = null;
+  for (const p of track.controlLocal) {
+    const d = hypot(p.x - x, p.y - y);
+    if (d <= tol && (!best || d < best.dist)) {
+      best = { s: p.chainage, x: p.x, y: p.y, type: p.type, dist: d };
+    }
+  }
+  return best;
+}
+
+/**
+ * Snap a trimmed via tip onto a host main.
+ * Prefer a coincident host control; otherwise seat the switch on the via tip
+ * control XY and take the host chainage at that point.
+ */
+export function snapTipToHost(
+  host: AlignmentModel,
+  tip: {
+    x: number;
+    y: number;
+    heading: number;
+    chainage?: number;
+    /** Via tip sheet control (after stub trim). */
+    viaControlType?: string;
+    viaId?: string;
+  },
+  snapTol = JOIN_SNAP_M,
+): JoinHit {
+  const hint =
+    tip.chainage != null &&
+    tip.chainage >= host.sMin - 200 &&
+    tip.chainage <= host.sMax + 200
+      ? tip.chainage
+      : nearestOnTrack(host, tip.x, tip.y).s;
+
+  const soft = (() => {
+    const n = nearestOnHostLocal(host, tip.x, tip.y, hint);
+    const use =
+      n.dist <= snapTol * 4 ? n : nearestOnTrack(host, tip.x, tip.y);
+    const hp = host.poseAt(use.s);
+    const dH = Math.min(
+      headingDeltaDeg(tip.heading, hp.heading),
+      headingDeltaDeg(tip.heading, hp.heading + Math.PI),
+    );
+    return { ...use, dH };
+  })();
+
+  // 1) Host control only if tip is essentially on it (not merely near ST/TS
+  //    while sitting on the open ST–TS tangent — e.g. TMC_TT_XOVER_4B PC).
+  let bestCtrl: JoinHit | null = null;
+  for (const c of host.controlLocal) {
+    if (Math.abs(c.chainage - soft.s) > 40) continue;
+    const dist = hypot(c.x - tip.x, c.y - tip.y);
+    if (dist > HOST_CONTROL_COINCIDENT_M) continue;
+    const hp = host.poseAt(c.chainage);
+    const dH = Math.min(
+      headingDeltaDeg(tip.heading, hp.heading),
+      headingDeltaDeg(tip.heading, hp.heading + Math.PI),
+    );
+    if (dH > 2) continue;
+    const score = dist + 0.08 * dH;
+    if (!bestCtrl || score < bestCtrl.dist + 0.08 * bestCtrl.dH) {
+      bestCtrl = {
+        s: c.chainage,
+        x: c.x,
+        y: c.y,
+        dist,
+        dH,
+        controlType: c.type,
+        controlTrackId: host.name,
+        onControl: true,
+      };
+    }
+  }
+  if (bestCtrl) return bestCtrl;
+
+  // Nearest point on host (lands on ST–TS tangent when tip is mid-segment).
+  const tan =
+    soft.dist <= snapTol
+      ? {
+          s: soft.s,
+          x: soft.x,
+          y: soft.y,
+          dist: soft.dist,
+          dH: soft.dH,
+        }
+      : tangentSnapToTrack(host, tip, 100);
+
+  // 2) Seat on via tip control (PC/PT/…) at its XY; host chainage = tangent foot
+  if (tip.viaControlType && tan.dist <= snapTol) {
+    return {
+      s: tan.s,
+      x: tip.x,
+      y: tip.y,
+      dist: tan.dist,
+      dH: tan.dH,
+      controlType: tip.viaControlType,
+      controlTrackId: tip.viaId,
+      onControl: true,
+    };
+  }
+
+  return {
+    s: tan.s,
+    x: tan.x,
+    y: tan.y,
+    dist: tan.dist,
+    dH: tan.dH,
+    onControl: false,
+  };
+}
+
+function tipControl(
+  via: AlignmentModel,
+  which: "start" | "end",
+): { type: string; chainage: number; x: number; y: number; heading: number } {
+  const pose = via.poseAt(which === "start" ? via.sMin : via.sMax);
+  const ctrls = via.controlLocal;
+  const c =
+    which === "start" ? ctrls[0] : ctrls[ctrls.length - 1];
+  if (c && Math.abs(c.chainage - pose.chainage) < 0.05) {
+    return {
+      type: c.type,
+      chainage: c.chainage,
+      x: c.x,
+      y: c.y,
+      heading: pose.heading,
+    };
+  }
+  return {
+    type: which === "start" ? "POB" : "POE",
+    chainage: pose.chainage,
+    x: pose.x,
+    y: pose.y,
+    heading: pose.heading,
+  };
+}
+
+function poseOnHost(
+  branch: AlignmentModel,
+  s: number,
+  host: AlignmentModel,
+): { on: boolean; sep: number; dH: number; hostS: number } {
+  const bp = branch.poseAt(s);
+  let hint = s;
+  if (hint < host.sMin - 50 || hint > host.sMax + 50) {
+    const g = nearestOnTrack(host, bp.x, bp.y);
+    hint = g.s;
+  }
+  const n = nearestOnHostLocal(host, bp.x, bp.y, hint);
+  const use = n.dist <= STUB_SEP_M * 5 ? n : nearestOnTrack(host, bp.x, bp.y);
+  const hp = host.poseAt(use.s);
+  const dH = Math.min(
+    headingDeltaDeg(bp.heading, hp.heading),
+    headingDeltaDeg(bp.heading, hp.heading + Math.PI),
+  );
+  return {
+    on: use.dist <= STUB_SEP_M && dH <= STUB_DH_DEG,
+    sep: use.dist,
+    dH,
+    hostS: use.s,
+  };
+}
+
+function segmentFullyOnHost(
+  branch: AlignmentModel,
+  s0: number,
+  s1: number,
+  host: AlignmentModel,
+): boolean {
+  const lo = Math.min(s0, s1);
+  const hi = Math.max(s0, s1);
+  if (hi - lo < 0.15) {
+    return poseOnHost(branch, lo, host).on;
+  }
+  const samples = [
+    lo,
+    lo + 0.25 * (hi - lo),
+    0.5 * (lo + hi),
+    lo + 0.75 * (hi - lo),
+    hi,
+  ];
+  return samples.every((s) => poseOnHost(branch, s, host).on);
+}
+
+/**
+ * Drop virtual-tangent tip stubs (POB→PC / PT→POE fully on a host road —
+ * main or another via) so the tip sits at the real diverge control.
+ */
+export function trimViaTipStubs(
+  branch: AlignmentModel,
+  hosts: AlignmentModel[],
+): { model: AlignmentModel; notes: string[] } {
+  const notes: string[] = [];
+  let model = branch;
+  const ctrls = model.controlLocal;
+
+  // Start stub: POB → first interior control, fully on a host.
+  // Skip POB→POE-only sheets (no diverge control; trimming would wipe the track).
+  if (ctrls.length >= 2 && ctrls[0].type === "POB") {
+    const inner = ctrls[1];
+    if (inner.type !== "POE" && inner.chainage < model.sMax - 1e-3) {
+      for (const host of hosts) {
+        if (host.name === model.name) continue;
+        if (!segmentFullyOnHost(model, ctrls[0].chainage, inner.chainage, host)) {
+          continue;
+        }
+        const len = Math.abs(inner.chainage - ctrls[0].chainage);
+        if (inner.chainage > model.sMin + 1e-6) {
+          model = truncateAlignmentStart(model, inner.chainage);
+          notes.push(
+            `ignore start stub ${ctrls[0].type}→${inner.type} (${len.toFixed(1)}m on ${host.name}); tip now ${inner.type}@${inner.chainage.toFixed(2)}`,
+          );
+        }
+        break;
+      }
+    }
+  }
+
+  // End stub: last interior → POE, fully on a host
+  const ctrls2 = model.controlLocal;
+  if (ctrls2.length >= 2 && ctrls2[ctrls2.length - 1].type === "POE") {
+    const tip = ctrls2[ctrls2.length - 1];
+    const inner = ctrls2[ctrls2.length - 2];
+    if (inner.type !== "POB" && inner.chainage > model.sMin + 1e-3) {
+      for (const host of hosts) {
+        if (host.name === model.name) continue;
+        if (!segmentFullyOnHost(model, inner.chainage, tip.chainage, host)) {
+          continue;
+        }
+        const len = Math.abs(tip.chainage - inner.chainage);
+        if (inner.chainage < model.sMax - 1e-6) {
+          model = truncateAlignment(model, inner.chainage);
+          notes.push(
+            `ignore end stub ${inner.type}→${tip.type} (${len.toFixed(1)}m on ${host.name}); tip now ${inner.type}@${inner.chainage.toFixed(2)}`,
+          );
+        }
+        break;
+      }
+    }
+  }
+
+  return { model, notes };
+}
+
 function shortTrack(id: string): string {
   return id.replace(/^TML_/, "").replace(/_/g, " ");
 }
@@ -120,33 +442,26 @@ function addCrossover(
     viaId: string;
     fromTrack: string;
     toTrack: string;
-    snapTol?: number;
+    fromJoin: JoinHit;
+    toJoin: JoinHit;
     bothEnds?: boolean;
   },
 ): boolean {
   const via = net.tracks[opts.viaId];
-  const from = net.tracks[opts.fromTrack];
-  const to = net.tracks[opts.toTrack];
-  if (!via || !from || !to) return false;
+  if (!via) return false;
 
-  const aPose = via.poseAt(via.sMin);
-  const bPose = via.poseAt(via.sMax);
-  const snapTol = opts.snapTol ?? 2;
-
-  const fromJoin = tangentSnapToTrack(from, aPose);
-  const toJoin = tangentSnapToTrack(to, bPose);
-  if (fromJoin.dist > snapTol || toJoin.dist > snapTol) {
-    console.warn(
-      `[${opts.id}] skip: snap too far from=${fromJoin.dist.toFixed(3)}m to=${toJoin.dist.toFixed(3)}m`,
-    );
-    return false;
-  }
+  const fromJoin = opts.fromJoin;
+  const toJoin = opts.toJoin;
 
   console.info(
-    `[${opts.id}] ${opts.fromTrack}@${fromJoin.s.toFixed(2)} ` +
-      `(${fromJoin.dist.toFixed(3)}m / ${fromJoin.dH.toFixed(2)}°) ↔ ` +
-      `${opts.toTrack}@${toJoin.s.toFixed(2)} ` +
-      `(${toJoin.dist.toFixed(3)}m / ${toJoin.dH.toFixed(2)}°)`,
+    `[${opts.id}] ${opts.fromTrack}@${fromJoin.s.toFixed(2)}` +
+      `${fromJoin.controlType ? `:${fromJoin.controlType}` : ""} ` +
+      `(${fromJoin.dist.toFixed(3)}m / ${fromJoin.dH.toFixed(2)}°` +
+      `${fromJoin.onControl ? " CTRL" : ""}) ↔ ` +
+      `${opts.toTrack}@${toJoin.s.toFixed(2)}` +
+      `${toJoin.controlType ? `:${toJoin.controlType}` : ""} ` +
+      `(${toJoin.dist.toFixed(3)}m / ${toJoin.dH.toFixed(2)}°` +
+      `${toJoin.onControl ? " CTRL" : ""})`,
   );
 
   const swA = opts.bothEnds ? `${opts.id}_a` : opts.id;
@@ -160,6 +475,8 @@ function addCrossover(
     chainage: fromJoin.s,
     x: fromJoin.x,
     y: fromJoin.y,
+    controlType: fromJoin.controlType,
+    controlTrackId: fromJoin.controlTrackId,
     normalLabel: `Stay ${shortTrack(opts.fromTrack)}`,
     reverseLabel: `Via ${shortTrack(opts.viaId)} → ${shortTrack(opts.toTrack)}`,
   });
@@ -173,12 +490,13 @@ function addCrossover(
       chainage: toJoin.s,
       x: toJoin.x,
       y: toJoin.y,
+      controlType: toJoin.controlType,
+      controlTrackId: toJoin.controlTrackId,
       normalLabel: `Stay ${shortTrack(opts.toTrack)}`,
       reverseLabel: `Via ${shortTrack(opts.viaId)} → ${shortTrack(opts.fromTrack)}`,
     });
   }
 
-  // Enter via from from-track (increasing chainage sense assumed on mains)
   net.transfers.push({
     id: `${opts.id}_enter_fwd`,
     fromTrack: opts.fromTrack,
@@ -203,8 +521,6 @@ function addCrossover(
     when: "reverse",
     label: `${opts.name} enter`,
   });
-
-  // Leave via → to-track
   net.transfers.push({
     id: `${opts.id}_exit`,
     fromTrack: opts.viaId,
@@ -216,8 +532,6 @@ function addCrossover(
     unconditional: true,
     label: `${opts.name} exit`,
   });
-
-  // Reverse travel on via
   net.transfers.push({
     id: `${opts.id}_enter_b`,
     fromTrack: opts.toTrack,
@@ -245,13 +559,115 @@ function addCrossover(
   return true;
 }
 
+/**
+ * Single-tip join onto a host track (main, loop, or another via).
+ */
+function addTipJoin(
+  net: {
+    tracks: Record<string, AlignmentModel>;
+    switches: SwitchDef[];
+    transfers: Transfer[];
+    positions: Record<string, SwitchPosition>;
+  },
+  opts: {
+    id: string;
+    name: string;
+    viaId: string;
+    hostId: string;
+    tip: "start" | "end";
+    join: JoinHit;
+  },
+): boolean {
+  const via = net.tracks[opts.viaId];
+  if (!via || !net.tracks[opts.hostId]) return false;
+  const viaS = opts.tip === "start" ? via.sMin : via.sMax;
+  const viaDirOut: 1 | -1 = opts.tip === "start" ? -1 : 1;
+  const viaDirIn: 1 | -1 = opts.tip === "start" ? 1 : -1;
+
+  console.info(
+    `[${opts.id}] ${opts.hostId}@${opts.join.s.toFixed(2)}` +
+      `${opts.join.controlType ? `:${opts.join.controlType}` : ""} ` +
+      `↔ ${opts.viaId}:${opts.tip} ` +
+      `(${opts.join.dist.toFixed(3)}m / ${opts.join.dH.toFixed(2)}°` +
+      `${opts.join.onControl ? " CTRL" : ""})`,
+  );
+
+  net.positions[opts.id] = "normal";
+  net.switches.push({
+    id: opts.id,
+    name: opts.name,
+    trackId: opts.hostId,
+    chainage: opts.join.s,
+    x: opts.join.x,
+    y: opts.join.y,
+    controlType: opts.join.controlType,
+    controlTrackId: opts.join.controlTrackId,
+    normalLabel: `Stay ${shortTrack(opts.hostId)}`,
+    reverseLabel: `Enter ${shortTrack(opts.viaId)}`,
+  });
+
+  // Leave via → host (unconditional at tip)
+  net.transfers.push({
+    id: `${opts.id}_exit`,
+    fromTrack: opts.viaId,
+    fromS: viaS,
+    fromDir: viaDirOut,
+    toTrack: opts.hostId,
+    toS: opts.join.s,
+    toDir: 1,
+    unconditional: true,
+    label: `${opts.name} exit`,
+  });
+  // Enter via from host when reverse
+  net.transfers.push({
+    id: `${opts.id}_enter_fwd`,
+    fromTrack: opts.hostId,
+    fromS: opts.join.s,
+    fromDir: 1,
+    toTrack: opts.viaId,
+    toS: viaS,
+    toDir: viaDirIn,
+    switchId: opts.id,
+    when: "reverse",
+    label: `${opts.name} enter`,
+  });
+  net.transfers.push({
+    id: `${opts.id}_enter_rev`,
+    fromTrack: opts.hostId,
+    fromS: opts.join.s,
+    fromDir: -1,
+    toTrack: opts.viaId,
+    toS: viaS,
+    toDir: viaDirIn,
+    switchId: opts.id,
+    when: "reverse",
+    label: `${opts.name} enter`,
+  });
+
+  return true;
+}
+
+function tipAlreadyWired(
+  net: { tracks: Record<string, AlignmentModel>; transfers: Transfer[] },
+  viaId: string,
+  tip: "start" | "end",
+): boolean {
+  const via = net.tracks[viaId];
+  if (!via) return false;
+  const tipS = tip === "start" ? via.sMin : via.sMax;
+  return net.transfers.some(
+    (t) =>
+      (t.fromTrack === viaId && Math.abs(t.fromS - tipS) < 0.5) ||
+      (t.toTrack === viaId && Math.abs(t.toS - tipS) < 0.5),
+  );
+}
+
 function detectUpDownOverlap(
   up: AlignmentModel,
   dn: AlignmentModel,
   step = 2,
   tol = 0.3,
 ): { s0: number; s1: number; minDist: number } | null {
-  /** Project onto Down by chainage-local search (samples alone are too sparse). */
   const nearDown = (x: number, y: number, hintS: number) => {
     const pad = 80;
     const lo = Math.max(dn.sMin, hintS - pad);
@@ -267,7 +683,6 @@ function detectUpDownOverlap(
 
   let run: { s0: number; s1: number; minDist: number } | null = null;
   let best: { s0: number; s1: number; minDist: number } | null = null;
-  // Up/Down share the same continuous stationing family — hint with Up chainage.
   for (let s = up.sMin; s <= up.sMax; s += step) {
     const p = up.poseAt(s);
     const near = nearDown(p.x, p.y, s);
@@ -287,7 +702,8 @@ function detectUpDownOverlap(
 }
 
 /**
- * Build TML network: mains + any via whose tips snap onto Up and Down.
+ * Build TML network: trim virtual-tangent tip stubs, snap switches onto
+ * exact host control points, wire opposite-main scissors and single-main tips.
  */
 export function buildTrackNetwork(
   sources: NamedAlignment[],
@@ -323,9 +739,9 @@ export function buildTrackNetwork(
     }
   }
 
+  const mains = [tracks.TML_Up, tracks.TML_Down];
   const overlap = detectUpDownOverlap(tracks.TML_Up, tracks.TML_Down);
   if (overlap && overlap.s1 - overlap.s0 > 50) {
-    // Same plan N/E, grade-separated vertically — not a join / not a data error.
     console.info(
       `[tml] plan-stacked corridor ~${(overlap.s1 - overlap.s0).toFixed(0)}m ` +
         `(Up ${overlap.s0.toFixed(0)}..${overlap.s1.toFixed(0)}, plan sep ${overlap.minDist.toFixed(3)}m) — ` +
@@ -333,7 +749,6 @@ export function buildTrackNetwork(
     );
   }
 
-  // Candidate vias: everything else; wire if both ends land on the two mains
   const switches: SwitchDef[] = [];
   const transfers: Transfer[] = [];
   const positions: Record<string, SwitchPosition> = {};
@@ -343,19 +758,64 @@ export function buildTrackNetwork(
     (s) => s.name !== "TML_Up" && s.name !== "TML_Down",
   );
 
-  let wired = 0;
+  let wiredXover = 0;
+  let wiredTip = 0;
+  let trimmed = 0;
+  let offControl = 0;
+
+  // 1) Build vias and drop tip stubs that lie on the mains
   for (const via of vias) {
-    const model = buildAlignment(via.name, via.points, sampleStep, origin);
+    const raw = buildAlignment(via.name, via.points, sampleStep, origin);
+    const { model, notes } = trimViaTipStubs(raw, mains);
     tracks[via.name] = model;
+    for (const n of notes) {
+      console.info(`[trim] ${via.name}: ${n}`);
+      trimmed++;
+    }
+  }
 
-    const a = model.poseAt(model.sMin);
-    const b = model.poseAt(model.sMax);
-    const aUp = tangentSnapToTrack(tracks.TML_Up, a, 100);
-    const aDn = tangentSnapToTrack(tracks.TML_Down, a, 100);
-    const bUp = tangentSnapToTrack(tracks.TML_Up, b, 100);
-    const bDn = tangentSnapToTrack(tracks.TML_Down, b, 100);
+  // 2) Drop tip stubs that lie on another via (e.g. EMG PT→POE on LOOP)
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    const viaModels = vias
+      .map((v) => tracks[v.name])
+      .filter(Boolean) as AlignmentModel[];
+    for (const via of vias) {
+      const cur = tracks[via.name];
+      if (!cur) continue;
+      const hosts = [...mains, ...viaModels.filter((m) => m.name !== via.name)];
+      const { model, notes } = trimViaTipStubs(cur, hosts);
+      if (!notes.length) continue;
+      tracks[via.name] = model;
+      changed = true;
+      for (const n of notes) {
+        console.info(`[trim] ${via.name}: ${n}`);
+        trimmed++;
+      }
+    }
+    if (!changed) break;
+  }
 
-    // Prefer tips on opposite mains (true crossover)
+  // 3) Wire joins using trimmed tips
+  for (const via of vias) {
+    const model = tracks[via.name];
+    if (!model) continue;
+
+    const aTip = tipControl(model, "start");
+    const bTip = tipControl(model, "end");
+    const tipMeta = (t: typeof aTip) => ({
+      x: t.x,
+      y: t.y,
+      heading: t.heading,
+      chainage: t.chainage,
+      viaControlType: t.type,
+      viaId: via.name,
+    });
+    const aUp = snapTipToHost(tracks.TML_Up, tipMeta(aTip));
+    const aDn = snapTipToHost(tracks.TML_Down, tipMeta(aTip));
+    const bUp = snapTipToHost(tracks.TML_Up, tipMeta(bTip));
+    const bDn = snapTipToHost(tracks.TML_Down, tipMeta(bTip));
+
     const opt1 = {
       from: "TML_Down" as const,
       to: "TML_Up" as const,
@@ -368,51 +828,194 @@ export function buildTrackNetwork(
       to: "TML_Down" as const,
       fromJoin: aUp,
       toJoin: bDn,
-      score: aUp.dist + bDn.dist + 0.05 * (aUp.dH + bDn.dH),
+      score: aUp.dist + bDn.dist + 0.05 * (aUp.dH + bUp.dH),
     };
-    const opt3 = {
-      from: "TML_Down" as const,
-      to: "TML_Up" as const,
-      fromJoin: aUp.dist < aDn.dist ? aUp : aDn,
-      toJoin: bUp.dist < bDn.dist ? bUp : bDn,
-      score: Infinity, // same-main pocket — skip auto wire
-    };
-    void opt3;
 
     const best = opt1.score <= opt2.score ? opt1 : opt2;
-    const snapTol = 2.0;
     const oppositeMains =
-      (best === opt1 && aDn.dist <= snapTol && bUp.dist <= snapTol) ||
-      (best === opt2 && aUp.dist <= snapTol && bDn.dist <= snapTol);
+      (best === opt1 &&
+        aDn.dist <= JOIN_SNAP_M &&
+        bUp.dist <= JOIN_SNAP_M) ||
+      (best === opt2 &&
+        aUp.dist <= JOIN_SNAP_M &&
+        bDn.dist <= JOIN_SNAP_M);
 
-    if (!oppositeMains) {
-      // Keep geometry for display only if either tip is near a main
+    const idBase = via.name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    const pretty = via.name.replace(/_/g, " ");
+
+    if (oppositeMains) {
+      trackOrder.push(via.name);
+      const ok = addCrossover(bag, {
+        id: idBase,
+        name: pretty,
+        viaId: via.name,
+        fromTrack: best.from,
+        toTrack: best.to,
+        fromJoin: best.fromJoin,
+        toJoin: best.toJoin,
+        bothEnds: true,
+      });
+      if (ok) {
+        wiredXover++;
+        if (!best.fromJoin.onControl) {
+          offControl++;
+          warnings.push(
+            `${via.name} start switch not on host control (${best.from} @${best.fromJoin.s.toFixed(2)})`,
+          );
+        }
+        if (!best.toJoin.onControl) {
+          offControl++;
+          warnings.push(
+            `${via.name} end switch not on host control (${best.to} @${best.toJoin.s.toFixed(2)})`,
+          );
+        }
+      }
+      continue;
+    }
+
+    // Single-main tip joins — pockets, loops, sidings
+    type TipCand = {
+      tip: "start" | "end";
+      mainId: "TML_Up" | "TML_Down";
+      join: JoinHit;
+    };
+    const tips: TipCand[] = [];
+    const startBest =
+      aUp.dist <= aDn.dist
+        ? { mainId: "TML_Up" as const, join: aUp }
+        : { mainId: "TML_Down" as const, join: aDn };
+    const endBest =
+      bUp.dist <= bDn.dist
+        ? { mainId: "TML_Up" as const, join: bUp }
+        : { mainId: "TML_Down" as const, join: bDn };
+    if (
+      startBest.join.dist <= TIP_JOIN_SNAP_M &&
+      startBest.join.dH <= TIP_JOIN_DH_DEG
+    ) {
+      tips.push({ tip: "start", ...startBest });
+    }
+    if (
+      endBest.join.dist <= TIP_JOIN_SNAP_M &&
+      endBest.join.dH <= TIP_JOIN_DH_DEG
+    ) {
+      tips.push({ tip: "end", ...endBest });
+    }
+
+    if (!tips.length) {
       const nearMain =
         Math.min(aUp.dist, aDn.dist, bUp.dist, bDn.dist) <= 5;
-      if (nearMain) {
+      if (nearMain) trackOrder.push(via.name);
+      else {
+        // Keep if a later via↔via pass may claim it (near another via tip)
         trackOrder.push(via.name);
-      } else {
-        delete tracks[via.name];
       }
       continue;
     }
 
     trackOrder.push(via.name);
-    const id = via.name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-    const ok = addCrossover(bag, {
-      id,
-      name: via.name.replace(/_/g, " "),
-      viaId: via.name,
-      fromTrack: best.from,
-      toTrack: best.to,
-      snapTol,
-      bothEnds: true,
-    });
-    if (ok) wired++;
+    for (const t of tips) {
+      const tipId = `${idBase}_${t.tip}`;
+      const ok = addTipJoin(bag, {
+        id: tipId,
+        name: `${pretty} (${t.tip})`,
+        viaId: via.name,
+        hostId: t.mainId,
+        tip: t.tip,
+        join: t.join,
+      });
+      if (ok) {
+        wiredTip++;
+        if (!t.join.onControl) {
+          offControl++;
+          warnings.push(
+            `${via.name} ${t.tip} switch not on host control (${t.mainId} @${t.join.s.toFixed(2)})`,
+          );
+        }
+      }
+    }
+  }
+
+  // Via↔via tip joins (after stub trim — e.g. EMG PT → LOOP tangent)
+  let wiredViaVia = 0;
+  const viaNames = trackOrder.filter(
+    (n) => n !== "TML_Up" && n !== "TML_Down" && tracks[n],
+  );
+  for (const viaName of viaNames) {
+    const model = tracks[viaName];
+    const idBase = viaName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    const pretty = viaName.replace(/_/g, " ");
+    for (const tip of ["start", "end"] as const) {
+      if (tipAlreadyWired(bag, viaName, tip)) continue;
+      const t = tipControl(model, tip);
+      let best: { hostId: string; join: JoinHit } | null = null;
+      for (const hostId of viaNames) {
+        if (hostId === viaName) continue;
+        const join = snapTipToHost(tracks[hostId], {
+          x: t.x,
+          y: t.y,
+          heading: t.heading,
+          chainage: t.chainage,
+          viaControlType: t.type,
+          viaId: viaName,
+        });
+        if (join.dist > TIP_JOIN_SNAP_M || join.dH > TIP_JOIN_DH_DEG) continue;
+        if (
+          !best ||
+          join.dist + 0.05 * join.dH < best.join.dist + 0.05 * best.join.dH
+        ) {
+          best = { hostId, join };
+        }
+      }
+      if (!best) continue;
+      const tipId = `${idBase}_${tip}`;
+      const ok = addTipJoin(bag, {
+        id: tipId,
+        name: `${pretty} (${tip})`,
+        viaId: viaName,
+        hostId: best.hostId,
+        tip,
+        join: best.join,
+      });
+      if (ok) {
+        wiredViaVia++;
+        wiredTip++;
+        if (!best.join.onControl) {
+          offControl++;
+          warnings.push(
+            `${viaName} ${tip} switch not on host control (${best.hostId} @${best.join.s.toFixed(2)})`,
+          );
+        }
+      }
+    }
+  }
+
+  // Drop display-only vias that never joined and sit far from mains
+  for (const via of vias) {
+    if (!tracks[via.name]) continue;
+    const used = bag.transfers.some(
+      (t) => t.fromTrack === via.name || t.toTrack === via.name,
+    );
+    if (used) continue;
+    const model = tracks[via.name];
+    const a = model.poseAt(model.sMin);
+    const b = model.poseAt(model.sMax);
+    const nearMain =
+      Math.min(
+        nearestOnTrack(tracks.TML_Up, a.x, a.y).dist,
+        nearestOnTrack(tracks.TML_Down, a.x, a.y).dist,
+        nearestOnTrack(tracks.TML_Up, b.x, b.y).dist,
+        nearestOnTrack(tracks.TML_Down, b.x, b.y).dist,
+      ) <= 5;
+    if (!nearMain) {
+      delete tracks[via.name];
+      const ix = trackOrder.indexOf(via.name);
+      if (ix >= 0) trackOrder.splice(ix, 1);
+    }
   }
 
   console.info(
-    `[tml-network] tracks=${trackOrder.length} wiredCrossovers=${wired} warnings=${warnings.length}`,
+    `[tml-network] tracks=${trackOrder.length} xovers=${wiredXover} tipJoins=${wiredTip} ` +
+      `(viaVia=${wiredViaVia}) stubTrims=${trimmed} offControl=${offControl} warnings=${warnings.length}`,
   );
   for (const w of warnings) console.warn(`[tml] ${w}`);
 

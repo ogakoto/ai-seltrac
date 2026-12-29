@@ -11,10 +11,14 @@ See `ANALYSIS.md` for overlap / mismatch / non-tangent join findings.
 
 ## Data setup
 
-Place a filtered or full proprietary CSV at `src/data/tml_alignment.csv`
-(regenerate with `poc/eal-track-sim/scripts/analyze_tml_joins.mjs` from your
-authorized export if needed). Packages are `"private": true`; `.npmignore`
-excludes CSVs from any accidental publish.
+`src/data/tml_alignment.csv` holds mains + non–Tai Wai Depot vias. Expand from a
+full authorized export:
+
+```bash
+npx tsx scripts/expand_from_source.mjs <path-to-test_alignment.csv> --write
+```
+
+Packages are `"private": true`; `.npmignore` excludes CSVs from any accidental publish.
 
 ## Run
 
@@ -29,11 +33,13 @@ switch. Drag to pan, scroll to zoom.
 
 ## What it includes
 
-1. Filtered CSV: `TML_Up`, `TML_Down`, and vias near the mains (legacy MOS / never-built omitted)
+1. CSV: `TML_Up`, `TML_Down`, PHD/HHS/AUS yards, station scissors (legacy MOS / never-built + Tai Wai Depot fan omitted)
 2. Geometry kernel with EQN remapping, sheet tangents, chord-bisector arcs
 3. **Non-mainline sense normalize** (MOS → TML): reverse opposed vias; optional ±R fix
-4. Auto-wired scissors when both tips snap onto opposite mains (≤ 2 m)
-5. Plan-stacked Up/Down corridors are informational (vertical separation — not a join)
+4. **SPHD/PHD realign combines** (`COMB_PHD_W11/W12/M1/M2`): SPHD new + old tail; sources omitted
+5. Trim virtual-tangent tip stubs (`POB→PC` / `PT→POE` on main **or** via); switches on sheet controls
+6. Auto-wire scissors, tip joins, and via↔via joins
+7. Plan-stacked Up/Down corridors are informational (vertical separation — not a join)
 
 ## Data note
 

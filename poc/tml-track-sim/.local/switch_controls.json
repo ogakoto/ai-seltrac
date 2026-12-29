@@ -1,0 +1,3510 @@
+{
+  "switches": [
+    {
+      "id": "mol_eal_connection_start",
+      "name": "MOL EAL Connection (start)",
+      "host": "TML_Up",
+      "hostCh": 91789.63677837845,
+      "controlType": "PC",
+      "controlTrackId": "MOL_EAL_Connection",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "MOL_EAL_Connection",
+        "type": "PC",
+        "ch": 31017.66599
+      }
+    },
+    {
+      "id": "tmc_tt_xover_2_end",
+      "name": "TMC TT XOVER 2 (end)",
+      "host": "TML_Down",
+      "hostCh": 92452.5412241936,
+      "controlType": "PT",
+      "controlTrackId": "TMC_TT_XOVER_2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TMC_TT_XOVER_2",
+        "type": "PT",
+        "ch": 116.8986575
+      }
+    },
+    {
+      "id": "tmc_tt_xover_4a_end",
+      "name": "TMC TT XOVER 4A (end)",
+      "host": "TML_Down",
+      "hostCh": 92280.42991381818,
+      "controlType": "PT",
+      "controlTrackId": "TMC_TT_XOVER_4A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TMC_TT_XOVER_4A",
+        "type": "PT",
+        "ch": 105.3447299
+      }
+    },
+    {
+      "id": "tmc_tt_xover_4b_start",
+      "name": "TMC TT XOVER 4B (start)",
+      "host": "TML_Down",
+      "hostCh": 92178.28682000004,
+      "controlType": "PC",
+      "controlTrackId": "TMC_TT_XOVER_4B",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0.5953897714936067,
+      "viaTip": {
+        "via": "TMC_TT_XOVER_4B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "cio_pocket_track_end",
+      "name": "CIO POCKET TRACK (end)",
+      "host": "TML_Down",
+      "hostCh": 88393.75012702709,
+      "controlType": "PT",
+      "controlTrackId": "CIO_POCKET_TRACK",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "CIO_POCKET_TRACK",
+        "type": "PT",
+        "ch": 454.8690669
+      }
+    },
+    {
+      "id": "cio_pocket_track_xover_a_end",
+      "name": "CIO POCKET TRACK XOVER A (end)",
+      "host": "TML_Up",
+      "hostCh": 88411.62902287238,
+      "controlType": "PT",
+      "controlTrackId": "CIO_POCKET_TRACK_XOVER_A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "CIO_POCKET_TRACK_XOVER_A",
+        "type": "PT",
+        "ch": 163.7397492
+      }
+    },
+    {
+      "id": "cio_pocket_track_xover_b_start",
+      "name": "CIO POCKET TRACK XOVER B (start)",
+      "host": "TML_Down",
+      "hostCh": 87933.83639297877,
+      "controlType": "PC",
+      "controlTrackId": "CIO_POCKET_TRACK_XOVER_B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "CIO_POCKET_TRACK_XOVER_B",
+        "type": "PC",
+        "ch": 10.0001259
+      }
+    },
+    {
+      "id": "taw_xover_mx1a_a",
+      "name": "TAW XOVER MX1A (A)",
+      "host": "TML_Up",
+      "hostCh": 91563.59253846633,
+      "controlType": "PC",
+      "controlTrackId": "TAW_XOVER_MX1A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TAW_XOVER_MX1A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "taw_xover_mx1a_b",
+      "name": "TAW XOVER MX1A (B)",
+      "host": "TML_Down",
+      "hostCh": 91656.67370728399,
+      "controlType": "PT",
+      "controlTrackId": "TAW_XOVER_MX1A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TAW_XOVER_MX1A",
+        "type": "PT",
+        "ch": 102.2545
+      }
+    },
+    {
+      "id": "taw_xover_mx1b_a",
+      "name": "TAW XOVER MX1B (A)",
+      "host": "TML_Down",
+      "hostCh": 91554.55605802475,
+      "controlType": "PC",
+      "controlTrackId": "TAW_XOVER_MX1B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TAW_XOVER_MX1B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "taw_xover_mx1b_b",
+      "name": "TAW XOVER MX1B (B)",
+      "host": "TML_Up",
+      "hostCh": 91665.71235380373,
+      "controlType": "PT",
+      "controlTrackId": "TAW_XOVER_MX1B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TAW_XOVER_MX1B",
+        "type": "PT",
+        "ch": 102.2528
+      }
+    },
+    {
+      "id": "heo_xover_mx3_a",
+      "name": "HEO XOVER MX3 (A)",
+      "host": "TML_Up",
+      "hostCh": 84152.69231276603,
+      "controlType": "PC",
+      "controlTrackId": "HEO_XOVER_MX3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HEO_XOVER_MX3",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "heo_xover_mx3_b",
+      "name": "HEO XOVER MX3 (B)",
+      "host": "TML_Down",
+      "hostCh": 84191.86962340432,
+      "controlType": "PT",
+      "controlTrackId": "HEO_XOVER_MX3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HEO_XOVER_MX3",
+        "type": "PT",
+        "ch": 64.6362
+      }
+    },
+    {
+      "id": "wks_xover_mx4a_a",
+      "name": "WKS XOVER MX4A (A)",
+      "host": "TML_Down",
+      "hostCh": 81645.12071258071,
+      "controlType": "PC",
+      "controlTrackId": "WKS_XOVER_MX4A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "WKS_XOVER_MX4A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "wks_xover_mx4a_b",
+      "name": "WKS XOVER MX4A (B)",
+      "host": "TML_Up",
+      "hostCh": 81767.67723828365,
+      "controlType": "PT",
+      "controlTrackId": "WKS_XOVER_MX4A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "WKS_XOVER_MX4A",
+        "type": "PT",
+        "ch": 102.2545
+      }
+    },
+    {
+      "id": "wks_xover_mx4b_a",
+      "name": "WKS XOVER MX4B (A)",
+      "host": "TML_Up",
+      "hostCh": 81665.58404694035,
+      "controlType": "PC",
+      "controlTrackId": "WKS_XOVER_MX4B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "WKS_XOVER_MX4B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "wks_xover_mx4b_b",
+      "name": "WKS XOVER MX4B (B)",
+      "host": "TML_Down",
+      "hostCh": 81747.28160483879,
+      "controlType": "PT",
+      "controlTrackId": "WKS_XOVER_MX4B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "WKS_XOVER_MX4B",
+        "type": "PT",
+        "ch": 102.2558
+      }
+    },
+    {
+      "id": "ewl_kat_siding_start",
+      "name": "EWL KAT SIDING (start)",
+      "host": "TML_Up",
+      "hostCh": 98191.51000000004,
+      "controlType": "PC",
+      "controlTrackId": "EWL_KAT_SIDING",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_KAT_SIDING",
+        "type": "PC",
+        "ch": 98189.91
+      }
+    },
+    {
+      "id": "ewl_kat_xover_a",
+      "name": "EWL KAT XOVER (A)",
+      "host": "TML_Up",
+      "hostCh": 98146.4949690722,
+      "controlType": "PC",
+      "controlTrackId": "EWL_KAT_XOVER",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_KAT_XOVER",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ewl_kat_xover_b",
+      "name": "EWL KAT XOVER (B)",
+      "host": "TML_Down",
+      "hostCh": 98298.95553750005,
+      "controlType": "PT",
+      "controlTrackId": "EWL_KAT_XOVER",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_KAT_XOVER",
+        "type": "PT",
+        "ch": 144.755
+      }
+    },
+    {
+      "id": "ewl_huh_xover_a_a",
+      "name": "EWL HUH XOVER A (A)",
+      "host": "TML_Down",
+      "hostCh": 102041.34577966109,
+      "controlType": "PC",
+      "controlTrackId": "EWL_HUH_XOVER_A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_HUH_XOVER_A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ewl_huh_xover_a_b",
+      "name": "EWL HUH XOVER A (B)",
+      "host": "TML_Up",
+      "hostCh": 102062.40841250004,
+      "controlType": "PT",
+      "controlTrackId": "EWL_HUH_XOVER_A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_HUH_XOVER_A",
+        "type": "PT",
+        "ch": 48.165
+      }
+    },
+    {
+      "id": "ewl_huh_xover_b_a",
+      "name": "EWL HUH XOVER B (A)",
+      "host": "TML_Up",
+      "hostCh": 102064.40320000009,
+      "controlType": "PC",
+      "controlTrackId": "EWL_HUH_XOVER_B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_HUH_XOVER_B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ewl_huh_xover_b_b",
+      "name": "EWL HUH XOVER B (B)",
+      "host": "TML_Down",
+      "hostCh": 102139.1584915255,
+      "controlType": "PT",
+      "controlTrackId": "EWL_HUH_XOVER_B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "EWL_HUH_XOVER_B",
+        "type": "PT",
+        "ch": 48.165
+      }
+    },
+    {
+      "id": "hhs_launching_track_end",
+      "name": "HHS Launching Track (end)",
+      "host": "TML_Up",
+      "hostCh": 102762.58441333339,
+      "controlType": "PT",
+      "controlTrackId": "HHS_Launching_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Launching_Track",
+        "type": "PT",
+        "ch": 987.963
+      }
+    },
+    {
+      "id": "hhs_retreival_track_end",
+      "name": "HHS Retreival Track (end)",
+      "host": "TML_Down",
+      "hostCh": 102776.95211666673,
+      "controlType": "PT",
+      "controlTrackId": "HHS_Retreival_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Retreival_Track",
+        "type": "PT",
+        "ch": 981.163
+      }
+    },
+    {
+      "id": "hhs_emg_launching_track_start",
+      "name": "HHS Emg Launching Track (start)",
+      "host": "TML_Up",
+      "hostCh": 102091.03022500008,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Emg_Launching_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Emg_Launching_Track",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ets_xover_a_a",
+      "name": "ETS XOVER A (A)",
+      "host": "TML_Up",
+      "hostCh": 103148.84287267763,
+      "controlType": "PC",
+      "controlTrackId": "ETS_XOVER_A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "ETS_XOVER_A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ets_xover_a_b",
+      "name": "ETS XOVER A (B)",
+      "host": "TML_Down",
+      "hostCh": 103304.9795,
+      "controlType": "TS",
+      "controlTrackId": "TML_Down",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "ETS_XOVER_A",
+        "type": "POE",
+        "ch": 140.9070185
+      }
+    },
+    {
+      "id": "ets_xover_b_a",
+      "name": "ETS XOVER B (A)",
+      "host": "TML_Down",
+      "hostCh": 103164.27106756764,
+      "controlType": "PC",
+      "controlTrackId": "ETS_XOVER_B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "ETS_XOVER_B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ets_xover_b_b",
+      "name": "ETS XOVER B (B)",
+      "host": "TML_Up",
+      "hostCh": 103283.96158306011,
+      "controlType": "PT",
+      "controlTrackId": "ETS_XOVER_B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "ETS_XOVER_B",
+        "type": "PT",
+        "ch": 135.2272158
+      }
+    },
+    {
+      "id": "aus_pocket_track_c1_start",
+      "name": "AUS POCKET TRACK C1 (start)",
+      "host": "TML_Up",
+      "hostCh": 105510.43217582423,
+      "controlType": "PC",
+      "controlTrackId": "AUS_POCKET_TRACK_C1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C1",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "aus_pocket_track_c2_start",
+      "name": "AUS POCKET TRACK C2 (start)",
+      "host": "TML_Down",
+      "hostCh": 105477.52855142862,
+      "controlType": "PC",
+      "controlTrackId": "AUS_POCKET_TRACK_C2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C2",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "aus_pocket_track_c3_end",
+      "name": "AUS POCKET TRACK C3 (end)",
+      "host": "TML_Down",
+      "hostCh": 105884.29673809532,
+      "controlType": "PT",
+      "controlTrackId": "AUS_POCKET_TRACK_C3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C3",
+        "type": "PT",
+        "ch": 76.4602
+      }
+    },
+    {
+      "id": "aus_pocket_track_c4_end",
+      "name": "AUS POCKET TRACK C4 (end)",
+      "host": "TML_Up",
+      "hostCh": 105922.74260681827,
+      "controlType": "PT",
+      "controlTrackId": "AUS_POCKET_TRACK_C4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C4",
+        "type": "PT",
+        "ch": 76.4602
+      }
+    },
+    {
+      "id": "nac_xover_mx3a_a",
+      "name": "NAC XOVER MX3A (A)",
+      "host": "TML_Down",
+      "hostCh": 107729.31925000004,
+      "controlType": "PC",
+      "controlTrackId": "NAC_XOVER_MX3A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "NAC_XOVER_MX3A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "nac_xover_mx3a_b",
+      "name": "NAC XOVER MX3A (B)",
+      "host": "TML_Up",
+      "hostCh": 107868.36413294123,
+      "controlType": "PT",
+      "controlTrackId": "NAC_XOVER_MX3A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "NAC_XOVER_MX3A",
+        "type": "PT",
+        "ch": 140.1025
+      }
+    },
+    {
+      "id": "nac_xover_mx3b_a",
+      "name": "NAC XOVER MX3B (A)",
+      "host": "TML_Up",
+      "hostCh": 107728.50856823534,
+      "controlType": "PC",
+      "controlTrackId": "NAC_XOVER_MX3B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "NAC_XOVER_MX3B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "nac_xover_mx3b_b",
+      "name": "NAC XOVER MX3B (B)",
+      "host": "TML_Down",
+      "hostCh": 107869.17677500007,
+      "controlType": "PT",
+      "controlTrackId": "NAC_XOVER_MX3B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "NAC_XOVER_MX3B",
+        "type": "PT",
+        "ch": 140.1042
+      }
+    },
+    {
+      "id": "mef_xover_mx5a_a",
+      "name": "MEF XOVER MX5A (A)",
+      "host": "TML_Down",
+      "hostCh": 110755.91356774195,
+      "controlType": "PC",
+      "controlTrackId": "MEF_XOVER_MX5A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "MEF_XOVER_MX5A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "mef_xover_mx5a_b",
+      "name": "MEF XOVER MX5A (B)",
+      "host": "TML_Up",
+      "hostCh": 110877.30451133868,
+      "controlType": "PT",
+      "controlTrackId": "MEF_XOVER_MX5A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "MEF_XOVER_MX5A",
+        "type": "PT",
+        "ch": 120.48518
+      }
+    },
+    {
+      "id": "mef_xover_mx5b_a",
+      "name": "MEF XOVER MX5B (A)",
+      "host": "TML_Up",
+      "hostCh": 110756.97980582684,
+      "controlType": "PC",
+      "controlTrackId": "MEF_XOVER_MX5B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "MEF_XOVER_MX5B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "mef_xover_mx5b_b",
+      "name": "MEF XOVER MX5B (B)",
+      "host": "TML_Down",
+      "hostCh": 110876.17571520741,
+      "controlType": "PT",
+      "controlTrackId": "MEF_XOVER_MX5B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "MEF_XOVER_MX5B",
+        "type": "PT",
+        "ch": 120.47603
+      }
+    },
+    {
+      "id": "tww_xover_mx9a_a",
+      "name": "TWW XOVER MX9A (A)",
+      "host": "TML_Up",
+      "hostCh": 114329.84572934783,
+      "controlType": "PC",
+      "controlTrackId": "TWW_XOVER_MX9A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX9A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tww_xover_mx9a_b",
+      "name": "TWW XOVER MX9A (B)",
+      "host": "TML_Down",
+      "hostCh": 114475.66822910454,
+      "controlType": "PT",
+      "controlTrackId": "TWW_XOVER_MX9A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX9A",
+        "type": "PT",
+        "ch": 143.57192
+      }
+    },
+    {
+      "id": "tww_xover_mx9b_a",
+      "name": "TWW XOVER MX9B (A)",
+      "host": "TML_Down",
+      "hostCh": 114328.43019776128,
+      "controlType": "PC",
+      "controlTrackId": "TWW_XOVER_MX9B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX9B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tww_xover_mx9b_b",
+      "name": "TWW XOVER MX9B (B)",
+      "host": "TML_Up",
+      "hostCh": 114470.2173652174,
+      "controlType": "PT",
+      "controlTrackId": "TWW_XOVER_MX9B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX9B",
+        "type": "PT",
+        "ch": 145.03738
+      }
+    },
+    {
+      "id": "tww_loop_track_start",
+      "name": "TWW LOOP TRACK (start)",
+      "host": "TML_Up",
+      "hostCh": 114497.5916923914,
+      "controlType": "PC",
+      "controlTrackId": "TWW_LOOP_TRACK",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_LOOP_TRACK",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tww_loop_track_end",
+      "name": "TWW LOOP TRACK (end)",
+      "host": "TML_Up",
+      "hostCh": 115170.4646184616,
+      "controlType": "PT",
+      "controlTrackId": "TWW_LOOP_TRACK",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_LOOP_TRACK",
+        "type": "PT",
+        "ch": 675.915
+      }
+    },
+    {
+      "id": "tww_xover_mx10a_a",
+      "name": "TWW XOVER MX10A (A)",
+      "host": "TML_Down",
+      "hostCh": 115197.28888000004,
+      "controlType": "PC",
+      "controlTrackId": "TWW_XOVER_MX10A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX10A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tww_xover_mx10a_b",
+      "name": "TWW XOVER MX10A (B)",
+      "host": "TML_Up",
+      "hostCh": 115325.50516923083,
+      "controlType": "PT",
+      "controlTrackId": "TWW_XOVER_MX10A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX10A",
+        "type": "PT",
+        "ch": 130.29113
+      }
+    },
+    {
+      "id": "tww_xover_mx10b_a",
+      "name": "TWW XOVER MX10B (A)",
+      "host": "TML_Up",
+      "hostCh": 115195.43976923083,
+      "controlType": "PC",
+      "controlTrackId": "TWW_XOVER_MX10B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX10B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tww_xover_mx10b_b",
+      "name": "TWW XOVER MX10B (B)",
+      "host": "TML_Down",
+      "hostCh": 115327.36962166666,
+      "controlType": "PT",
+      "controlTrackId": "TWW_XOVER_MX10B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_XOVER_MX10B",
+        "type": "PT",
+        "ch": 130.28982
+      }
+    },
+    {
+      "id": "tlt_xover_mx13a_a",
+      "name": "TLT XOVER MX13A (A)",
+      "host": "TML_Down",
+      "hostCh": 117997.20325884638,
+      "controlType": "PC",
+      "controlTrackId": "TLT_XOVER_MX13A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TLT_XOVER_MX13A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tlt_xover_mx13a_b",
+      "name": "TLT XOVER MX13A (B)",
+      "host": "TML_Up",
+      "hostCh": 118076.91757954753,
+      "controlType": "PT",
+      "controlTrackId": "TLT_XOVER_MX13A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TLT_XOVER_MX13A",
+        "type": "PT",
+        "ch": 81.52715
+      }
+    },
+    {
+      "id": "tlt_xover_mx13b_a",
+      "name": "TLT XOVER MX13B (A)",
+      "host": "TML_Up",
+      "hostCh": 117995.72264254664,
+      "controlType": "PC",
+      "controlTrackId": "TLT_XOVER_MX13B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TLT_XOVER_MX13B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tlt_xover_mx13b_b",
+      "name": "TLT XOVER MX13B (B)",
+      "host": "TML_Down",
+      "hostCh": 118078.30000073188,
+      "controlType": "PT",
+      "controlTrackId": "TLT_XOVER_MX13B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TLT_XOVER_MX13B",
+        "type": "PT",
+        "ch": 81.52717
+      }
+    },
+    {
+      "id": "phd_pocket_track_a",
+      "name": "PHD POCKET TRACK (A)",
+      "host": "TML_Up",
+      "hostCh": 121720.32143249587,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK",
+        "type": "PC",
+        "ch": 21717.1273
+      }
+    },
+    {
+      "id": "phd_pocket_track_b",
+      "name": "PHD POCKET TRACK (B)",
+      "host": "TML_Down",
+      "hostCh": 123393.27973693697,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK",
+        "type": "PT",
+        "ch": 23389.675
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17b_start",
+      "name": "PHD POCKET TRACK MX17B (start)",
+      "host": "TML_Down",
+      "hostCh": 121769.83029285721,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17c_end",
+      "name": "PHD POCKET TRACK MX17C (end)",
+      "host": "TML_Up",
+      "hostCh": 122145.46459329988,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17C",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17C",
+        "type": "PT",
+        "ch": 116.2775
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17e_end",
+      "name": "PHD POCKET TRACK MX17E (end)",
+      "host": "TML_Up",
+      "hostCh": 122256.39498693473,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17E",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17E",
+        "type": "PT",
+        "ch": 105.0605
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17f_start",
+      "name": "PHD POCKET TRACK MX17F (start)",
+      "host": "TML_Up",
+      "hostCh": 122286.44873065333,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17F",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17F",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17g_end",
+      "name": "PHD POCKET TRACK MX17G (end)",
+      "host": "TML_Up",
+      "hostCh": 122824.616117588,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17G",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17G",
+        "type": "PT",
+        "ch": 116.2751
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17h_start",
+      "name": "PHD POCKET TRACK MX17H (start)",
+      "host": "TML_Up",
+      "hostCh": 122843.08836381919,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17H",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17H",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_w1_start",
+      "name": "PHD W1 (start)",
+      "host": "TML_Up",
+      "hostCh": 120638.94572881365,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W1",
+        "type": "PC",
+        "ch": 98.1657
+      }
+    },
+    {
+      "id": "phd_w1_end",
+      "name": "PHD W1 (end)",
+      "host": "TML_Up",
+      "hostCh": 123364.73651095104,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W1",
+        "type": "PT",
+        "ch": 2824.4103
+      }
+    },
+    {
+      "id": "phd_e1_e3_start",
+      "name": "PHD E1 E3 (start)",
+      "host": "TML_Down",
+      "hostCh": 121278.4584235295,
+      "controlType": "PC",
+      "controlTrackId": "PHD_E1_E3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E1_E3",
+        "type": "PC",
+        "ch": 741.6346
+      }
+    },
+    {
+      "id": "phd_e1_e3_end",
+      "name": "PHD E1 E3 (end)",
+      "host": "TML_Down",
+      "hostCh": 122891.76314380956,
+      "controlType": "PT",
+      "controlTrackId": "PHD_E1_E3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E1_E3",
+        "type": "PT",
+        "ch": 2355.5614
+      }
+    },
+    {
+      "id": "sphd_e05_start",
+      "name": "SPHD E05 (start)",
+      "host": "TML_Down",
+      "hostCh": 121278.4584235295,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E05",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E05",
+        "type": "PC",
+        "ch": 741.635
+      }
+    },
+    {
+      "id": "sphd_e05_end",
+      "name": "SPHD E05 (end)",
+      "host": "TML_Down",
+      "hostCh": 123525.82362792795,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E05",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E05",
+        "type": "PT",
+        "ch": 2994.8900000000003
+      }
+    },
+    {
+      "id": "xphd01_end",
+      "name": "XPHD01 (end)",
+      "host": "TML_Down",
+      "hostCh": 122891.76314380956,
+      "controlType": "PT",
+      "controlTrackId": "XPHD01",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "XPHD01",
+        "type": "PT",
+        "ch": 122.011
+      }
+    },
+    {
+      "id": "ksr_xover_mx18a_a",
+      "name": "KSR XOVER MX18A (A)",
+      "host": "TML_Up",
+      "hostCh": 123386.32399250727,
+      "controlType": "PC",
+      "controlTrackId": "KSR_XOVER_MX18A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "KSR_XOVER_MX18A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ksr_xover_mx18a_b",
+      "name": "KSR XOVER MX18A (B)",
+      "host": "TML_Down",
+      "hostCh": 123582.31659729735,
+      "controlType": "PT",
+      "controlTrackId": "KSR_XOVER_MX18A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "KSR_XOVER_MX18A",
+        "type": "PT",
+        "ch": 193.9559
+      }
+    },
+    {
+      "id": "ksr_xover_mx19a_a",
+      "name": "KSR XOVER MX19A (A)",
+      "host": "TML_Up",
+      "hostCh": 123959.497374928,
+      "controlType": "PC",
+      "controlTrackId": "KSR_XOVER_MX19A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "KSR_XOVER_MX19A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ksr_xover_mx19a_b",
+      "name": "KSR XOVER MX19A (B)",
+      "host": "TML_Down",
+      "hostCh": 124161.60453928575,
+      "controlType": "PT",
+      "controlTrackId": "KSR_XOVER_MX19A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "KSR_XOVER_MX19A",
+        "type": "PT",
+        "ch": 200.47508
+      }
+    },
+    {
+      "id": "ksr_xover_mx19b_a",
+      "name": "KSR XOVER MX19B (A)",
+      "host": "TML_Down",
+      "hostCh": 123957.49796306311,
+      "controlType": "PC",
+      "controlTrackId": "KSR_XOVER_MX19B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "KSR_XOVER_MX19B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "ksr_xover_mx19b_b",
+      "name": "KSR XOVER MX19B (B)",
+      "host": "TML_Up",
+      "hostCh": 124193.27059534892,
+      "controlType": "PT",
+      "controlTrackId": "KSR_XOVER_MX19B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "KSR_XOVER_MX19B",
+        "type": "PT",
+        "ch": 239.66053
+      }
+    },
+    {
+      "id": "yul_xover_tx22a_a",
+      "name": "YUL XOVER TX22A (A)",
+      "host": "TML_Down",
+      "hostCh": 126474.94020967749,
+      "controlType": "PC",
+      "controlTrackId": "YUL_XOVER_TX22A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "YUL_XOVER_TX22A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "yul_xover_tx22a_b",
+      "name": "YUL XOVER TX22A (B)",
+      "host": "TML_Up",
+      "hostCh": 126562.10147956212,
+      "controlType": "PT",
+      "controlTrackId": "YUL_XOVER_TX22A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "YUL_XOVER_TX22A",
+        "type": "PT",
+        "ch": 102.25563
+      }
+    },
+    {
+      "id": "yul_xover_tx22b_a",
+      "name": "YUL XOVER TX22B (A)",
+      "host": "TML_Up",
+      "hostCh": 126459.99542700734,
+      "controlType": "PC",
+      "controlTrackId": "YUL_XOVER_TX22B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "YUL_XOVER_TX22B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "yul_xover_tx22b_b",
+      "name": "YUL XOVER TX22B (B)",
+      "host": "TML_Down",
+      "hostCh": 126577.07618709687,
+      "controlType": "PT",
+      "controlTrackId": "YUL_XOVER_TX22B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "YUL_XOVER_TX22B",
+        "type": "PT",
+        "ch": 102.25518
+      }
+    },
+    {
+      "id": "tis_pocket_track_start",
+      "name": "TIS Pocket Track (start)",
+      "host": "TML_Up",
+      "hostCh": 130841.18240645168,
+      "controlType": "PC",
+      "controlTrackId": "TIS_Pocket_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tis_pocket_track_tx26a_start",
+      "name": "TIS Pocket Track TX26A (start)",
+      "host": "TML_Down",
+      "hostCh": 130857.01074553576,
+      "controlType": "PC",
+      "controlTrackId": "TIS_Pocket_Track_TX26A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track_TX26A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tis_pocket_track_tx26b_end",
+      "name": "TIS Pocket Track TX26B (end)",
+      "host": "TML_Down",
+      "hostCh": 131373.01106111117,
+      "controlType": "PT",
+      "controlTrackId": "TIS_Pocket_Track_TX26B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track_TX26B",
+        "type": "PT",
+        "ch": 114.17164
+      }
+    },
+    {
+      "id": "tis_pocket_track_tx26c_end",
+      "name": "TIS Pocket Track TX26C (end)",
+      "host": "TML_Up",
+      "hostCh": 131388.24258098166,
+      "controlType": "PT",
+      "controlTrackId": "TIS_Pocket_Track_TX26C",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track_TX26C",
+        "type": "PT",
+        "ch": 98.05258
+      }
+    },
+    {
+      "id": "sih_xover_tx31a_a",
+      "name": "SIH XOVER TX31A (A)",
+      "host": "TML_Down",
+      "hostCh": 134921.63255029588,
+      "controlType": "PC",
+      "controlTrackId": "SIH_XOVER_TX31A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SIH_XOVER_TX31A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "sih_xover_tx31a_b",
+      "name": "SIH XOVER TX31A (B)",
+      "host": "TML_Up",
+      "hostCh": 135000.53766776866,
+      "controlType": "PT",
+      "controlTrackId": "SIH_XOVER_TX31A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SIH_XOVER_TX31A",
+        "type": "PT",
+        "ch": 102.25416
+      }
+    },
+    {
+      "id": "sih_xover_tx31b_a",
+      "name": "SIH XOVER TX31B (A)",
+      "host": "TML_Up",
+      "hostCh": 134898.4662743802,
+      "controlType": "PC",
+      "controlTrackId": "SIH_XOVER_TX31B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SIH_XOVER_TX31B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "sih_xover_tx31b_b",
+      "name": "SIH XOVER TX31B (B)",
+      "host": "TML_Down",
+      "hostCh": 135023.6977828403,
+      "controlType": "PT",
+      "controlTrackId": "SIH_XOVER_TX31B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SIH_XOVER_TX31B",
+        "type": "PT",
+        "ch": 102.25542
+      }
+    },
+    {
+      "id": "tum_xover_tx32a_a",
+      "name": "TUM XOVER TX32A (A)",
+      "host": "TML_Up",
+      "hostCh": 137148.95910000007,
+      "controlType": "PC",
+      "controlTrackId": "TUM_XOVER_TX32A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TUM_XOVER_TX32A",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tum_xover_tx32a_b",
+      "name": "TUM XOVER TX32A (B)",
+      "host": "TML_Down",
+      "hostCh": 137347.01713829793,
+      "controlType": "PT",
+      "controlTrackId": "TUM_XOVER_TX32A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TUM_XOVER_TX32A",
+        "type": "PT",
+        "ch": 174.98513
+      }
+    },
+    {
+      "id": "tum_xover_tx32b_a",
+      "name": "TUM XOVER TX32B (A)",
+      "host": "TML_Down",
+      "hostCh": 137189.05152127662,
+      "controlType": "PC",
+      "controlTrackId": "TUM_XOVER_TX32B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TUM_XOVER_TX32B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tum_xover_tx32b_b",
+      "name": "TUM XOVER TX32B (B)",
+      "host": "TML_Up",
+      "hostCh": 137380.51427219738,
+      "controlType": "PT",
+      "controlTrackId": "TUM_XOVER_TX32B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TUM_XOVER_TX32B",
+        "type": "PT",
+        "ch": 215.56055
+      }
+    },
+    {
+      "id": "a16_s1_end",
+      "name": "A16 S1 (end)",
+      "host": "TML_Down",
+      "hostCh": 139176.2561494506,
+      "controlType": "PT",
+      "controlTrackId": "A16_S1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "A16_S1",
+        "type": "PT",
+        "ch": 396.0683029
+      }
+    },
+    {
+      "id": "a16_s2_start",
+      "name": "A16 S2 (start)",
+      "host": "TML_Up",
+      "hostCh": 138503.24064324328,
+      "controlType": "PC",
+      "controlTrackId": "A16_S2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "A16_S2",
+        "type": "PC",
+        "ch": 0.492932856
+      }
+    },
+    {
+      "id": "xtms01_01_a",
+      "name": "XTMS01 01 (A)",
+      "host": "TML_Up",
+      "hostCh": 139573.42519218754,
+      "controlType": "PC",
+      "controlTrackId": "XTMS01_01",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "XTMS01_01",
+        "type": "PC",
+        "ch": 0.492932591
+      }
+    },
+    {
+      "id": "xtms01_01_b",
+      "name": "XTMS01 01 (B)",
+      "host": "TML_Down",
+      "hostCh": 139733.0324,
+      "controlType": "PC",
+      "controlTrackId": "TML_Down",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "XTMS01_01",
+        "type": "POE",
+        "ch": 130.7364484
+      }
+    },
+    {
+      "id": "xtms02_01_a",
+      "name": "XTMS02 01 (A)",
+      "host": "TML_Down",
+      "hostCh": 139602.92206718752,
+      "controlType": "PC",
+      "controlTrackId": "XTMS02_01",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "XTMS02_01",
+        "type": "PC",
+        "ch": 0.492932596
+      }
+    },
+    {
+      "id": "xtms02_01_b",
+      "name": "XTMS02 01 (B)",
+      "host": "TML_Up",
+      "hostCh": 139703.513,
+      "controlType": "PC",
+      "controlTrackId": "TML_Up",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "XTMS02_01",
+        "type": "POE",
+        "ch": 130.7364484
+      }
+    },
+    {
+      "id": "tmc_tt_xover_2_start",
+      "name": "TMC TT XOVER 2 (start)",
+      "host": "TMC_TT1",
+      "hostCh": 92336.24864772733,
+      "controlType": "PC",
+      "controlTrackId": "TMC_TT_XOVER_2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TMC_TT_XOVER_2",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tmc_tt_xover_4a_start",
+      "name": "TMC TT XOVER 4A (start)",
+      "host": "TMC_TT1",
+      "hostCh": 92175.621,
+      "controlType": "PT",
+      "controlTrackId": "TMC_TT1",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "TMC_TT_XOVER_4A",
+        "type": "POB",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tmc_tt_xover_4b_end",
+      "name": "TMC TT XOVER 4B (end)",
+      "host": "TMC_TT1",
+      "hostCh": 92280.74480681826,
+      "controlType": "PT",
+      "controlTrackId": "TMC_TT_XOVER_4B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TMC_TT_XOVER_4B",
+        "type": "PT",
+        "ch": 102.2545333
+      }
+    },
+    {
+      "id": "cio_pocket_track_xover_a_start",
+      "name": "CIO POCKET TRACK XOVER A (start)",
+      "host": "CIO_POCKET_TRACK",
+      "hostCh": 295.3987427000011,
+      "controlType": "PC",
+      "controlTrackId": "CIO_POCKET_TRACK_XOVER_A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "CIO_POCKET_TRACK_XOVER_A",
+        "type": "PC",
+        "ch": -0.04918459999998959
+      }
+    },
+    {
+      "id": "cio_pocket_track_xover_b_end",
+      "name": "CIO POCKET TRACK XOVER B (end)",
+      "host": "CIO_POCKET_TRACK",
+      "hostCh": 59.3987427,
+      "controlType": "PT",
+      "controlTrackId": "CIO_POCKET_TRACK_XOVER_B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "CIO_POCKET_TRACK_XOVER_B",
+        "type": "PT",
+        "ch": 74.6363627
+      }
+    },
+    {
+      "id": "hhs_retreival_track_start",
+      "name": "HHS Retreival Track (start)",
+      "host": "HHS_Launching_Track",
+      "hostCh": 644.062,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Retreival_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Retreival_Track",
+        "type": "PC",
+        "ch": 644.062
+      }
+    },
+    {
+      "id": "hhs_emg_launching_track_end",
+      "name": "HHS Emg Launching Track (end)",
+      "host": "HHS_Launching_Track",
+      "hostCh": 420.56200000003673,
+      "controlType": "PT",
+      "controlTrackId": "HHS_Emg_Launching_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Emg_Launching_Track",
+        "type": "PT",
+        "ch": 139.862
+      }
+    },
+    {
+      "id": "hhs_cleaning_track_start",
+      "name": "HHS Cleaning Track (start)",
+      "host": "HHS_Launching_Track",
+      "hostCh": 364.98,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Launching_Track",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "HHS_Cleaning_Track",
+        "type": "POB",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_1_start",
+      "name": "HHS Stabling Siding 1 (start)",
+      "host": "HHS_Stabling_Siding_3",
+      "hostCh": 86,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_1",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_2_start",
+      "name": "HHS Stabling Siding 2 (start)",
+      "host": "HHS_Stabling_Siding_1",
+      "hostCh": 55,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_2",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0.650068496351395,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_2",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_3_start",
+      "name": "HHS Stabling Siding 3 (start)",
+      "host": "HHS_Stabling_Siding_6",
+      "hostCh": 57.70000000000001,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_3",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_4_start",
+      "name": "HHS Stabling Siding 4 (start)",
+      "host": "HHS_Stabling_Siding_5",
+      "hostCh": 27.70000000000001,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_4",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_5_start",
+      "name": "HHS Stabling Siding 5 (start)",
+      "host": "HHS_Stabling_Siding_6",
+      "hostCh": 189.199999999996,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_5",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_5",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_6_start",
+      "name": "HHS Stabling Siding 6 (start)",
+      "host": "HHS_Launching_Track",
+      "hostCh": 324.94200000000785,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_6",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0.639254722334614,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_6",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_7_start",
+      "name": "HHS Stabling Siding 7 (start)",
+      "host": "HHS_Stabling_Siding_9",
+      "hostCh": 57.20000000000002,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_7",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_7",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_8_start",
+      "name": "HHS Stabling Siding 8 (start)",
+      "host": "HHS_Stabling_Siding_9",
+      "hostCh": 171.39999999999702,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_8",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_8",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_9_start",
+      "name": "HHS Stabling Siding 9 (start)",
+      "host": "HHS_Stabling_Siding_6",
+      "hostCh": 29,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_9",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_9",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_10_start",
+      "name": "HHS Stabling Siding 10 (start)",
+      "host": "HHS_Stabling_Siding_11",
+      "hostCh": 69.29999999999993,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_10",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_10",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_stabling_siding_11_start",
+      "name": "HHS Stabling Siding 11 (start)",
+      "host": "HHS_Inspection_Track",
+      "hostCh": 109.49999999999997,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Stabling_Siding_11",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0.65005147492028,
+      "viaTip": {
+        "via": "HHS_Stabling_Siding_11",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "hhs_inspection_track_start",
+      "name": "HHS Inspection Track (start)",
+      "host": "HHS_Stabling_Siding_9",
+      "hostCh": 27.200000000000017,
+      "controlType": "PC",
+      "controlTrackId": "HHS_Inspection_Track",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "HHS_Inspection_Track",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "aus_pocket_track_c1_end",
+      "name": "AUS POCKET TRACK C1 (end)",
+      "host": "AUS_POCKET_TRACK",
+      "hostCh": 101.79999999999995,
+      "controlType": "PT",
+      "controlTrackId": "AUS_POCKET_TRACK_C1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C1",
+        "type": "PT",
+        "ch": 89.6485
+      }
+    },
+    {
+      "id": "aus_pocket_track_c2_end",
+      "name": "AUS POCKET TRACK C2 (end)",
+      "host": "AUS_POCKET_TRACK",
+      "hostCh": 71.59999999999997,
+      "controlType": "PT",
+      "controlTrackId": "AUS_POCKET_TRACK_C2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C2",
+        "type": "PT",
+        "ch": 91.4403
+      }
+    },
+    {
+      "id": "aus_pocket_track_c3_start",
+      "name": "AUS POCKET TRACK C3 (start)",
+      "host": "AUS_POCKET_TRACK",
+      "hostCh": 312.10000000000497,
+      "controlType": "PC",
+      "controlTrackId": "AUS_POCKET_TRACK_C3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C3",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "aus_pocket_track_c4_start",
+      "name": "AUS POCKET TRACK C4 (start)",
+      "host": "AUS_POCKET_TRACK",
+      "hostCh": 348.10000000001315,
+      "controlType": "PC",
+      "controlTrackId": "AUS_POCKET_TRACK_C4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "AUS_POCKET_TRACK_C4",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tww_emg_siding_end",
+      "name": "TWW EMG SIDING (end)",
+      "host": "TWW_LOOP_TRACK",
+      "hostCh": 577.6571,
+      "controlType": "PT",
+      "controlTrackId": "TWW_EMG_SIDING",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TWW_EMG_SIDING",
+        "type": "PT",
+        "ch": 577.6571
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17b_end",
+      "name": "PHD POCKET TRACK MX17B (end)",
+      "host": "PHD_POCKET_TRACK",
+      "hostCh": 21873.10623645656,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17B",
+        "type": "PT",
+        "ch": 105.0498
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17c_start",
+      "name": "PHD POCKET TRACK MX17C (start)",
+      "host": "PHD_W1",
+      "hostCh": 1490.8656999997422,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17C",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17C",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17e_start",
+      "name": "PHD POCKET TRACK MX17E (start)",
+      "host": "PHD_POCKET_TRACK",
+      "hostCh": 22148.54179778534,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17E",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17E",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17f_end",
+      "name": "PHD POCKET TRACK MX17F (end)",
+      "host": "PHD_W1",
+      "hostCh": 1864.0656999994094,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17F",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17F",
+        "type": "PT",
+        "ch": 116.27656
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17g_start",
+      "name": "PHD POCKET TRACK MX17G (start)",
+      "host": "PHD_W1",
+      "hostCh": 2170.0656999991247,
+      "controlType": "PC",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17G",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17G",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_pocket_track_mx17h_end",
+      "name": "PHD POCKET TRACK MX17H (end)",
+      "host": "PHD_POCKET_TRACK",
+      "hostCh": 22944.980403407135,
+      "controlType": "PT",
+      "controlTrackId": "PHD_POCKET_TRACK_MX17H",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_POCKET_TRACK_MX17H",
+        "type": "PT",
+        "ch": 105.056
+      }
+    },
+    {
+      "id": "phd_w2_start",
+      "name": "PHD W2 (start)",
+      "host": "PHD_W1",
+      "hostCh": 1894.065699999999,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W2",
+        "type": "PC",
+        "ch": 1893.8657
+      }
+    },
+    {
+      "id": "phd_w2_end",
+      "name": "PHD W2 (end)",
+      "host": "PHD_W1",
+      "hostCh": 2682.928999999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W2",
+        "type": "PT",
+        "ch": 2681.829
+      }
+    },
+    {
+      "id": "phd_w3_start",
+      "name": "PHD W3 (start)",
+      "host": "PHD_W5",
+      "hostCh": 1075.1724999999994,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W3",
+        "type": "PC",
+        "ch": 1075.6725
+      }
+    },
+    {
+      "id": "phd_w3_end",
+      "name": "PHD W3 (end)",
+      "host": "PHD_W4",
+      "hostCh": 1961.8234999999988,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W3",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0.319675616863271,
+      "viaTip": {
+        "via": "PHD_W3",
+        "type": "PT",
+        "ch": 1961.4235
+      }
+    },
+    {
+      "id": "phd_w4_start",
+      "name": "PHD W4 (start)",
+      "host": "PHD_W5",
+      "hostCh": 1109.0176999999992,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W4",
+        "type": "PC",
+        "ch": 1109.2177
+      }
+    },
+    {
+      "id": "phd_w4_end",
+      "name": "PHD W4 (end)",
+      "host": "PHD_W2",
+      "hostCh": 2033.9909,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W4",
+        "type": "PT",
+        "ch": 2034.9909
+      }
+    },
+    {
+      "id": "phd_w5_start",
+      "name": "PHD W5 (start)",
+      "host": "PHD_W1",
+      "hostCh": 916.4631000000003,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W5",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W5",
+        "type": "PC",
+        "ch": 914.1631
+      }
+    },
+    {
+      "id": "phd_w5_end",
+      "name": "PHD W5 (end)",
+      "host": "PHD_W4",
+      "hostCh": 2001.755299999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W5",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W5",
+        "type": "PT",
+        "ch": 2002.5553
+      }
+    },
+    {
+      "id": "phd_w6_start",
+      "name": "PHD W6 (start)",
+      "host": "PHD_W8",
+      "hostCh": 1076.4426999999991,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W6",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W6",
+        "type": "PC",
+        "ch": 1077.4582
+      }
+    },
+    {
+      "id": "phd_w6_end",
+      "name": "PHD W6 (end)",
+      "host": "PHD_W8",
+      "hostCh": 2003.102199999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W6",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W6",
+        "type": "PT",
+        "ch": 2002.0022
+      }
+    },
+    {
+      "id": "phd_w7_start",
+      "name": "PHD W7 (start)",
+      "host": "PHD_W8",
+      "hostCh": 1111.9426999999987,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W7",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W7",
+        "type": "PC",
+        "ch": 1112.4433
+      }
+    },
+    {
+      "id": "phd_w7_end",
+      "name": "PHD W7 (end)",
+      "host": "PHD_W8",
+      "hostCh": 1968.6499999999994,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W7",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W7",
+        "type": "PT",
+        "ch": 1968.05
+      }
+    },
+    {
+      "id": "phd_w8_start",
+      "name": "PHD W8 (start)",
+      "host": "SPHD_W12",
+      "hostCh": 1036.3679999999995,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W8",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W8",
+        "type": "PC",
+        "ch": 1040.5427
+      }
+    },
+    {
+      "id": "phd_w8_end",
+      "name": "PHD W8 (end)",
+      "host": "PHD_W2",
+      "hostCh": 2124.180199999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W8",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W8",
+        "type": "PT",
+        "ch": 2126.9802
+      }
+    },
+    {
+      "id": "phd_w9_start",
+      "name": "PHD W9 (start)",
+      "host": "PHD_W10",
+      "hostCh": 1132.3079999999989,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W9",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W9",
+        "type": "PC",
+        "ch": 1132.7968
+      }
+    },
+    {
+      "id": "phd_w9_end",
+      "name": "PHD W9 (end)",
+      "host": "PHD_W10",
+      "hostCh": 1968.6318999999994,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W9",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W9",
+        "type": "PT",
+        "ch": 1968.0319
+      }
+    },
+    {
+      "id": "phd_w10_start",
+      "name": "PHD W10 (start)",
+      "host": "SPHD_M02",
+      "hostCh": 1086.8220000000001,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W10",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W10",
+        "type": "PC",
+        "ch": 1091.108
+      }
+    },
+    {
+      "id": "phd_w10_end",
+      "name": "PHD W10 (end)",
+      "host": "PHD_W12",
+      "hostCh": 2016.2266999999986,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W10",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W10",
+        "type": "PT",
+        "ch": 2013.7267
+      }
+    },
+    {
+      "id": "phd_w11_start",
+      "name": "PHD W11 (start)",
+      "host": "PHD_M2",
+      "hostCh": 1149.9467999999993,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W11",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W11",
+        "type": "PC",
+        "ch": 1153.1468
+      }
+    },
+    {
+      "id": "phd_w11_end",
+      "name": "PHD W11 (end)",
+      "host": "PHD_W12",
+      "hostCh": 1979.5092999999988,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W11",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W11",
+        "type": "PT",
+        "ch": 1978.1093
+      }
+    },
+    {
+      "id": "phd_w12_start",
+      "name": "PHD W12 (start)",
+      "host": "PHD_M2",
+      "hostCh": 1189.9268999999995,
+      "controlType": "PC",
+      "controlTrackId": "PHD_W12",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W12",
+        "type": "PC",
+        "ch": 1192.3269
+      }
+    },
+    {
+      "id": "phd_w12_end",
+      "name": "PHD W12 (end)",
+      "host": "PHD_W8",
+      "hostCh": 2090.537099999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_W12",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_W12",
+        "type": "PT",
+        "ch": 2095.3371
+      }
+    },
+    {
+      "id": "phd_ew1_start",
+      "name": "PHD EW1 (start)",
+      "host": "PHD_W5",
+      "hostCh": 1026.263099999999,
+      "controlType": "PC",
+      "controlTrackId": "PHD_EW1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_EW1",
+        "type": "PC",
+        "ch": 1027.2886
+      }
+    },
+    {
+      "id": "phd_lt1_end",
+      "name": "PHD LT1 (end)",
+      "host": "PHD_LT2",
+      "hostCh": 1955.3310999999987,
+      "controlType": "PT",
+      "controlTrackId": "PHD_LT1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_LT1",
+        "type": "PT",
+        "ch": 1952.8311
+      }
+    },
+    {
+      "id": "phd_lt2_end",
+      "name": "PHD LT2 (end)",
+      "host": "PHD_M2",
+      "hostCh": 2048.7316999999994,
+      "controlType": "PT",
+      "controlTrackId": "PHD_LT2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_LT2",
+        "type": "PT",
+        "ch": 2059.8317
+      }
+    },
+    {
+      "id": "phd_m1_start",
+      "name": "PHD M1 (start)",
+      "host": "SPHD_M01",
+      "hostCh": 1599.6861999999992,
+      "controlType": "POB",
+      "controlTrackId": "PHD_M1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_M1",
+        "type": "POB",
+        "ch": 1599.7862
+      }
+    },
+    {
+      "id": "phd_m1_end",
+      "name": "PHD M1 (end)",
+      "host": "PHD_M2",
+      "hostCh": 1994.2113999999995,
+      "controlType": "PT",
+      "controlTrackId": "PHD_M1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_M1",
+        "type": "PT",
+        "ch": 1992.6114
+      }
+    },
+    {
+      "id": "phd_m2_start",
+      "name": "PHD M2 (start)",
+      "host": "SPHD_W11",
+      "hostCh": 978.076,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_W11",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "PHD_M2",
+        "type": "PC",
+        "ch": 974.8222
+      }
+    },
+    {
+      "id": "phd_m2_end",
+      "name": "PHD M2 (end)",
+      "host": "PHD_W2",
+      "hostCh": 2191.770999999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_M2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_M2",
+        "type": "PT",
+        "ch": 2203.571
+      }
+    },
+    {
+      "id": "phd_m3_end",
+      "name": "PHD M3 (end)",
+      "host": "PHD_M4",
+      "hostCh": 1959.9112999999995,
+      "controlType": "PT",
+      "controlTrackId": "PHD_M3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_M3",
+        "type": "PT",
+        "ch": 1958.3113
+      }
+    },
+    {
+      "id": "phd_m4_end",
+      "name": "PHD M4 (end)",
+      "host": "PHD_LT2",
+      "hostCh": 2006.722699999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_M4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_M4",
+        "type": "PT",
+        "ch": 2000.4227
+      }
+    },
+    {
+      "id": "phd_sz_start",
+      "name": "PHD SZ (start)",
+      "host": "PHD_W1",
+      "hostCh": 2719.3362,
+      "controlType": "PC",
+      "controlTrackId": "PHD_SZ",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_SZ",
+        "type": "PC",
+        "ch": 2719.3362
+      }
+    },
+    {
+      "id": "phd_p1_start",
+      "name": "PHD P1 (start)",
+      "host": "PHD_P4",
+      "hostCh": 2159.0357999999987,
+      "controlType": "PC",
+      "controlTrackId": "PHD_P1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P1",
+        "type": "PC",
+        "ch": 2158.7358
+      }
+    },
+    {
+      "id": "phd_p1_end",
+      "name": "PHD P1 (end)",
+      "host": "PHD_W2",
+      "hostCh": 2536.843699999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_P1",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P1",
+        "type": "PT",
+        "ch": 2536.5437
+      }
+    },
+    {
+      "id": "phd_p2_start",
+      "name": "PHD P2 (start)",
+      "host": "PHD_P4",
+      "hostCh": 2116.8051,
+      "controlType": "PC",
+      "controlTrackId": "PHD_P2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P2",
+        "type": "PC",
+        "ch": 2116.8051
+      }
+    },
+    {
+      "id": "phd_p2_end",
+      "name": "PHD P2 (end)",
+      "host": "PHD_P1",
+      "hostCh": 2445.3305999999993,
+      "controlType": "PT",
+      "controlTrackId": "PHD_P2",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P2",
+        "type": "PT",
+        "ch": 2445.5306
+      }
+    },
+    {
+      "id": "phd_p3_start",
+      "name": "PHD P3 (start)",
+      "host": "PHD_P4A",
+      "hostCh": 2121.371799999999,
+      "controlType": "PC",
+      "controlTrackId": "PHD_P3",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P3",
+        "type": "PC",
+        "ch": 2121.3256
+      }
+    },
+    {
+      "id": "phd_p4_end",
+      "name": "PHD P4 (end)",
+      "host": "PHD_W2",
+      "hostCh": 2238.197799999999,
+      "controlType": "PT",
+      "controlTrackId": "PHD_P4",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P4",
+        "type": "PT",
+        "ch": 2238.8978
+      }
+    },
+    {
+      "id": "phd_p4a_start",
+      "name": "PHD P4A (start)",
+      "host": "SPHD_P4A",
+      "hostCh": 2030.372,
+      "controlType": "POE",
+      "controlTrackId": "SPHD_P4A",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "PHD_P4A",
+        "type": "PC",
+        "ch": 2030.3718
+      }
+    },
+    {
+      "id": "phd_p4a_end",
+      "name": "PHD P4A (end)",
+      "host": "PHD_P2",
+      "hostCh": 2187.4050999999995,
+      "controlType": "PT",
+      "controlTrackId": "PHD_P4A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_P4A",
+        "type": "PT",
+        "ch": 2187.6784
+      }
+    },
+    {
+      "id": "phd_e3a_start",
+      "name": "PHD E3A (start)",
+      "host": "PHD_E1_E3",
+      "hostCh": 1337.7381999999989,
+      "controlType": "PC",
+      "controlTrackId": "PHD_E3A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E3A",
+        "type": "PC",
+        "ch": 1337.5382
+      }
+    },
+    {
+      "id": "phd_e3a_end",
+      "name": "PHD E3A (end)",
+      "host": "PHD_E1_E3",
+      "hostCh": 1601.9518999999993,
+      "controlType": "PT",
+      "controlTrackId": "PHD_E3A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E3A",
+        "type": "PT",
+        "ch": 1602.1519
+      }
+    },
+    {
+      "id": "phd_e3b_start",
+      "name": "PHD E3B (start)",
+      "host": "PHD_E1_E3",
+      "hostCh": 1652.5287999999991,
+      "controlType": "PC",
+      "controlTrackId": "PHD_E3B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E3B",
+        "type": "PC",
+        "ch": 1652.5288
+      }
+    },
+    {
+      "id": "phd_e3b_end",
+      "name": "PHD E3B (end)",
+      "host": "PHD_E1_E3",
+      "hostCh": 1910.5089999999996,
+      "controlType": "PT",
+      "controlTrackId": "PHD_E3B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E3B",
+        "type": "PT",
+        "ch": 1910.909
+      }
+    },
+    {
+      "id": "phd_e5t_start",
+      "name": "PHD E5T (start)",
+      "host": "PHD_E1_E3",
+      "hostCh": 1173.913991999999,
+      "controlType": "PC",
+      "controlTrackId": "PHD_E5T",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_E5T",
+        "type": "PC",
+        "ch": 1168.813992
+      }
+    },
+    {
+      "id": "phd_xover_mx17d_start",
+      "name": "PHD XOVER MX17D (start)",
+      "host": "PHD_W2",
+      "hostCh": 2039.8104037037028,
+      "controlType": "PC",
+      "controlTrackId": "PHD_XOVER_MX17D",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_XOVER_MX17D",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_xover_mx17d_end",
+      "name": "PHD XOVER MX17D (end)",
+      "host": "PHD_W1",
+      "hostCh": 2147.565699999151,
+      "controlType": "PT",
+      "controlTrackId": "PHD_XOVER_MX17D",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_XOVER_MX17D",
+        "type": "PT",
+        "ch": 107.8635
+      }
+    },
+    {
+      "id": "phd_xover_mx17i_start",
+      "name": "PHD XOVER MX17I (start)",
+      "host": "PHD_W2",
+      "hostCh": 2294.5754074074066,
+      "controlType": "PC",
+      "controlTrackId": "PHD_XOVER_MX17I",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_XOVER_MX17I",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "phd_xover_mx17i_end",
+      "name": "PHD XOVER MX17I (end)",
+      "host": "PHD_W1",
+      "hostCh": 2402.2656999989194,
+      "controlType": "PT",
+      "controlTrackId": "PHD_XOVER_MX17I",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "PHD_XOVER_MX17I",
+        "type": "PT",
+        "ch": 107.8636
+      }
+    },
+    {
+      "id": "sphd_w11_end",
+      "name": "SPHD W11 (end)",
+      "host": "PHD_W11",
+      "hostCh": 1203.146799999999,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_W11",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_W11",
+        "type": "PT",
+        "ch": 1203.098
+      }
+    },
+    {
+      "id": "sphd_w12_start",
+      "name": "SPHD W12 (start)",
+      "host": "SPHD_W11",
+      "hostCh": 978.076,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_W11",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "SPHD_W12",
+        "type": "PC",
+        "ch": 976.768
+      }
+    },
+    {
+      "id": "sphd_w12_end",
+      "name": "SPHD W12 (end)",
+      "host": "PHD_W12",
+      "hostCh": 1250.0268999999994,
+      "controlType": "POE",
+      "controlTrackId": "SPHD_W12",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_W12",
+        "type": "POE",
+        "ch": 1250
+      }
+    },
+    {
+      "id": "sphd_m01_start",
+      "name": "SPHD M01 (start)",
+      "host": "SPHD_M02",
+      "hostCh": 1234.6499999999996,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_M01",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_M01",
+        "type": "PC",
+        "ch": 1234.15
+      }
+    },
+    {
+      "id": "sphd_m01_end",
+      "name": "SPHD M01 (end)",
+      "host": "PHD_M1",
+      "hostCh": 1774.959999999999,
+      "controlType": "POE",
+      "controlTrackId": "SPHD_M01",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_M01",
+        "type": "POE",
+        "ch": 1774.86
+      }
+    },
+    {
+      "id": "sphd_m02_start",
+      "name": "SPHD M02 (start)",
+      "host": "SPHD_W11",
+      "hostCh": 978.076,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_W11",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "SPHD_M02",
+        "type": "PC",
+        "ch": 974.822
+      }
+    },
+    {
+      "id": "sphd_m02_end",
+      "name": "SPHD M02 (end)",
+      "host": "PHD_M2",
+      "hostCh": 1775.0379999999989,
+      "controlType": "POE",
+      "controlTrackId": "SPHD_M02",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_M02",
+        "type": "POE",
+        "ch": 1775.9379999999999
+      }
+    },
+    {
+      "id": "sphd_p03_start",
+      "name": "SPHD P03 (start)",
+      "host": "PHD_P3",
+      "hostCh": 2422.516,
+      "controlType": "POB",
+      "controlTrackId": "SPHD_P03",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_P03",
+        "type": "POB",
+        "ch": 2422.516
+      }
+    },
+    {
+      "id": "sphd_p03_end",
+      "name": "SPHD P03 (end)",
+      "host": "PHD_P3",
+      "hostCh": 2456.016,
+      "controlType": "POE",
+      "controlTrackId": "SPHD_P03",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_P03",
+        "type": "POE",
+        "ch": 2456.016
+      }
+    },
+    {
+      "id": "sphd_pws02_end",
+      "name": "SPHD PWS02 (end)",
+      "host": "SPHD_P03",
+      "hostCh": 2451.1159999999995,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_PWS02",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_PWS02",
+        "type": "PT",
+        "ch": 2452.843
+      }
+    },
+    {
+      "id": "sphd_e03_start",
+      "name": "SPHD E03 (start)",
+      "host": "SPHD_E05",
+      "hostCh": 1232.8539999999991,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E03",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E03",
+        "type": "PC",
+        "ch": 1232.854
+      }
+    },
+    {
+      "id": "sphd_e03_end",
+      "name": "SPHD E03 (end)",
+      "host": "PHD_E1_E3",
+      "hostCh": 2103.2453,
+      "controlType": "PT",
+      "controlTrackId": "PHD_E1_E3",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0,
+      "viaTip": {
+        "via": "SPHD_E03",
+        "type": "PT",
+        "ch": 2103.245
+      }
+    },
+    {
+      "id": "sphd_e04_start",
+      "name": "SPHD E04 (start)",
+      "host": "SPHD_E05",
+      "hostCh": 1266.5989999999988,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E04",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E04",
+        "type": "PC",
+        "ch": 1266.399
+      }
+    },
+    {
+      "id": "sphd_e04_end",
+      "name": "SPHD E04 (end)",
+      "host": "SPHD_E05",
+      "hostCh": 2070.399999999999,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E04",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E04",
+        "type": "PT",
+        "ch": 2069.7
+      }
+    },
+    {
+      "id": "sphd_e05_tp_start",
+      "name": "SPHD E05-TP (start)",
+      "host": "SPHD_E05",
+      "hostCh": 2900.6069999999986,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E05-TP",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E05-TP",
+        "type": "PC",
+        "ch": 2900.107
+      }
+    },
+    {
+      "id": "sphd_e06_start",
+      "name": "SPHD E06 (start)",
+      "host": "SPHD_E07",
+      "hostCh": 1290.4029999999989,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E06",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E06",
+        "type": "PC",
+        "ch": 1290.63
+      }
+    },
+    {
+      "id": "sphd_e06_end",
+      "name": "SPHD E06 (end)",
+      "host": "SPHD_E08",
+      "hostCh": 2040.2159999999985,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E06",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E06",
+        "type": "PT",
+        "ch": 2039.716
+      }
+    },
+    {
+      "id": "sphd_e07_start",
+      "name": "SPHD E07 (start)",
+      "host": "SPHD_E09",
+      "hostCh": 1256.5029999999995,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E07",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E07",
+        "type": "PC",
+        "ch": 1258.103
+      }
+    },
+    {
+      "id": "sphd_e07_end",
+      "name": "SPHD E07 (end)",
+      "host": "SPHD_E08",
+      "hostCh": 2006.370999999999,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E07",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E07",
+        "type": "PT",
+        "ch": 2006.171
+      }
+    },
+    {
+      "id": "sphd_e08_start",
+      "name": "SPHD E08 (start)",
+      "host": "SPHD_E09",
+      "hostCh": 1288.8029999999992,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E08",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E08",
+        "type": "PC",
+        "ch": 1289.724
+      }
+    },
+    {
+      "id": "sphd_e08_end",
+      "name": "SPHD E08 (end)",
+      "host": "SPHD_E11",
+      "hostCh": 2086.842999999999,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E08",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E08",
+        "type": "PT",
+        "ch": 2084.443
+      }
+    },
+    {
+      "id": "sphd_e09_start",
+      "name": "SPHD E09 (start)",
+      "host": "SPHD_E05",
+      "hostCh": 1195.4029999999996,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E09",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E09",
+        "type": "PC",
+        "ch": 1191.903
+      }
+    },
+    {
+      "id": "sphd_e09_end",
+      "name": "SPHD E09 (end)",
+      "host": "SPHD_E11",
+      "hostCh": 2048.574999999999,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E09",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E09",
+        "type": "PT",
+        "ch": 2047.175
+      }
+    },
+    {
+      "id": "sphd_e10_start",
+      "name": "SPHD E10 (start)",
+      "host": "SPHD_E11",
+      "hostCh": 1263.2729999999995,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E10",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E10",
+        "type": "PC",
+        "ch": 1264.516
+      }
+    },
+    {
+      "id": "sphd_e10_end",
+      "name": "SPHD E10 (end)",
+      "host": "SPHD_E11",
+      "hostCh": 2011.4249999999993,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E10",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E10",
+        "type": "PT",
+        "ch": 2010.725
+      }
+    },
+    {
+      "id": "sphd_e11_start",
+      "name": "SPHD E11 (start)",
+      "host": "SPHD_E09",
+      "hostCh": 1224.2029999999988,
+      "controlType": "PC",
+      "controlTrackId": "SPHD_E11",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E11",
+        "type": "PC",
+        "ch": 1221.773
+      }
+    },
+    {
+      "id": "sphd_e11_end",
+      "name": "SPHD E11 (end)",
+      "host": "PHD_E1_E3",
+      "hostCh": 2141.1899999999996,
+      "controlType": "PT",
+      "controlTrackId": "SPHD_E11",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "SPHD_E11",
+        "type": "PT",
+        "ch": 2145.69
+      }
+    },
+    {
+      "id": "xphd01_start",
+      "name": "XPHD01 (start)",
+      "host": "PHD_E1_E3",
+      "hostCh": 2233.558399999999,
+      "controlType": "PC",
+      "controlTrackId": "XPHD01",
+      "onHostControl": true,
+      "onControl": true,
+      "hostCtrlDistM": 0.10798356355601964,
+      "viaTip": {
+        "via": "XPHD01",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tis_pocket_track_tx26a_end",
+      "name": "TIS Pocket Track TX26A (end)",
+      "host": "TIS_Pocket_Track",
+      "hostCh": 166.10353999999995,
+      "controlType": "PT",
+      "controlTrackId": "TIS_Pocket_Track_TX26A",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track_TX26A",
+        "type": "PT",
+        "ch": 174.20354
+      }
+    },
+    {
+      "id": "tis_pocket_track_tx26b_start",
+      "name": "TIS Pocket Track TX26B (start)",
+      "host": "TIS_Pocket_Track",
+      "hostCh": 397.1000000000243,
+      "controlType": "PC",
+      "controlTrackId": "TIS_Pocket_Track_TX26B",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track_TX26B",
+        "type": "PC",
+        "ch": 0
+      }
+    },
+    {
+      "id": "tis_pocket_track_tx26c_start",
+      "name": "TIS Pocket Track TX26C (start)",
+      "host": "TIS_Pocket_Track",
+      "hostCh": 447.10000000003566,
+      "controlType": "PC",
+      "controlTrackId": "TIS_Pocket_Track_TX26C",
+      "onHostControl": false,
+      "onControl": true,
+      "hostCtrlDistM": null,
+      "viaTip": {
+        "via": "TIS_Pocket_Track_TX26C",
+        "type": "PC",
+        "ch": 0
+      }
+    }
+  ],
+  "warnings": [],
+  "trackOrder": [
+    "TML_Down",
+    "TML_Up",
+    "MOL_EAL_Connection",
+    "TMC_TT1",
+    "TMC_TT_XOVER_2",
+    "TMC_TT_XOVER_4A",
+    "TMC_TT_XOVER_4B",
+    "CIO_POCKET_TRACK",
+    "CIO_POCKET_TRACK_XOVER_A",
+    "CIO_POCKET_TRACK_XOVER_B",
+    "TAW_XOVER_MX1A",
+    "TAW_XOVER_MX1B",
+    "HEO_XOVER_MX3",
+    "WKS_XOVER_MX4A",
+    "WKS_XOVER_MX4B",
+    "EWL_KAT_SIDING",
+    "EWL_KAT_XOVER",
+    "EWL_HUH_XOVER_A",
+    "EWL_HUH_XOVER_B",
+    "HHS_Launching_Track",
+    "HHS_Retreival_Track",
+    "HHS_Emg_Launching_Track",
+    "HHS_Cleaning_Track",
+    "HHS_Stabling_Siding_1",
+    "HHS_Stabling_Siding_2",
+    "HHS_Stabling_Siding_3",
+    "HHS_Stabling_Siding_4",
+    "HHS_Stabling_Siding_5",
+    "HHS_Stabling_Siding_6",
+    "HHS_Stabling_Siding_7",
+    "HHS_Stabling_Siding_8",
+    "HHS_Stabling_Siding_9",
+    "HHS_Stabling_Siding_10",
+    "HHS_Stabling_Siding_11",
+    "HHS_Inspection_Track",
+    "ETS_XOVER_A",
+    "ETS_XOVER_B",
+    "AUS_POCKET_TRACK",
+    "AUS_POCKET_TRACK_C1",
+    "AUS_POCKET_TRACK_C2",
+    "AUS_POCKET_TRACK_C3",
+    "AUS_POCKET_TRACK_C4",
+    "NAC_XOVER_MX3A",
+    "NAC_XOVER_MX3B",
+    "MEF_XOVER_MX5A",
+    "MEF_XOVER_MX5B",
+    "TWW_XOVER_MX9A",
+    "TWW_XOVER_MX9B",
+    "TWW_LOOP_TRACK",
+    "TWW_EMG_SIDING",
+    "TWW_XOVER_MX10A",
+    "TWW_XOVER_MX10B",
+    "TLT_XOVER_MX13A",
+    "TLT_XOVER_MX13B",
+    "PHD_POCKET_TRACK",
+    "PHD_POCKET_TRACK_MX17B",
+    "PHD_POCKET_TRACK_MX17C",
+    "PHD_POCKET_TRACK_MX17E",
+    "PHD_POCKET_TRACK_MX17F",
+    "PHD_POCKET_TRACK_MX17G",
+    "PHD_POCKET_TRACK_MX17H",
+    "PHD_W1",
+    "PHD_W2",
+    "PHD_W3",
+    "PHD_W4",
+    "PHD_W5",
+    "PHD_W6",
+    "PHD_W7",
+    "PHD_W8",
+    "PHD_W9",
+    "PHD_W10",
+    "PHD_W11",
+    "PHD_W12",
+    "PHD_EW1",
+    "PHD_LT1",
+    "PHD_LT2",
+    "PHD_M1",
+    "PHD_M2",
+    "PHD_M3",
+    "PHD_M4",
+    "PHD_SZ",
+    "PHD_P1",
+    "PHD_P2",
+    "PHD_P3",
+    "PHD_P4",
+    "PHD_P4A",
+    "PHD_E1_E3",
+    "PHD_E3A",
+    "PHD_E3B",
+    "PHD_E5T",
+    "PHD_XOVER_MX17D",
+    "PHD_XOVER_MX17I",
+    "SPHD_W11",
+    "SPHD_W12",
+    "SPHD_M01",
+    "SPHD_M02",
+    "SPHD_P03",
+    "SPHD_PWS02",
+    "SPHD_P4A",
+    "SPHD_E03",
+    "SPHD_E04",
+    "SPHD_E05",
+    "SPHD_E05-TP",
+    "SPHD_E06",
+    "SPHD_E07",
+    "SPHD_E08",
+    "SPHD_E09",
+    "SPHD_E10",
+    "SPHD_E11",
+    "XPHD01",
+    "KSR_XOVER_MX18A",
+    "KSR_XOVER_MX19A",
+    "KSR_XOVER_MX19B",
+    "YUL_XOVER_TX22A",
+    "YUL_XOVER_TX22B",
+    "TIS_Pocket_Track",
+    "TIS_Pocket_Track_TX26A",
+    "TIS_Pocket_Track_TX26B",
+    "TIS_Pocket_Track_TX26C",
+    "SIH_XOVER_TX31A",
+    "SIH_XOVER_TX31B",
+    "TUM_XOVER_TX32A",
+    "TUM_XOVER_TX32B",
+    "A16_S1",
+    "A16_S2",
+    "XTMS01_01",
+    "XTMS02_01"
+  ]
+}

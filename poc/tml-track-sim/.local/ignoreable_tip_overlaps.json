@@ -1,0 +1,876 @@
+[
+  {
+    "via": "A16_S1",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 488.8730313,
+    "divergeS": 387.8730313,
+    "overlapLen": 101,
+    "hostS": 139168.04620000592,
+    "segs": [
+      {
+        "index": 6,
+        "pair": "PT→POE",
+        "ch0": 396.0683029,
+        "ch1": 488.8730313,
+        "len": 92.80472839999999,
+        "chord": 92.80472405081686
+      }
+    ]
+  },
+  {
+    "via": "A16_S2",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": 0,
+    "divergeS": 9,
+    "overlapLen": 9,
+    "hostS": 138511.74064324488,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": 0,
+        "ch1": 0.492932856,
+        "len": 0.492932856,
+        "chord": 0.492952502779253
+      }
+    ]
+  },
+  {
+    "via": "CIO_POCKET_TRACK",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 462.8703242,
+    "divergeS": 446.3703242,
+    "overlapLen": 16.5,
+    "hostS": 88385.21069486588,
+    "segs": [
+      {
+        "index": 8,
+        "pair": "PT→POE",
+        "ch0": 454.8690669,
+        "ch1": 462.8703242,
+        "len": 8.00125730000002,
+        "chord": 8.00118463858297
+      }
+    ]
+  },
+  {
+    "via": "CIO_POCKET_TRACK_XOVER_A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 173.788902,
+    "divergeS": 155.288902,
+    "overlapLen": 18.5,
+    "hostS": 88403.1773811203,
+    "segs": [
+      {
+        "index": 8,
+        "pair": "PT→POE",
+        "ch0": 163.7397492,
+        "ch1": 173.788902,
+        "len": 10.049152800000002,
+        "chord": 10.04924773550362
+      }
+    ]
+  },
+  {
+    "via": "CIO_POCKET_TRACK_XOVER_B",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": 0,
+    "divergeS": 13.5,
+    "overlapLen": 13.5,
+    "hostS": 87937.35678943346,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": 0,
+        "ch1": 10.0001259,
+        "len": 10.0001259,
+        "chord": 10.000091782090946
+      }
+    ]
+  },
+  {
+    "via": "MEF_XOVER_MX5A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 1250.540964,
+    "divergeS": 112.04096400000003,
+    "overlapLen": 1138.5,
+    "hostS": 110868.85090006635,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 120.48518,
+        "ch1": 1250.540964,
+        "len": 1130.0557840000001,
+        "chord": 1130.0557559962203
+      }
+    ]
+  },
+  {
+    "via": "MEF_XOVER_MX5A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -28.50066428,
+    "divergeS": 8.499335720000001,
+    "overlapLen": 37,
+    "hostS": 110764.42240000617,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -28.50066428,
+        "ch1": 0,
+        "len": 28.50066428,
+        "chord": 28.50068085095204
+      }
+    ]
+  },
+  {
+    "via": "MEF_XOVER_MX5B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 1273.276794,
+    "divergeS": 112.27679400000011,
+    "overlapLen": 1161,
+    "hostS": 110868.01170020175,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 120.47603,
+        "ch1": 1273.276794,
+        "len": 1152.800764,
+        "chord": 1152.8007741749013
+      }
+    ]
+  },
+  {
+    "via": "MEF_XOVER_MX5B",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -17.79194404,
+    "divergeS": 8.20805596,
+    "overlapLen": 26,
+    "hostS": 110765.20610000455,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -17.79194404,
+        "ch1": 0,
+        "len": 17.79194404,
+        "chord": 17.79192841847339
+      }
+    ]
+  },
+  {
+    "via": "MOL_EAL_Connection",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": 30991.97149,
+    "divergeS": 31025.97149,
+    "overlapLen": 34,
+    "hostS": 91781.32943000204,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": 30991.97149,
+        "ch1": 31017.66599,
+        "len": 25.694500000001426,
+        "chord": 25.694484660555307
+      }
+    ]
+  },
+  {
+    "via": "NAC_XOVER_MX3A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 145.9902695,
+    "divergeS": 131.9902695,
+    "overlapLen": 14,
+    "hostS": 107860.2408000014,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 140.1025,
+        "ch1": 145.9902695,
+        "len": 5.887769500000019,
+        "chord": 5.8877687182150655
+      }
+    ]
+  },
+  {
+    "via": "NAC_XOVER_MX3A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -20.47135488,
+    "divergeS": 8.52864512,
+    "overlapLen": 29,
+    "hostS": 107737.83650000507,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -20.47135488,
+        "ch1": 0,
+        "len": 20.47135488,
+        "chord": 20.471281941839703
+      }
+    ]
+  },
+  {
+    "via": "NAC_XOVER_MX3B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 145.9441687,
+    "divergeS": 131.9441687,
+    "overlapLen": 14,
+    "hostS": 107861.01160000217,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 140.1042,
+        "ch1": 145.9441687,
+        "len": 5.839968700000014,
+        "chord": 5.839967465628598
+      }
+    ]
+  },
+  {
+    "via": "NAC_XOVER_MX3B",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -23.58444975,
+    "divergeS": 8.415550249999999,
+    "overlapLen": 32,
+    "hostS": 107736.90190000559,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -23.58444975,
+        "ch1": 0,
+        "len": 23.58444975,
+        "chord": 23.584380277877706
+      }
+    ]
+  },
+  {
+    "via": "SIH_XOVER_TX31A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 239.0728827,
+    "divergeS": 94.07288270000001,
+    "overlapLen": 145,
+    "hostS": 134992.38720002468,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 102.25416,
+        "ch1": 239.0728827,
+        "len": 136.81872270000002,
+        "chord": 136.81870976509012
+      }
+    ]
+  },
+  {
+    "via": "SIH_XOVER_TX31A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -3.577290368,
+    "divergeS": 8.422709632,
+    "overlapLen": 12,
+    "hostS": 134930.04960000215,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -3.577290368,
+        "ch1": 0,
+        "len": 3.577290368,
+        "chord": 3.5772754575845145
+      }
+    ]
+  },
+  {
+    "via": "SIH_XOVER_TX31B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 333.1244848,
+    "divergeS": 94.1244848,
+    "overlapLen": 239,
+    "hostS": 135015.60890001443,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 102.25542,
+        "ch1": 333.1244848,
+        "len": 230.8690648,
+        "chord": 230.86905567704525
+      }
+    ]
+  },
+  {
+    "via": "SIH_XOVER_TX31B",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -1.576579444,
+    "divergeS": 8.423420556,
+    "overlapLen": 10,
+    "hostS": 134906.87860000174,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -1.576579444,
+        "ch1": 0,
+        "len": 1.576579444,
+        "chord": 1.576506343231523
+      }
+    ]
+  },
+  {
+    "via": "TIS_Pocket_Track",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -380.6327222,
+    "divergeS": 8.36727780000001,
+    "overlapLen": 389,
+    "hostS": 130849.52460006793,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -380.6327222,
+        "ch1": 0,
+        "len": 380.6327222,
+        "chord": 380.6326996088174
+      }
+    ]
+  },
+  {
+    "via": "TIS_Pocket_Track_TX26A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -361.2038404,
+    "divergeS": 8.29615960000001,
+    "overlapLen": 369.5,
+    "hostS": 130865.26020006418,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -361.2038404,
+        "ch1": 0,
+        "len": 361.2038404,
+        "chord": 361.2038651116533
+      }
+    ]
+  },
+  {
+    "via": "TIS_Pocket_Track_TX26B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 302.6254092,
+    "divergeS": 105.62540919999998,
+    "overlapLen": 197,
+    "hostS": 131364.47920003394,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 114.17164,
+        "ch1": 302.6254092,
+        "len": 188.45376919999998,
+        "chord": 188.4537246293078
+      }
+    ]
+  },
+  {
+    "via": "TIS_Pocket_Track_TX26C",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 268.1488242,
+    "divergeS": 89.64882419999998,
+    "overlapLen": 178.5,
+    "hostS": 131379.83770001045,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 98.05258,
+        "ch1": 268.1488242,
+        "len": 170.09624419999997,
+        "chord": 170.0962993174409
+      }
+    ]
+  },
+  {
+    "via": "TLT_XOVER_MX13A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 2562.597926,
+    "divergeS": 78.09792599999992,
+    "overlapLen": 2484.5,
+    "hostS": 118073.46050014469,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 81.52715,
+        "ch1": 2562.597926,
+        "len": 2481.070776,
+        "chord": 2481.0708010559783
+      }
+    ]
+  },
+  {
+    "via": "TLT_XOVER_MX13A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -1944.785595,
+    "divergeS": 3.2144049999999424,
+    "overlapLen": 1948,
+    "hostS": 118000.38050033999,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -1944.785595,
+        "ch1": 0,
+        "len": 1944.785595,
+        "chord": 1944.7856254921612
+      }
+    ]
+  },
+  {
+    "via": "TLT_XOVER_MX13B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 2701.381454,
+    "divergeS": 78.38145399999985,
+    "overlapLen": 2623,
+    "hostS": 118075.19590045793,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 81.52717,
+        "ch1": 2701.381454,
+        "len": 2619.854284,
+        "chord": 2619.854266978179
+      }
+    ]
+  },
+  {
+    "via": "TLT_XOVER_MX13B",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -1945.459625,
+    "divergeS": 3.54037500000004,
+    "overlapLen": 1949,
+    "hostS": 117999.24580034042,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -1945.459625,
+        "ch1": 0,
+        "len": 1945.459625,
+        "chord": 1945.459608471367
+      }
+    ]
+  },
+  {
+    "via": "TUM_XOVER_TX32A",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 190.9219604,
+    "divergeS": 166.9219604,
+    "overlapLen": 24,
+    "hostS": 137339.00370000146,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 174.98513,
+        "ch1": 190.9219604,
+        "len": 15.936830399999991,
+        "chord": 15.936830419240115
+      }
+    ]
+  },
+  {
+    "via": "TUM_XOVER_TX32A",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -0.931841027,
+    "divergeS": 8.068158973,
+    "overlapLen": 9,
+    "hostS": 137157.05910000158,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -0.931841027,
+        "ch1": 0,
+        "len": 0.931841027,
+        "chord": 0.9318410272516233
+      }
+    ]
+  },
+  {
+    "via": "TUM_XOVER_TX32B",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 573.5394511,
+    "divergeS": 207.03945109999995,
+    "overlapLen": 366.5,
+    "hostS": 137371.9720395259,
+    "segs": [
+      {
+        "index": 6,
+        "pair": "PT→POE",
+        "ch0": 215.56055,
+        "ch1": 573.5394511,
+        "len": 357.9789010999999,
+        "chord": 357.97890110626673
+      }
+    ]
+  },
+  {
+    "via": "TUM_XOVER_TX32B",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -12.7554,
+    "divergeS": 8.2446,
+    "overlapLen": 21,
+    "hostS": 137197.33660000365,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -12.7554,
+        "ch1": 0,
+        "len": 12.7554,
+        "chord": 12.754517436968824
+      }
+    ]
+  },
+  {
+    "via": "TWW_LOOP_TRACK",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 700.91654,
+    "divergeS": 667.41654,
+    "overlapLen": 33.5,
+    "hostS": 115161.93976923278,
+    "segs": [
+      {
+        "index": 12,
+        "pair": "PT→POE",
+        "ch0": 675.915,
+        "ch1": 700.91654,
+        "len": 25.00154000000009,
+        "chord": 25.001587797648227
+      }
+    ]
+  },
+  {
+    "via": "TWW_LOOP_TRACK",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -27.38374779,
+    "divergeS": 8.116252209999999,
+    "overlapLen": 35.5,
+    "hostS": 114505.7173652236,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -27.38374779,
+        "ch1": 0,
+        "len": 27.38374779,
+        "chord": 27.383511801570105
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX10A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 179.3230349,
+    "divergeS": 121.82303490000001,
+    "overlapLen": 57.5,
+    "hostS": 115317.05340001006,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 130.29113,
+        "ch1": 179.3230349,
+        "len": 49.0319049,
+        "chord": 49.03195915424275
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX10A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -71.412413,
+    "divergeS": 8.087587,
+    "overlapLen": 79.5,
+    "hostS": 115205.36570001364,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -71.412413,
+        "ch1": 0,
+        "len": 71.412413,
+        "chord": 71.41242257252577
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX10B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 168.2063629,
+    "divergeS": 122.20636289999999,
+    "overlapLen": 46,
+    "hostS": 115319.27630000797,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 130.28982,
+        "ch1": 168.2063629,
+        "len": 37.916542899999996,
+        "chord": 37.91653921173871
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX10B",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -80.6249939,
+    "divergeS": 8.375006099999993,
+    "overlapLen": 89,
+    "hostS": 115203.82260001556,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -80.6249939,
+        "ch1": 0,
+        "len": 80.6249939,
+        "chord": 80.62499222173116
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX9A",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 198.0184671,
+    "divergeS": 135.5184671,
+    "overlapLen": 62.5,
+    "hostS": 114467.62670000369,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 143.57192,
+        "ch1": 198.0184671,
+        "len": 54.446547100000004,
+        "chord": 54.44654753228795
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX9A",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -147.3014006,
+    "divergeS": 8.198599400000006,
+    "overlapLen": 155.5,
+    "hostS": 114338.01000002722,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -147.3014006,
+        "ch1": 0,
+        "len": 147.3014006,
+        "chord": 147.3013967081967
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX9B",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 223.7030926,
+    "divergeS": 136.7030926,
+    "overlapLen": 87,
+    "hostS": 114461.8583000152,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 145.03738,
+        "ch1": 223.7030926,
+        "len": 78.66571259999998,
+        "chord": 78.66575930314804
+      }
+    ]
+  },
+  {
+    "via": "TWW_XOVER_MX9B",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -65.05639745,
+    "divergeS": 8.443602549999994,
+    "overlapLen": 73.5,
+    "hostS": 114336.82540001243,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -65.05639745,
+        "ch1": 0,
+        "len": 65.05639745,
+        "chord": 65.05645239736265
+      }
+    ]
+  },
+  {
+    "via": "XTMS01_01",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": 0,
+    "divergeS": 9,
+    "overlapLen": 9,
+    "hostS": 139581.9251921881,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": 0,
+        "ch1": 0.492932591,
+        "len": 0.492932591,
+        "chord": 0.49291720408756684
+      }
+    ]
+  },
+  {
+    "via": "XTMS02_01",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": 0,
+    "divergeS": 9,
+    "overlapLen": 9,
+    "hostS": 139611.42206718808,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": 0,
+        "ch1": 0.492932596,
+        "len": 0.492932596,
+        "chord": 0.49294326241563563
+      }
+    ]
+  },
+  {
+    "via": "YUL_XOVER_TX22A",
+    "tip": "end",
+    "host": "TML_Up",
+    "tipS": 113.1840728,
+    "divergeS": 94.1840728,
+    "overlapLen": 19,
+    "hostS": 126554.06360000257,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 102.25563,
+        "ch1": 113.1840728,
+        "len": 10.9284428,
+        "chord": 10.928508511670051
+      }
+    ]
+  },
+  {
+    "via": "YUL_XOVER_TX22A",
+    "tip": "start",
+    "host": "TML_Down",
+    "tipS": -159.9173519,
+    "divergeS": 8.0826481,
+    "overlapLen": 168,
+    "hostS": 126482.99750002939,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -159.9173519,
+        "ch1": 0,
+        "len": 159.9173519,
+        "chord": 159.9173457070274
+      }
+    ]
+  },
+  {
+    "via": "YUL_XOVER_TX22B",
+    "tip": "end",
+    "host": "TML_Down",
+    "tipS": 211.6263129,
+    "divergeS": 94.12631289999999,
+    "overlapLen": 117.5,
+    "hostS": 126568.8993000069,
+    "segs": [
+      {
+        "index": 4,
+        "pair": "PT→POE",
+        "ch0": 102.25518,
+        "ch1": 211.6263129,
+        "len": 109.37113289999999,
+        "chord": 109.37111845469688
+      }
+    ]
+  },
+  {
+    "via": "YUL_XOVER_TX22B",
+    "tip": "start",
+    "host": "TML_Up",
+    "tipS": -159.9195824,
+    "divergeS": 8.080417600000004,
+    "overlapLen": 168,
+    "hostS": 126468.10150002934,
+    "segs": [
+      {
+        "index": 0,
+        "pair": "POB→PC",
+        "ch0": -159.9195824,
+        "ch1": 0,
+        "len": 159.9195824,
+        "chord": 159.91954775231855
+      }
+    ]
+  }
+]
