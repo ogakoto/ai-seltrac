@@ -1,18 +1,27 @@
 /**
  * Expand tml_alignment.csv from a full test_alignment.csv:
- * keep current POC rows + any missing alignments that are NOT Tai Wai Depot
- * (TWD / TMC / New_TMC) and NOT legacy omitted names.
+ * keep current POC rows + any missing alignments that are NOT legacy omitted.
+ * Tai Wai Depot plain TMC_* is skipped unless --include-depot.
+ * New_TMC_* stays omitted (parked for a later pass).
  *
- * Usage: npx tsx scripts/expand_from_source.mjs <path-to-full-csv> [--write]
+ * Usage:
+ *   npx tsx scripts/expand_from_source.mjs <path-to-full-csv> [--write]
+ *   npx tsx scripts/expand_from_source.mjs <path-to-full-csv> --include-depot [--write]
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseAlignmentCsv } from "../src/data/parseAlignmentCsv.ts";
-import { OMITTED_LEGACY_ALIGNMENTS } from "../src/data/omitLegacyAlignments.ts";
+import {
+  OMITTED_LEGACY_ALIGNMENTS,
+  isOmittedLegacyAlignment,
+} from "../src/data/omitLegacyAlignments.ts";
 
 const srcPath = process.argv[2];
 const doWrite = process.argv.includes("--write");
+const includeDepot = process.argv.includes("--include-depot");
 if (!srcPath) {
-  console.error("Usage: expand_from_source.mjs <full.csv> [--write]");
+  console.error(
+    "Usage: expand_from_source.mjs <full.csv> [--include-depot] [--write]",
+  );
   process.exit(1);
 }
 
@@ -24,24 +33,32 @@ const pocNames = new Set(parseAlignmentCsv(pocText).map((a) => a.name));
 const srcAll = parseAlignmentCsv(srcText); // already drops OMITTED_LEGACY
 
 function isTaiWaiDepot(name) {
-  // Existing mainline-adjacent TMC_TT* stay if already in POC; do not add more.
-  return /^(TWD_|TMC_|New_TMC|NEW_TMC)/i.test(name);
+  // Plain TMC / TWD only — New_TMC_* is always omitted.
+  return /^(TWD_|TMC_)/i.test(name) && !isOmittedLegacyAlignment(name);
 }
 
 const srcNames = srcAll.map((a) => a.name).sort((a, b) => a.localeCompare(b));
 const missing = srcNames.filter((n) => !pocNames.has(n));
 const depotMissing = missing.filter(isTaiWaiDepot);
-const loadMissing = missing.filter((n) => !isTaiWaiDepot(n));
+const loadMissing = includeDepot
+  ? missing
+  : missing.filter((n) => !isTaiWaiDepot(n));
 
 console.log("# source alignments (after legacy omit)", srcNames.length);
 console.log("# already in POC", pocNames.size);
 console.log("# missing total", missing.length);
-console.log("# missing Tai Wai Depot (skip)", depotMissing.length);
+console.log(
+  `# Tai Wai Depot missing (${includeDepot ? "LOAD" : "skip"})`,
+  depotMissing.length,
+);
 console.log(depotMissing.join("\n") || "(none)");
-console.log("\n# missing NON-depot (load)", loadMissing.length);
+console.log("\n# missing to load", loadMissing.length);
 console.log(loadMissing.join("\n") || "(none)");
 
 const keep = new Set([...pocNames, ...loadMissing]);
+for (const n of [...keep]) {
+  if (isOmittedLegacyAlignment(n)) keep.delete(n);
+}
 for (const n of OMITTED_LEGACY_ALIGNMENTS) keep.delete(n);
 
 // Rewrite from source rows so newly added alignments have full geometry

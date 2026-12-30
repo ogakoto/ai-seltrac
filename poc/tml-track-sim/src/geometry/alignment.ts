@@ -12,6 +12,25 @@ import {
   unitFromHeading,
 } from "./math";
 import type { Pose, SampledPoint, TrackElement, Vec2 } from "./types";
+import {
+  elevFromKnots,
+  gradeFromKnots,
+  gradePercentOnElement,
+  vaElementAt,
+  type VerticalElement,
+} from "./verticalProfile";
+
+export type PoseAtResult = Pose & {
+  label: string;
+  radius: number;
+  /** Active VA segment label (PVC→PVT / grade tangent), or "—". */
+  vaLabel: string;
+  /** Instantaneous grade percent (same sense as sheet). */
+  gradePercent: number;
+  /** VC entry/exit grades when on a transitioning curve; else omitted. */
+  gradeFrom?: number;
+  gradeTo?: number;
+};
 
 export interface AlignmentModel {
   name: string;
@@ -31,7 +50,11 @@ export interface AlignmentModel {
     note?: string;
   }[];
   residuals: { type: string; chainage: number; errorM: number }[];
-  poseAt(chainage: number): Pose & { label: string; radius: number };
+  /** Compact elev samples for hydrate / poseAt z (optional until VA applied). */
+  elevKnots?: { s: number; z: number }[];
+  /** Sheet VA segments for HUD (mains with VA; omitted on tip-inherited). */
+  vaElements?: VerticalElement[];
+  poseAt(chainage: number): PoseAtResult;
 }
 
 type LocalPoint = ControlPoint & {
@@ -365,6 +388,8 @@ export function buildAlignment(
         kappa,
       };
     } else {
+      // Straights, including PT→PI→POE tangent kinks (PI = intersection of
+      // the two tangent lines — a vertex, not a curve).
       pose = { ...pose, heading: headingOf(pose, b) };
       endPose = sampleStraight(pose, ds);
       el = {
@@ -405,21 +430,6 @@ export function buildAlignment(
     }
   }
 
-  function poseAt(chainage: number): Pose & { label: string; radius: number } {
-    const sMin = elements[0].s0;
-    const sMax = elements[elements.length - 1].s1;
-    const s = Math.min(Math.max(chainage, sMin), sMax);
-    let el = elements[0];
-    for (const e of elements) {
-      if (s >= e.s0 && s <= e.s1 + 1e-9) {
-        el = e;
-        break;
-      }
-      el = e;
-    }
-    return { ...evalElement(el, s), chainage: s, label: el.label, radius: el.radius };
-  }
-
   return {
     name,
     originEasting,
@@ -438,7 +448,89 @@ export function buildAlignment(
       note: p.note,
     })),
     residuals,
-    poseAt,
+    poseAt: poseAtFromElements(elements),
+  };
+}
+
+/** Rebuild `poseAt` after JSON hydrate (methods do not survive serialize). */
+export function poseAtFromElements(
+  elements: TrackElement[],
+  elevKnots?: { s: number; z: number }[],
+  vaElements?: VerticalElement[],
+): AlignmentModel["poseAt"] {
+  return (chainage: number) => {
+    if (!elements.length) {
+      return {
+        x: 0,
+        y: 0,
+        z: 0,
+        pitch: 0,
+        heading: 0,
+        kappa: 0,
+        chainage: 0,
+        label: "empty",
+        radius: Infinity,
+        vaLabel: "—",
+        gradePercent: 0,
+      };
+    }
+    const sMin = elements[0].s0;
+    const sMax = elements[elements.length - 1].s1;
+    const s = Math.min(Math.max(chainage, sMin), sMax);
+    let el = elements[0];
+    for (const e of elements) {
+      if (s >= e.s0 && s <= e.s1 + 1e-9) {
+        el = e;
+        break;
+      }
+      el = e;
+    }
+    let z = 0;
+    let gradePercent = 0;
+    if (elevKnots?.length) {
+      z = elevFromKnots(elevKnots, s);
+      // Knot chords are a fallback; prefer exact VC g0→g1 below.
+      gradePercent = gradeFromKnots(elevKnots, s);
+    }
+    const ve = vaElementAt(vaElements, s);
+    let gradeFrom: number | undefined;
+    let gradeTo: number | undefined;
+    if (ve) {
+      gradePercent = gradePercentOnElement(ve, s);
+      if (
+        ve.kind === "curve" &&
+        Math.abs(ve.g1 - ve.g0) > 1e-6
+      ) {
+        gradeFrom = ve.g0;
+        gradeTo = ve.g1;
+      }
+    }
+    const pitch = Math.atan(gradePercent / 100);
+    return {
+      ...evalElement(el, s),
+      chainage: s,
+      label: el.label,
+      radius: el.radius,
+      z,
+      pitch,
+      vaLabel: ve?.label ?? (elevKnots?.length ? "inherited" : "—"),
+      gradePercent,
+      gradeFrom,
+      gradeTo,
+    };
+  };
+}
+
+export type AlignmentData = Omit<AlignmentModel, "poseAt">;
+
+export function hydrateAlignment(data: AlignmentData): AlignmentModel {
+  return {
+    ...data,
+    poseAt: poseAtFromElements(
+      data.elements,
+      data.elevKnots,
+      data.vaElements,
+    ),
   };
 }
 
@@ -503,7 +595,7 @@ export function truncateAlignmentStart(
 
   const residuals = track.residuals.filter((r) => r.chainage >= sMin - 1e-6);
 
-  function poseAt(chainage: number): Pose & { label: string; radius: number } {
+  function poseAt(chainage: number): PoseAtResult {
     const sMax = elements[elements.length - 1].s1;
     const s = Math.min(Math.max(chainage, sMin), sMax);
     let el = elements[0];
@@ -514,7 +606,14 @@ export function truncateAlignmentStart(
       }
       el = e;
     }
-    return { ...evalElement(el, s), chainage: s, label: el.label, radius: el.radius };
+    return {
+      ...evalElement(el, s),
+      chainage: s,
+      label: el.label,
+      radius: el.radius,
+      vaLabel: "—",
+      gradePercent: 0,
+    };
   }
 
   return {
@@ -577,7 +676,7 @@ export function truncateAlignment(
 
   const residuals = track.residuals.filter((r) => r.chainage <= sMax + 1e-6);
 
-  function poseAt(chainage: number): Pose & { label: string; radius: number } {
+  function poseAt(chainage: number): PoseAtResult {
     const s = Math.min(Math.max(chainage, elements[0].s0), sMax);
     let el = elements[0];
     for (const e of elements) {
@@ -587,7 +686,14 @@ export function truncateAlignment(
       }
       el = e;
     }
-    return { ...evalElement(el, s), chainage: s, label: el.label, radius: el.radius };
+    return {
+      ...evalElement(el, s),
+      chainage: s,
+      label: el.label,
+      radius: el.radius,
+      vaLabel: "—",
+      gradePercent: 0,
+    };
   }
 
   return {
@@ -604,6 +710,29 @@ export function truncateAlignment(
 export function formatRadius(r: number): string {
   if (!Number.isFinite(r) || Math.abs(r) > 1e6) return "∞";
   return `${Math.round(r)} m`;
+}
+
+export function formatGradePercent(g: number): string {
+  if (!Number.isFinite(g)) return "—";
+  const sign = g > 0 ? "+" : "";
+  return `${sign}${g.toFixed(3)}%`;
+}
+
+/** Current grade, with VC entry→exit when transitioning. */
+export function formatGradeHud(
+  gradePercent: number,
+  gradeFrom?: number,
+  gradeTo?: number,
+): string {
+  const cur = formatGradePercent(gradePercent);
+  if (
+    gradeFrom == null ||
+    gradeTo == null ||
+    Math.abs(gradeTo - gradeFrom) < 1e-6
+  ) {
+    return cur;
+  }
+  return `${cur} (${formatGradePercent(gradeFrom)}→${formatGradePercent(gradeTo)})`;
 }
 
 export function formatChainage(s: number): string {

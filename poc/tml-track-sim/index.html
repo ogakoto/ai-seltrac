@@ -44,19 +44,41 @@
             <span class="value" id="hud-radius">—</span>
           </div>
           <div class="metric">
+            <span class="label">VA element</span>
+            <span class="value" id="hud-va-element">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Grade</span>
+            <span class="value" id="hud-grade">—</span>
+          </div>
+          <div class="metric">
             <span class="label">Nearest switch</span>
             <span class="value" id="hud-switch">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Sync</span>
+            <span class="value sync-chip" id="hud-sync" data-state="offline">offline</span>
           </div>
         </div>
       </header>
 
       <main class="stage">
         <canvas id="track" aria-label="Track plan view"></canvas>
+        <aside class="track-legend" aria-label="Track legend">
+          <div class="track-legend-head">
+            <span>Tracks</span>
+            <button type="button" id="btn-clear-highlight" class="legend-clear" hidden>
+              Clear
+            </button>
+          </div>
+          <p class="track-legend-hint">Click to highlight · click again to clear</p>
+          <div id="track-legend-list" class="track-legend-list"></div>
+        </aside>
         <div class="controls">
           <p class="hint">
             <kbd>W</kbd>/<kbd>↑</kbd> accel · <kbd>S</kbd>/<kbd>↓</kbd> brake ·
-            <kbd>Space</kbd> stop · <kbd>T</kbd> toggle nearest switch · click
-            switch marker / panel · drag pan · scroll zoom
+            <kbd>Space</kbd> stop · <kbd>T</kbd> toggle nearest switch · legend
+            highlight · click switch / panel · drag pan · scroll zoom
           </p>
           <div class="buttons">
             <button type="button" id="btn-reset">Reset train</button>

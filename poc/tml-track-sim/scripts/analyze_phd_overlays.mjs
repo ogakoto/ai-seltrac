@@ -5,16 +5,13 @@
  * Usage: npx tsx scripts/analyze_phd_overlays.mjs
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { parseAlignmentCsv } from "../src/data/parseAlignmentCsv.ts";
-import { normalizeNonMainlineToMainSense } from "../src/data/normalizeViaSense.ts";
+import { prepareTmlAlignments } from "../src/data/prepareTmlAlignments.ts";
 import { buildAlignment } from "../src/geometry/alignment.ts";
 import { nearestOnTrack } from "../src/network/trackNetwork.ts";
 import { hypot } from "../src/geometry/math.ts";
 
-const { alignments } = normalizeNonMainlineToMainSense(
-  parseAlignmentCsv(
-    readFileSync(new URL("../src/data/tml_alignment.csv", import.meta.url), "utf8"),
-  ),
+const { alignments } = prepareTmlAlignments(
+  readFileSync(new URL("../src/data/tml_alignment.csv", import.meta.url), "utf8"),
 );
 const origin = {
   easting: alignments.find((a) => a.name === "TML_Down").points[0].easting,

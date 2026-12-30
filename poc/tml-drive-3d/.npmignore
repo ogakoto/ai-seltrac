@@ -1,0 +1,5 @@
+# Proprietary — never ship alignment data in a public package
+../tml-track-sim/src/data/*.csv
+../tml-track-sim/.local/
+dist/
+*.local/

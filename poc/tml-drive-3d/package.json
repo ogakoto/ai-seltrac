@@ -1,0 +1,24 @@
+{
+  "name": "tml-drive-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prebuild:network": "npm run prebuild:network --prefix ../tml-track-sim",
+    "dev": "vite",
+    "dev:fast": "npm run prebuild:network && vite --mode prebuilt",
+    "build": "npm run prebuild:network && tsc --noEmit && vite build",
+    "build:public": "npm run emit:public-network --prefix ../tml-track-sim && tsc --noEmit && vite build --mode public",
+    "preview": "vite preview",
+    "smoke": "tsx scripts/smoke_drive.mjs"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

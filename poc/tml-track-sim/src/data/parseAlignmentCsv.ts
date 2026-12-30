@@ -11,6 +11,7 @@ const GEOM_TYPES = new Set<PointType>([
   "ST",
   "PC",
   "PT",
+  "PI",
   "SS",
   "CC",
 ]);
@@ -54,6 +55,7 @@ function isPointType(s: string): s is PointType {
     s === "ST" ||
     s === "PC" ||
     s === "PT" ||
+    s === "PI" ||
     s === "SS" ||
     s === "CC" ||
     s === "EQNBK" ||

@@ -84,6 +84,13 @@ function styleFor(id: string) {
 
 export type ChainageLabelMode = "internal" | "raw";
 
+/** Visual weight for a track: highlight = selected in legend, dim = filtered out. */
+export type TrackEmphasis = "highlight" | "active" | "normal" | "dim";
+
+export function trackColor(id: string): string {
+  return styleFor(id).center;
+}
+
 export function drawScene(
   ctx: CanvasRenderingContext2D,
   network: TrackNetwork,
@@ -93,6 +100,8 @@ export function drawScene(
     showLabels: boolean;
     t: number;
     chainageMode?: ChainageLabelMode;
+    /** When non-empty, only these tracks are emphasized; others are dimmed. */
+    highlightedTracks?: ReadonlySet<string>;
     /** Sheet points (incl. EQN) keyed by alignment name — used in raw mode. */
     sheetPointsByTrack?: Record<
       string,
@@ -103,6 +112,10 @@ export function drawScene(
         chainagePrefix?: string;
       }[]
     >;
+    /** Other players' trains (multiplayer). */
+    remoteTrains?: ReadonlyArray<TrainState & { id?: string }>;
+    /** When true, skip drawing the local `train` (map follows remotes only). */
+    hideLocalTrain?: boolean;
   },
 ): void {
   const { width, height } = ctx.canvas;
@@ -117,26 +130,39 @@ export function drawScene(
 
   drawGrid(ctx, cam, width, height);
 
-  // Inactive tracks first, active on top
-  for (const id of network.trackOrder) {
-    if (id === train.trackId) continue;
-    drawTrack(ctx, network.tracks[id], cam, width, height, false);
+  const filter = opts.highlightedTracks;
+  const filtering = !!filter && filter.size > 0;
+
+  // Train occupancy does not restyle tracks (multiplayer remotes would flicker).
+  const emphasisOf = (id: string): TrackEmphasis => {
+    if (filtering) return filter!.has(id) ? "highlight" : "dim";
+    return "normal";
+  };
+
+  // Dim first, then highlighted on top when filtering
+  const order = [...network.trackOrder].sort((a, b) => {
+    const rank = (id: string) => (emphasisOf(id) === "highlight" ? 1 : 0);
+    return rank(a) - rank(b);
+  });
+  for (const id of order) {
+    drawTrack(ctx, network.tracks[id], cam, width, height, emphasisOf(id));
   }
-  drawTrack(ctx, network.tracks[train.trackId], cam, width, height, true);
 
   drawSwitches(ctx, network, train, cam, width, height, opts.t);
 
   const mode = opts.chainageMode ?? "internal";
   if (opts.showLabels && cam.scale > 0.35) {
-    for (const id of network.trackOrder) {
-      if (id === train.trackId) continue;
+    for (const id of order) {
+      const emph = emphasisOf(id);
+      if (emph === "dim") continue;
+      const strong = emph === "highlight" || emph === "active";
       drawControlPoints(
         ctx,
         network.tracks[id],
         cam,
         width,
         height,
-        false,
+        strong,
         mode,
       );
       if (mode === "raw" && opts.sheetPointsByTrack?.[id]) {
@@ -147,35 +173,39 @@ export function drawScene(
           cam,
           width,
           height,
-          false,
+          strong,
         );
       }
     }
-    drawControlPoints(
+  }
+
+  if (!opts.hideLocalTrain && (!filtering || filter!.has(train.trackId))) {
+    drawTrain(
       ctx,
       network.tracks[train.trackId],
+      train,
       cam,
       width,
       height,
-      true,
-      mode,
+      opts.t,
     );
-    if (mode === "raw" && opts.sheetPointsByTrack?.[train.trackId]) {
-      drawEqnPoints(
+  }
+  if (opts.remoteTrains?.length) {
+    for (const rt of opts.remoteTrains) {
+      if (filtering && !filter!.has(rt.trackId)) continue;
+      drawTrain(
         ctx,
-        network.tracks[train.trackId],
-        opts.sheetPointsByTrack[train.trackId],
+        network.tracks[rt.trackId],
+        rt,
         cam,
         width,
         height,
-        true,
+        opts.t,
+        "#3d8bfd",
       );
     }
   }
-
-  drawTrain(ctx, network.tracks[train.trackId], train, cam, width, height, opts.t);
   drawCompass(ctx, width, height);
-  drawLegend(ctx, network, train, width);
 }
 
 function drawGrid(
@@ -219,14 +249,17 @@ function drawTrack(
   cam: Camera,
   width: number,
   height: number,
-  active: boolean,
+  emphasis: TrackEmphasis,
 ): void {
   if (!alignment?.samples.length) return;
   const style = styleFor(alignment.name);
-  const alpha = active ? 1 : 0.55;
+  const strong = emphasis === "highlight" || emphasis === "active";
+  const dimmed = emphasis === "dim";
+  const alpha = emphasis === "highlight" ? 1 : strong ? 1 : dimmed ? 0.12 : 0.55;
 
   // Ballast
-  const half = active ? 2.0 : 1.4;
+  const half =
+    emphasis === "highlight" ? 2.4 : strong ? 2.0 : dimmed ? 1.0 : 1.4;
   ctx.beginPath();
   for (let i = 0; i < alignment.samples.length; i++) {
     const p = alignment.samples[i];
@@ -247,6 +280,22 @@ function drawTrack(
   ctx.fill();
   ctx.globalAlpha = 1;
 
+  // Halo behind highlighted centerline for tracing
+  if (emphasis === "highlight") {
+    ctx.beginPath();
+    for (let k = 0; k < alignment.samples.length; k++) {
+      const p = alignment.samples[k];
+      const s = worldToScreen(cam, width, height, p.x, p.y);
+      if (k === 0) ctx.moveTo(s.sx, s.sy);
+      else ctx.lineTo(s.sx, s.sy);
+    }
+    ctx.strokeStyle = "rgba(255, 252, 247, 0.9)";
+    ctx.lineWidth = Math.max(6, cam.scale * 0.9);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.stroke();
+  }
+
   // Centerline
   ctx.beginPath();
   for (let k = 0; k < alignment.samples.length; k++) {
@@ -255,12 +304,22 @@ function drawTrack(
     if (k === 0) ctx.moveTo(s.sx, s.sy);
     else ctx.lineTo(s.sx, s.sy);
   }
-  ctx.strokeStyle = active ? style.center : style.dim;
-  ctx.lineWidth = Math.max(active ? 2.2 : 1.4, cam.scale * (active ? 0.4 : 0.22));
+  ctx.strokeStyle = strong ? style.center : style.dim;
+  ctx.globalAlpha = dimmed ? 0.35 : 1;
+  const lw =
+    emphasis === "highlight"
+      ? Math.max(3.2, cam.scale * 0.55)
+      : strong
+        ? Math.max(2.2, cam.scale * 0.4)
+        : dimmed
+          ? Math.max(1, cam.scale * 0.12)
+          : Math.max(1.4, cam.scale * 0.22);
+  ctx.lineWidth = lw;
   ctx.lineJoin = "round";
   ctx.stroke();
+  ctx.globalAlpha = 1;
 
-  if (active || cam.scale > 0.8) {
+  if ((strong || cam.scale > 0.8) && !dimmed) {
     for (const side of [-RAIL_HALF, RAIL_HALF]) {
       ctx.beginPath();
       for (let k = 0; k < alignment.samples.length; k++) {
@@ -276,7 +335,7 @@ function drawTrack(
         if (k === 0) ctx.moveTo(s.sx, s.sy);
         else ctx.lineTo(s.sx, s.sy);
       }
-      ctx.strokeStyle = active
+      ctx.strokeStyle = strong
         ? "rgba(28, 32, 36, 0.85)"
         : "rgba(28, 32, 36, 0.35)";
       ctx.lineWidth = Math.max(1, cam.scale * 0.1);
@@ -449,6 +508,7 @@ function drawTrain(
   width: number,
   height: number,
   t: number,
+  glow = "#c45c26",
 ): void {
   if (!alignment) return;
   const pose = alignment.poseAt(train.chainage);
@@ -461,7 +521,7 @@ function drawTrain(
   ctx.rotate(-pose.heading);
 
   const pulse = 0.35 + 0.15 * Math.sin(t * 3);
-  ctx.fillStyle = `rgba(196, 92, 38, ${pulse})`;
+  ctx.fillStyle = hexToRgba(glow, pulse);
   ctx.beginPath();
   ctx.ellipse(0, 0, len * 0.7, wid * 1.1, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -473,43 +533,52 @@ function drawTrain(
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = "#f2b705";
+  ctx.fillStyle = glow;
   ctx.fillRect(len / 2 - len * 0.22, -wid * 0.28, len * 0.16, wid * 0.56);
 
   ctx.restore();
 }
 
-function drawLegend(
-  ctx: CanvasRenderingContext2D,
-  network: TrackNetwork,
-  train: TrainState,
+function hexToRgba(hex: string, alpha: number): string {
+  const h = hex.replace("#", "");
+  const n = parseInt(h.length === 3 ? h.replace(/(.)/g, "$1$1") : h, 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/** Fit camera to one or more alignments (union bounds). */
+export function fitCameraToTracks(
+  tracks: AlignmentModel[],
   width: number,
-): void {
-  const items = network.trackOrder.filter((id) => !id.includes("XOVER"));
-  const xovers = network.trackOrder.filter((id) => id.includes("XOVER"));
-  const rows = [...items, ...xovers.slice(0, 1)];
-  ctx.save();
-  ctx.font = "600 10px Manrope, sans-serif";
-  let y = 14;
-  const x = 12;
-  for (const id of rows) {
-    const style = styleFor(id);
-    const active = id === train.trackId;
-    ctx.fillStyle = style.center;
-    ctx.fillRect(x, y - 6, 14, 4);
-    ctx.fillStyle = active ? "#1a1f24" : "rgba(26,31,36,0.55)";
-    const label = id.replace(/^TML_/, "").replace(/_/g, " ");
-    ctx.fillText(active ? `● ${label}` : label, x + 20, y);
-    y += 14;
+  height: number,
+  pad = 48,
+): Camera | null {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  let any = false;
+  for (const alignment of tracks) {
+    if (!alignment?.samples.length) continue;
+    any = true;
+    for (const p of alignment.samples) {
+      minX = Math.min(minX, p.x);
+      minY = Math.min(minY, p.y);
+      maxX = Math.max(maxX, p.x);
+      maxY = Math.max(maxY, p.y);
+    }
   }
-  if (xovers.length) {
-    ctx.fillStyle = styleFor(xovers[0]).center;
-    ctx.fillRect(x, y - 6, 14, 4);
-    ctx.fillStyle = "rgba(26,31,36,0.55)";
-    ctx.fillText("crossovers", x + 20, y);
-  }
-  void width;
-  ctx.restore();
+  if (!any) return null;
+  const w = Math.max(maxX - minX, 1);
+  const h = Math.max(maxY - minY, 1);
+  const scale = Math.min((width - pad * 2) / w, (height - pad * 2) / h);
+  return {
+    x: (minX + maxX) / 2,
+    y: (minY + maxY) / 2,
+    scale: Math.min(40, Math.max(0.02, scale)),
+  };
 }
 
 function roundRect(

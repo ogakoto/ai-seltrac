@@ -1,0 +1,1825 @@
+{
+  "format": "tml-track-network/v1",
+  "builtAt": "2026-12-30T05:34:16.238Z",
+  "sampleStep": 5,
+  "originEasting": 0,
+  "originNorthing": 0,
+  "trackOrder": [
+    "DEMO_Down",
+    "DEMO_Up",
+    "DEMO_XOVER"
+  ],
+  "tracks": {
+    "DEMO_Down": {
+      "name": "DEMO_Down",
+      "originEasting": 0,
+      "originNorthing": 0,
+      "sMin": 0,
+      "sMax": 400,
+      "elements": [
+        {
+          "kind": "straight",
+          "s0": 0,
+          "s1": 400,
+          "start": {
+            "x": 0,
+            "y": 0,
+            "heading": 0,
+            "kappa": 0,
+            "chainage": 0
+          },
+          "radius": null,
+          "length": 400,
+          "label": "straight"
+        }
+      ],
+      "samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 0,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 5,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 10,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 15,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 15,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 20,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 20,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 25,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 25,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 30,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 30,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 35,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 35,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 40,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 45,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 50,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 50,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 55,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 55,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 60,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 60,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 65,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 65,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 70,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 70,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 75,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 75,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 80,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 80,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 85,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 85,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 90,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 90,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 95,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 95,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 100,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 105,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 105,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 110,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 110,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 115,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 115,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 120,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 120,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 125,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 125,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 130,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 130,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 135,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 135,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 140,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 140,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 145,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 145,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 150,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 150,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 155,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 155,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 160,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 160,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 165,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 165,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 170,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 170,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 175,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 175,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 180,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 180,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 185,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 185,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 190,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 190,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 195,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 195,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 200,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 200,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 205,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 205,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 210,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 210,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 215,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 215,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 220,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 220,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 225,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 225,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 230,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 230,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 235,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 235,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 240,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 240,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 245,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 245,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 250,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 250,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 255,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 255,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 260,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 260,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 265,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 265,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 270,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 270,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 275,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 275,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 280,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 280,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 285,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 285,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 290,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 290,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 295,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 295,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 300,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 300,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 305,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 305,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 310,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 310,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 315,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 315,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 320,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 325,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 325,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 330,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 330,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 335,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 335,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 340,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 340,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 345,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 345,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 350,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 350,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 355,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 355,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 360,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 360,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 365,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 365,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 370,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 370,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 375,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 375,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 380,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 380,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 385,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 385,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 390,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 390,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 395,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 395,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 400,
+          "y": 0,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 400,
+          "elementIndex": 0,
+          "label": "straight"
+        }
+      ],
+      "controlLocal": [
+        {
+          "type": "POB",
+          "x": 0,
+          "y": 0,
+          "chainage": 0
+        },
+        {
+          "type": "POE",
+          "x": 400,
+          "y": 0,
+          "chainage": 400
+        }
+      ],
+      "residuals": []
+    },
+    "DEMO_Up": {
+      "name": "DEMO_Up",
+      "originEasting": 0,
+      "originNorthing": 0,
+      "sMin": 0,
+      "sMax": 400,
+      "elements": [
+        {
+          "kind": "straight",
+          "s0": 0,
+          "s1": 400,
+          "start": {
+            "x": 0,
+            "y": 4.5,
+            "heading": 0,
+            "kappa": 0,
+            "chainage": 0
+          },
+          "radius": null,
+          "length": 400,
+          "label": "straight"
+        }
+      ],
+      "samples": [
+        {
+          "x": 0,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 0,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 5,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 5,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 10,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 10,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 15,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 15,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 20,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 20,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 25,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 25,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 30,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 30,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 35,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 35,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 40,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 40,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 45,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 45,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 50,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 50,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 55,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 55,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 60,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 60,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 65,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 65,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 70,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 70,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 75,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 75,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 80,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 80,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 85,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 85,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 90,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 90,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 95,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 95,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 100,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 100,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 105,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 105,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 110,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 110,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 115,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 115,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 120,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 120,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 125,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 125,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 130,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 130,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 135,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 135,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 140,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 140,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 145,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 145,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 150,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 150,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 155,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 155,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 160,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 160,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 165,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 165,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 170,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 170,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 175,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 175,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 180,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 180,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 185,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 185,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 190,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 190,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 195,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 195,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 200,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 200,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 205,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 205,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 210,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 210,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 215,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 215,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 220,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 220,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 225,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 225,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 230,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 230,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 235,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 235,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 240,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 240,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 245,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 245,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 250,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 250,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 255,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 255,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 260,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 260,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 265,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 265,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 270,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 270,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 275,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 275,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 280,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 280,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 285,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 285,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 290,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 290,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 295,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 295,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 300,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 300,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 305,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 305,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 310,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 310,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 315,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 315,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 320,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 320,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 325,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 325,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 330,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 330,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 335,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 335,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 340,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 340,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 345,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 345,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 350,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 350,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 355,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 355,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 360,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 360,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 365,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 365,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 370,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 370,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 375,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 375,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 380,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 380,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 385,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 385,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 390,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 390,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 395,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 395,
+          "elementIndex": 0,
+          "label": "straight"
+        },
+        {
+          "x": 400,
+          "y": 4.5,
+          "heading": 0,
+          "kappa": 0,
+          "chainage": 400,
+          "elementIndex": 0,
+          "label": "straight"
+        }
+      ],
+      "controlLocal": [
+        {
+          "type": "POB",
+          "x": 0,
+          "y": 4.5,
+          "chainage": 0
+        },
+        {
+          "type": "POE",
+          "x": 400,
+          "y": 4.5,
+          "chainage": 400
+        }
+      ],
+      "residuals": []
+    },
+    "DEMO_XOVER": {
+      "name": "DEMO_XOVER",
+      "originEasting": 0,
+      "originNorthing": 0,
+      "sMin": 0,
+      "sMax": 80,
+      "elements": [
+        {
+          "kind": "straight",
+          "s0": 0,
+          "s1": 80,
+          "start": {
+            "x": 100,
+            "y": 0,
+            "heading": 0.0561907862012371,
+            "kappa": 0,
+            "chainage": 0
+          },
+          "radius": null,
+          "length": 80,
+          "label": "xover"
+        }
+      ],
+      "samples": [
+        {
+          "x": 100,
+          "y": 0,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 0,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 105,
+          "y": 0.28125,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 5,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 110,
+          "y": 0.5625,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 10,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 115,
+          "y": 0.84375,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 15,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 120,
+          "y": 1.125,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 20,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 125,
+          "y": 1.40625,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 25,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 130,
+          "y": 1.6875,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 30,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 135,
+          "y": 1.96875,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 35,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 140,
+          "y": 2.25,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 40,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 145,
+          "y": 2.53125,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 45,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 150,
+          "y": 2.8125,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 50,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 155,
+          "y": 3.09375,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 55,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 160,
+          "y": 3.375,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 60,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 165,
+          "y": 3.65625,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 65,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 170,
+          "y": 3.9375,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 70,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 175,
+          "y": 4.21875,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 75,
+          "elementIndex": 0,
+          "label": "xover"
+        },
+        {
+          "x": 180,
+          "y": 4.5,
+          "heading": 0.0561907862012371,
+          "kappa": 0,
+          "chainage": 80,
+          "elementIndex": 0,
+          "label": "xover"
+        }
+      ],
+      "controlLocal": [
+        {
+          "type": "POB",
+          "x": 100,
+          "y": 0,
+          "chainage": 0
+        },
+        {
+          "type": "POE",
+          "x": 180,
+          "y": 4.5,
+          "chainage": 80
+        }
+      ],
+      "residuals": []
+    }
+  },
+  "switches": [
+    {
+      "id": "demo_xover_a",
+      "name": "Demo Xover A",
+      "trackId": "DEMO_Down",
+      "chainage": 100,
+      "x": 100,
+      "y": 0,
+      "normalLabel": "Stay Down",
+      "reverseLabel": "Via xover → Up"
+    },
+    {
+      "id": "demo_xover_b",
+      "name": "Demo Xover B",
+      "trackId": "DEMO_Up",
+      "chainage": 180,
+      "x": 180,
+      "y": 4.5,
+      "normalLabel": "Stay Up",
+      "reverseLabel": "Via xover → Down"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "demo_enter",
+      "fromTrack": "DEMO_Down",
+      "fromS": 100,
+      "fromDir": 1,
+      "toTrack": "DEMO_XOVER",
+      "toS": 0,
+      "toDir": 1,
+      "switchId": "demo_xover_a",
+      "when": "reverse",
+      "label": "enter"
+    },
+    {
+      "id": "demo_exit",
+      "fromTrack": "DEMO_XOVER",
+      "fromS": 80,
+      "fromDir": 1,
+      "toTrack": "DEMO_Up",
+      "toS": 180,
+      "toDir": 1,
+      "unconditional": true,
+      "label": "exit"
+    },
+    {
+      "id": "demo_enter_b",
+      "fromTrack": "DEMO_Up",
+      "fromS": 180,
+      "fromDir": -1,
+      "toTrack": "DEMO_XOVER",
+      "toS": 80,
+      "toDir": -1,
+      "switchId": "demo_xover_b",
+      "when": "reverse",
+      "label": "enter B"
+    },
+    {
+      "id": "demo_exit_b",
+      "fromTrack": "DEMO_XOVER",
+      "fromS": 0,
+      "fromDir": -1,
+      "toTrack": "DEMO_Down",
+      "toS": 100,
+      "toDir": -1,
+      "unconditional": true,
+      "label": "exit B"
+    }
+  ],
+  "positions": {
+    "demo_xover_a": "normal",
+    "demo_xover_b": "normal"
+  },
+  "warnings": [
+    "Public stub network — not real TML geometry"
+  ]
+}

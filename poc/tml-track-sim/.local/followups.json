@@ -1,36 +1,14 @@
 {
   "summary": {
-    "switches": 211,
-    "wiredOffset": 1,
-    "nearMiss": 3,
-    "planOnly": 15,
-    "leftoverPoePob": 47,
-    "residualHot": 1
+    "switches": 196,
+    "wiredOffset": 0,
+    "nearMiss": 1,
+    "planOnly": 17,
+    "leftoverPoePob": 40,
+    "residualHot": 2
   },
-  "wiredOffset": [
-    {
-      "via": "SPHD_W11",
-      "tip": "end",
-      "tipCtrl": "PT@1203.10",
-      "host": "PHD_W11",
-      "hostCh": 1203.146799999999,
-      "swCtrl": "SPHD_W11:PT",
-      "sepM": 0.05289588401430843,
-      "dHdeg": 0.7976892878192813,
-      "switchId": "sphd_w11_end"
-    }
-  ],
+  "wiredOffset": [],
   "nearMiss": [
-    {
-      "via": "PHD_E5T",
-      "tip": "end",
-      "tipCtrl": "POE@1305.19",
-      "host": "SPHD_E05",
-      "hostCh": 1309.4852229999988,
-      "sepM": 0.5565927013162145,
-      "dHdeg": 4.254555179510314,
-      "reason": "dH>2°"
-    },
     {
       "via": "SPHD_E05-TP",
       "tip": "end",
@@ -39,16 +17,6 @@
       "hostCh": 2912.6069999999986,
       "sepM": 0.35702647950408545,
       "dHdeg": 3.3825379539350884,
-      "reason": "dH>2°"
-    },
-    {
-      "via": "PHD_P3",
-      "tip": "end",
-      "tipCtrl": "PT@2485.40",
-      "host": "PHD_P1",
-      "hostCh": 2484.8958999999986,
-      "sepM": 0.03788815546803238,
-      "dHdeg": 6.7998590898585185,
       "reason": "dH>2°"
     }
   ],
@@ -194,6 +162,26 @@
       "reason": "sep>1m / possible vertical or wrong host"
     },
     {
+      "via": "SPHD_PWS02",
+      "tip": "start",
+      "tipCtrl": "POB@2176.54",
+      "host": "SPHD_PWS01",
+      "hostCh": 2176.537,
+      "sepM": 3.9999965361875613,
+      "dHdeg": 0.000006726205692812105,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
+      "via": "SPHD_PWS01",
+      "tip": "start",
+      "tipCtrl": "POB@2176.54",
+      "host": "SPHD_PWS02",
+      "hostCh": 2176.537,
+      "sepM": 3.9999965361875613,
+      "dHdeg": 0.000006726205692812105,
+      "reason": "sep>1m / possible vertical or wrong host"
+    },
+    {
       "via": "TMC_TT1",
       "tip": "end",
       "tipCtrl": "POE@92733.45",
@@ -206,10 +194,16 @@
   ],
   "residualHot": [
     {
-      "via": "SPHD_M02",
-      "type": "PT→PC",
-      "ch": 1212.656,
-      "errM": 0.19915438073835787
+      "via": "COMB_PHD_M2",
+      "type": "POE→PC",
+      "ch": 1849.0894,
+      "errM": 0.9380374708611627
+    },
+    {
+      "via": "COMB_PHD_M1",
+      "type": "POE→PC",
+      "ch": 1855.0193,
+      "errM": 0.13994912375765114
     }
   ],
   "leftoverPoePob": [
@@ -421,15 +415,6 @@
       "dHdeg": 9.79076303598667
     },
     {
-      "via": "PHD_E5T",
-      "tip": "end",
-      "tipCtrl": "POE@1305.19",
-      "wired": false,
-      "nearestHost": "SPHD_E05",
-      "sepM": 0.559155769190611,
-      "dHdeg": 4.24688413410133
-    },
-    {
       "via": "PHD_EW1",
       "tip": "end",
       "tipCtrl": "POE@1145.92",
@@ -457,15 +442,6 @@
       "dHdeg": 0.000016837476445550078
     },
     {
-      "via": "PHD_M1",
-      "tip": "start",
-      "tipCtrl": "POB@1599.79",
-      "wired": true,
-      "nearestHost": "SPHD_M01",
-      "sepM": 0.02625966228771611,
-      "dHdeg": 0.00007638734188783136
-    },
-    {
       "via": "PHD_M3",
       "tip": "start",
       "tipCtrl": "POB@1599.79",
@@ -488,7 +464,16 @@
       "tip": "start",
       "tipCtrl": "POB@1943.86",
       "wired": false,
-      "nearestHost": "SPHD_P4A",
+      "nearestHost": "PHD_P4A",
+      "sepM": 7.999953598036911,
+      "dHdeg": 0.00008471830708095074
+    },
+    {
+      "via": "PHD_P4A",
+      "tip": "start",
+      "tipCtrl": "POB@1947.43",
+      "wired": false,
+      "nearestHost": "PHD_P4",
       "sepM": 7.999953598036911,
       "dHdeg": 0.00008471830708095074
     },
@@ -502,76 +487,22 @@
       "dHdeg": 0.000023095662651873953
     },
     {
-      "via": "SPHD_M01",
-      "tip": "end",
-      "tipCtrl": "POE@1774.86",
-      "wired": true,
-      "nearestHost": "PHD_M1",
-      "sepM": 0.03869280570927484,
-      "dHdeg": 0.00007638734188783136
-    },
-    {
-      "via": "SPHD_M02",
-      "tip": "end",
-      "tipCtrl": "POE@1775.94",
-      "wired": true,
-      "nearestHost": "PHD_M2",
-      "sepM": 0.005501671626263876,
-      "dHdeg": 0.00005789570902710501
-    },
-    {
-      "via": "SPHD_P03",
+      "via": "SPHD_PWS01",
       "tip": "start",
-      "tipCtrl": "POB@2422.52",
-      "wired": true,
-      "nearestHost": "PHD_P3",
-      "sepM": 0.022628677354777988,
-      "dHdeg": 0.0001147525897623714
-    },
-    {
-      "via": "SPHD_P03",
-      "tip": "end",
-      "tipCtrl": "POE@2456.02",
-      "wired": true,
-      "nearestHost": "PHD_P3",
-      "sepM": 0.00029596278073130007,
-      "dHdeg": 0.0001147525897623714
-    },
-    {
-      "via": "SPHD_P4A",
-      "tip": "start",
-      "tipCtrl": "POB@1947.43",
+      "tipCtrl": "POB@2176.54",
       "wired": false,
-      "nearestHost": "PHD_P4",
-      "sepM": 7.999953598036911,
-      "dHdeg": 0.00008471830708095074
-    },
-    {
-      "via": "SPHD_P4A",
-      "tip": "end",
-      "tipCtrl": "POE@2030.37",
-      "wired": true,
-      "nearestHost": "PHD_P4A",
-      "sepM": 0,
-      "dHdeg": 0.00001672904731623787
+      "nearestHost": "SPHD_PWS02",
+      "sepM": 3.9999965361875613,
+      "dHdeg": 0.000006726205692812105
     },
     {
       "via": "SPHD_PWS02",
       "tip": "start",
       "tipCtrl": "POB@2176.54",
       "wired": false,
-      "nearestHost": "PHD_P3",
-      "sepM": 13.000461016273317,
-      "dHdeg": 0.00001590678080443848
-    },
-    {
-      "via": "SPHD_W12",
-      "tip": "end",
-      "tipCtrl": "POE@1250.00",
-      "wired": true,
-      "nearestHost": "PHD_W12",
-      "sepM": 0.026929438119719144,
-      "dHdeg": 0.00004323186721174401
+      "nearestHost": "SPHD_PWS01",
+      "sepM": 3.9999965361875613,
+      "dHdeg": 0.000006726205692812105
     },
     {
       "via": "TIS_Pocket_Track",

@@ -10,8 +10,10 @@ Seltrac-style CBTC sandbox. The logical guideway is a Hin Keng and Diamond Hill 
   - [`poc/eal-track-sim`](poc/eal-track-sim) — NSL / CES scissors
   - [`poc/tml-track-sim`](poc/tml-track-sim) — separated TML Up/Down (+ auto xovers); see ANALYSIS.md
 
-Alignment CSVs / ANALYSIS are proprietary: OK in **private** git; exclude from
-public publish; do not disclose or use for training outside this project.
+Alignment CSVs / ANALYSIS / prebuilt network JSON are proprietary: OK in
+**private** git; exclude from public publish. TML POCs: use `npm run build:public`
+for redistributable `dist/` (stub geometry); never ship CSV or private prebuilt
+`dist/`. Do not disclose or use for training outside this project.
 
 ```bash
 dotnet test

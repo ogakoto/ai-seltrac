@@ -80,8 +80,10 @@ function applyTransfers(
     const speedMag = Math.abs(speed);
     trackId = t.toTrack;
     fromS = t.toS;
+    // Land a few cm past the gate; keep enough |speed| that clients'
+    // travelDir from sign(speed) stays stable (avoid ±0.01 dead-zone flips).
     chainage = t.toS + t.toDir * 0.05;
-    speed = t.toDir * Math.max(speedMag, 0.01);
+    speed = t.toDir * Math.max(speedMag, 0.15);
   }
 
   return { ...train, trackId, chainage, speed };

@@ -9,6 +9,10 @@ export interface Pose extends Vec2 {
   /** Curvature κ = 1/R (signed: + = left / CCW). */
   kappa: number;
   chainage: number;
+  /** Rail level (m), from vertical alignment or tip inheritance. */
+  z?: number;
+  /** Grade pitch (rad), atan(grade%/100); 0 if flat / unknown. */
+  pitch?: number;
 }
 
 export type ElementKind = "straight" | "clothoid" | "arc";

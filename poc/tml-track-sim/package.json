@@ -4,8 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prebuild:network": "tsx scripts/prebuild_network.mjs",
+    "emit:public-network": "tsx scripts/emit_public_network.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev:fast": "npm run prebuild:network && vite --mode prebuilt",
+    "build": "npm run prebuild:network && tsc --noEmit && vite build",
+    "build:public": "npm run emit:public-network && tsc --noEmit && vite build --mode public",
     "preview": "vite preview"
   },
   "devDependencies": {

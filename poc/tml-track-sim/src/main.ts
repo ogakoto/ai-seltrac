@@ -1,52 +1,63 @@
-import csvText from "./data/tml_alignment.csv?raw";
-import type { ChainageDisplayMode, ControlPoint } from "./data/types";
+import type { ChainageDisplayMode, ControlPoint, NamedAlignment } from "./data/types";
 import {
   formatChainageAt,
   formatRawChainage,
 } from "./data/parseAlignmentCsv";
-import { prepareTmlAlignments } from "./data/prepareTmlAlignments";
-import { formatRadius } from "./geometry/alignment";
 import {
-  buildTrackNetwork,
+  controlPointsFromNetwork,
+  loadTmlRuntime,
+} from "./data/tmlRuntime";
+import { formatGradeHud, formatRadius } from "./geometry/alignment";
+import {
   fitNetworkCamera,
   nearestSwitch,
+  setSwitch,
   toggleSwitch,
+  type SwitchPosition,
 } from "./network/trackNetwork";
 import {
   drawScene,
+  fitCameraToTracks,
   hitSwitch,
   screenToWorld,
+  trackColor,
   type Camera,
 } from "./render/trackView";
 import { createTrain, stepTrain, type TrainState } from "./sim/train";
+import { SyncClient } from "./sync/SyncClient";
+import type { SyncStatus } from "./sync/SyncClient";
 import "./style.css";
 
-const prepared = prepareTmlAlignments(csvText);
-const alignments = prepared.alignments;
-for (const n of prepared.notes) console.info(`[prepare] ${n}`);
-if (prepared.reversed.length) {
-  console.info(
-    `[prepare] reversed ${prepared.reversed.length} non-mainline alignment(s) to TML chainage sense`,
-  );
-}
+const REMOTE_TRAIN_STALE_MS = 1500;
 
-const network = buildTrackNetwork(alignments, 2);
-const sheetPointsByTrack: Record<string, ControlPoint[]> = Object.fromEntries(
-  alignments.map((a) => [a.name, a.sheetPoints]),
-);
+async function boot() {
+const runtime = await loadTmlRuntime();
+for (const n of runtime.notes) console.info(`[tml] ${n}`);
+console.info(`[tml] data mode=${runtime.mode}`);
 
-for (const id of network.trackOrder) {
-  const t = network.tracks[id];
-  const worst = t.residuals
-    .slice()
-    .sort((a, b) => b.errorM - a.errorM)[0];
-  console.info(
-    `[${id}] elements=${t.elements.length} maxResidual=${worst?.errorM.toFixed(3) ?? "—"}`,
-  );
-}
+const network = runtime.network;
+const cpFromNet = controlPointsFromNetwork(network);
+const alignments: NamedAlignment[] =
+  runtime.alignments ??
+  network.trackOrder.map((name) => {
+    const pts = cpFromNet[name] ?? [];
+    return { name, points: pts, sheetPoints: pts };
+  });
+const sheetPointsByTrack: Record<string, ControlPoint[]> =
+  runtime.alignments
+    ? Object.fromEntries(
+        runtime.alignments.map((a) => [a.name, a.sheetPoints]),
+      )
+    : cpFromNet;
+
 for (const w of network.warnings) {
   console.warn(`[warning] ${w}`);
 }
+
+const defaultSpawn =
+  network.tracks.TML_Down?.name ??
+  network.tracks.DEMO_Down?.name ??
+  network.trackOrder[0];
 
 const canvas = document.querySelector<HTMLCanvasElement>("#track")!;
 const ctx = canvas.getContext("2d")!;
@@ -58,7 +69,10 @@ const hudChainageLabel = document.querySelector("#hud-chainage")!
 const hudSpeed = document.querySelector("#hud-speed")!;
 const hudElement = document.querySelector("#hud-element")!;
 const hudRadius = document.querySelector("#hud-radius")!;
+const hudVaElement = document.querySelector("#hud-va-element")!;
+const hudGrade = document.querySelector("#hud-grade")!;
 const hudSwitch = document.querySelector("#hud-switch")!;
+const hudSync = document.querySelector<HTMLElement>("#hud-sync")!;
 const chkLabels = document.querySelector<HTMLInputElement>("#chk-labels")!;
 const chkRawCh = document.querySelector<HTMLInputElement>("#chk-raw-ch")!;
 const switchList = document.querySelector("#switch-list")!;
@@ -67,16 +81,141 @@ const cpAlign = document.querySelector<HTMLSelectElement>("#cp-align")!;
 const cpBody = document.querySelector<HTMLTableSectionElement>("#cp-body")!;
 const cpCount = document.querySelector("#cp-count")!;
 const cpMode = document.querySelector("#cp-mode")!;
+const legendList = document.querySelector("#track-legend-list")!;
+const btnClearHighlight = document.querySelector<HTMLButtonElement>(
+  "#btn-clear-highlight",
+)!;
 
-let train: TrainState = createTrain(network, "TML_Down");
+let train: TrainState = createTrain(network, defaultSpawn);
 let camera: Camera = { x: 0, y: 0, scale: 1 };
 let showLabels = true;
 let chainageMode: ChainageDisplayMode = "internal";
+let highlightedTracks = new Set<string>();
 let keys = new Set<string>();
 let dragging = false;
 let lastPointer = { x: 0, y: 0 };
 let followTrain = true;
 let suppressClick = false;
+type RemoteTrain = TrainState & { id: string; at: number };
+const remoteTrains = new Map<string, RemoteTrain>();
+let syncStatus: SyncStatus = {
+  connected: false,
+  peerCount: 0,
+  roomId: "tml",
+};
+
+const sync = new SyncClient({ role: "map2d" });
+
+function updateSyncHud(status: SyncStatus = syncStatus): void {
+  syncStatus = status;
+  const linked = status.connected && status.peerCount > 1;
+  hudSync.dataset.state = !status.connected
+    ? "offline"
+    : linked
+      ? "linked"
+      : "online";
+  hudSync.textContent = !status.connected
+    ? "offline"
+    : linked
+      ? `linked · ${status.peerCount}`
+      : `online · ${status.peerCount}`;
+}
+
+function applyPositionsSnapshot(
+  positions: Record<string, SwitchPosition>,
+): void {
+  for (const [id, pos] of Object.entries(positions)) {
+    setSwitch(network, id, pos);
+  }
+  renderSwitchPanel();
+}
+
+function throwLocal(switchId: string): SwitchPosition {
+  const pos = toggleSwitch(network, switchId);
+  sync.sendSwitchSet(switchId, pos);
+  renderSwitchPanel();
+  return pos;
+}
+
+function upsertRemoteTrain(
+  id: string,
+  pose: {
+    trackId: string;
+    chainage: number;
+    speed: number;
+    throttle?: number;
+  },
+): void {
+  remoteTrains.set(id, {
+    id,
+    trackId: pose.trackId,
+    chainage: pose.chainage,
+    speed: pose.speed,
+    throttle: pose.throttle ?? 0,
+    at: performance.now(),
+  });
+}
+
+function pruneRemoteTrains(now: number): RemoteTrain[] {
+  const live: RemoteTrain[] = [];
+  for (const [id, rt] of remoteTrains) {
+    if (now - rt.at > REMOTE_TRAIN_STALE_MS) remoteTrains.delete(id);
+    else live.push(rt);
+  }
+  return live;
+}
+
+function usingRemoteTrains(live: RemoteTrain[]): boolean {
+  return syncStatus.connected && live.length > 0;
+}
+
+/** Sticky follow target so camera/HUD don't thrash between peers. */
+let followRemoteId: string | null = null;
+
+function primaryRemote(live: RemoteTrain[]): RemoteTrain | null {
+  if (!live.length) {
+    followRemoteId = null;
+    return null;
+  }
+  if (followRemoteId) {
+    const kept = live.find((r) => r.id === followRemoteId);
+    if (kept) return kept;
+  }
+  live.sort((a, b) => a.id.localeCompare(b.id));
+  followRemoteId = live[0].id;
+  return live[0];
+}
+
+sync.setHandlers({
+  onStatus: updateSyncHud,
+  onWelcome: (msg) => {
+    applyPositionsSnapshot(msg.positions);
+    remoteTrains.clear();
+    const snapshot = msg.trains ?? {};
+    for (const [id, pose] of Object.entries(snapshot)) {
+      if (id === sync.clientId) continue;
+      upsertRemoteTrain(id, pose);
+    }
+    if (!Object.keys(snapshot).length && msg.train) {
+      const id = msg.train.from ?? "legacy";
+      upsertRemoteTrain(id, msg.train);
+    }
+    if (remoteTrains.size) followTrain = true;
+  },
+  onSwitchSet: (msg) => {
+    setSwitch(network, msg.switchId, msg.position);
+    renderSwitchPanel();
+  },
+  onTrainPose: (msg) => {
+    if (msg.from === sync.clientId) return;
+    upsertRemoteTrain(msg.from, msg);
+  },
+  onTrainLeave: (msg) => {
+    remoteTrains.delete(msg.clientId);
+  },
+});
+sync.connect();
+updateSyncHud(sync.status);
 
 function displayPointsFor(alnName: string): ControlPoint[] {
   const aln = alignments.find((a) => a.name === alnName);
@@ -103,7 +242,7 @@ function fit(): void {
 }
 
 function resetTrain(): void {
-  train = createTrain(network, "TML_Down");
+  train = createTrain(network, defaultSpawn);
   followTrain = true;
 }
 
@@ -118,10 +257,54 @@ function renderSwitchPanel(): void {
     btn.innerHTML = `<span class="sw-name">${sw.name}</span><span class="sw-pos">${pos === "reverse" ? "REVERSE" : "NORMAL"}</span>`;
     btn.title = pos === "reverse" ? sw.reverseLabel : sw.normalLabel;
     btn.addEventListener("click", () => {
-      toggleSwitch(network, sw.id);
-      renderSwitchPanel();
+      throwLocal(sw.id);
     });
     switchList.appendChild(btn);
+  }
+}
+
+function focusHighlighted(): void {
+  if (!highlightedTracks.size) return;
+  const rect = canvas.getBoundingClientRect();
+  const tracks = [...highlightedTracks]
+    .map((id) => network.tracks[id])
+    .filter(Boolean);
+  const next = fitCameraToTracks(tracks, rect.width, rect.height, 56);
+  if (!next) return;
+  camera = next;
+  followTrain = false;
+}
+
+function setHighlight(ids: Iterable<string>, focus = true): void {
+  highlightedTracks = new Set(ids);
+  renderTrackLegend();
+  if (focus && highlightedTracks.size) focusHighlighted();
+}
+
+function toggleTrackHighlight(id: string): void {
+  if (highlightedTracks.has(id)) highlightedTracks.delete(id);
+  else highlightedTracks.add(id);
+  renderTrackLegend();
+  if (highlightedTracks.size) focusHighlighted();
+}
+
+function renderTrackLegend(): void {
+  legendList.innerHTML = "";
+  btnClearHighlight.hidden = highlightedTracks.size === 0;
+
+  const rows = [...network.trackOrder].sort((a, b) => a.localeCompare(b));
+
+  for (const id of rows) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "legend-btn";
+    if (highlightedTracks.has(id)) btn.classList.add("highlighted");
+    const color = trackColor(id);
+    btn.style.setProperty("--swatch", color);
+    btn.title = `${id} — click to toggle highlight`;
+    btn.innerHTML = `<span class="legend-swatch" aria-hidden="true"></span><span class="legend-label">${shortName(id)}</span>`;
+    btn.addEventListener("click", () => toggleTrackHighlight(id));
+    legendList.appendChild(btn);
   }
 }
 
@@ -255,6 +438,7 @@ function renderControlPoints(): void {
         speed: 0,
         throttle: 0,
       };
+      setHighlight([r.align], false);
     });
     cpBody.appendChild(tr);
   }
@@ -263,12 +447,12 @@ function renderControlPoints(): void {
 function toggleNearestSwitch(): void {
   const sw = nearestSwitch(network, train.trackId, train.chainage, 120);
   if (!sw) return;
-  toggleSwitch(network, sw.id);
-  renderSwitchPanel();
+  throwLocal(sw.id);
 }
 
 document.querySelector("#btn-reset")!.addEventListener("click", resetTrain);
 document.querySelector("#btn-fit")!.addEventListener("click", fit);
+btnClearHighlight.addEventListener("click", () => setHighlight([], false));
 chkLabels.addEventListener("change", () => {
   showLabels = chkLabels.checked;
 });
@@ -300,8 +484,7 @@ canvas.addEventListener("pointerdown", (e) => {
   const sy = e.clientY - rect.top;
   const hit = hitSwitch(network, camera, rect.width, rect.height, sx, sy, 18);
   if (hit) {
-    toggleSwitch(network, hit);
-    renderSwitchPanel();
+    throwLocal(hit);
     suppressClick = true;
     return;
   }
@@ -355,11 +538,24 @@ function frame(now: number): void {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
 
-  let throttle = 0;
-  if (keys.has("KeyW") || keys.has("ArrowUp")) throttle += 1;
-  if (keys.has("KeyS") || keys.has("ArrowDown")) throttle -= 1;
-  train = { ...train, throttle };
-  train = stepTrain(train, network, dt);
+  const liveRemotes = pruneRemoteTrains(now);
+  const linkedRemotes = usingRemoteTrains(liveRemotes);
+  const focus = linkedRemotes ? primaryRemote(liveRemotes)! : null;
+
+  if (!linkedRemotes) {
+    let throttle = 0;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) throttle += 1;
+    if (keys.has("KeyS") || keys.has("ArrowDown")) throttle -= 1;
+    train = { ...train, throttle };
+    train = stepTrain(train, network, dt);
+  } else if (focus) {
+    train = {
+      trackId: focus.trackId,
+      chainage: focus.chainage,
+      speed: focus.speed,
+      throttle: focus.throttle,
+    };
+  }
 
   const track = network.tracks[train.trackId];
   if (followTrain && track) {
@@ -372,13 +568,22 @@ function frame(now: number): void {
     showLabels,
     t: now / 1000,
     chainageMode,
+    highlightedTracks,
     sheetPointsByTrack,
+    remoteTrains: liveRemotes,
+    hideLocalTrain: linkedRemotes,
   });
 
   if (track) {
     const pose = track.poseAt(train.chainage);
     const aln = alignments.find((a) => a.name === train.trackId);
-    hudTrack.textContent = shortName(train.trackId);
+    const peerTag =
+      linkedRemotes && liveRemotes.length > 1
+        ? ` · ${liveRemotes.length} trains`
+        : linkedRemotes
+          ? " · remote"
+          : "";
+    hudTrack.textContent = shortName(train.trackId) + peerTag;
     hudChainage.textContent = formatChainageAt(
       aln,
       pose.chainage,
@@ -387,6 +592,12 @@ function frame(now: number): void {
     hudSpeed.textContent = `${(train.speed * 3.6).toFixed(1)} km/h`;
     hudElement.textContent = pose.label;
     hudRadius.textContent = formatRadius(pose.radius);
+    hudVaElement.textContent = pose.vaLabel;
+    hudGrade.textContent = formatGradeHud(
+      pose.gradePercent,
+      pose.gradeFrom,
+      pose.gradeTo,
+    );
 
     const near = nearestSwitch(network, train.trackId, train.chainage, 120);
     if (near) {
@@ -404,7 +615,13 @@ resize();
 fit();
 followTrain = true;
 renderSwitchPanel();
+renderTrackLegend();
 renderWarnings();
 populateCpAlignSelect();
 renderControlPoints();
 requestAnimationFrame(frame);
+}
+
+boot().catch((err) => {
+  console.error("[tml-track-sim] boot failed", err);
+});

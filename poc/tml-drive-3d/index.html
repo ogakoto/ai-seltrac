@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TML Drive 3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+      <aside id="hud">
+        <header>
+          <p class="eyebrow">3D Drive POC</p>
+          <h1>TML Drive</h1>
+          <p class="hint">W/S throttle · Space brake · C camera · [ ] switch · Enter throw · R respawn</p>
+        </header>
+        <dl class="stats">
+          <div><dt>Track</dt><dd id="hud-track">—</dd></div>
+          <div><dt>Chainage</dt><dd id="hud-chainage">—</dd></div>
+          <div><dt>Speed</dt><dd id="hud-speed">0 km/h</dd></div>
+          <div><dt>Element</dt><dd id="hud-element">—</dd></div>
+          <div><dt>Radius</dt><dd id="hud-radius">—</dd></div>
+          <div><dt>VA element</dt><dd id="hud-va-element">—</dd></div>
+          <div><dt>Grade</dt><dd id="hud-grade">—</dd></div>
+          <div><dt>Camera</dt><dd id="hud-camera">chase</dd></div>
+          <div><dt>Next transfer</dt><dd id="hud-transfer">—</dd></div>
+          <div><dt>Switch</dt><dd id="hud-switch">—</dd></div>
+          <div><dt>Sync</dt><dd id="hud-sync" class="sync-chip" data-state="offline">offline</dd></div>
+        </dl>
+        <label class="spawn">
+          Spawn
+          <select id="spawn-track"></select>
+        </label>
+        <button type="button" id="btn-respawn">Respawn</button>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

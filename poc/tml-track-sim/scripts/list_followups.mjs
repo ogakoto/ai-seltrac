@@ -4,21 +4,18 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { parseAlignmentCsv } from "../src/data/parseAlignmentCsv.ts";
-import { normalizeNonMainlineToMainSense } from "../src/data/normalizeViaSense.ts";
+import { prepareTmlAlignments } from "../src/data/prepareTmlAlignments.ts";
 import {
   buildTrackNetwork,
-  nearestOnTrack,
   snapTipToHost,
   tangentSnapToTrack,
 } from "../src/network/trackNetwork.ts";
 import { hypot } from "../src/geometry/math.ts";
 
-const { alignments } = normalizeNonMainlineToMainSense(
-  parseAlignmentCsv(
-    readFileSync(new URL("../src/data/tml_alignment.csv", import.meta.url), "utf8"),
-  ),
+const prepared = prepareTmlAlignments(
+  readFileSync(new URL("../src/data/tml_alignment.csv", import.meta.url), "utf8"),
 );
+const alignments = prepared.alignments;
 const network = buildTrackNetwork(alignments, 2);
 
 function headingDeltaDeg(a, b) {

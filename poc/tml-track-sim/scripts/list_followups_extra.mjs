@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
-import { parseAlignmentCsv } from "../src/data/parseAlignmentCsv.ts";
-import { normalizeNonMainlineToMainSense } from "../src/data/normalizeViaSense.ts";
+import { prepareTmlAlignments } from "../src/data/prepareTmlAlignments.ts";
 import { buildAlignment } from "../src/geometry/alignment.ts";
 import {
   buildTrackNetwork,
@@ -9,10 +8,8 @@ import {
 } from "../src/network/trackNetwork.ts";
 import { hypot } from "../src/geometry/math.ts";
 
-const { alignments } = normalizeNonMainlineToMainSense(
-  parseAlignmentCsv(
-    readFileSync(new URL("../src/data/tml_alignment.csv", import.meta.url), "utf8"),
-  ),
+const { alignments } = prepareTmlAlignments(
+  readFileSync(new URL("../src/data/tml_alignment.csv", import.meta.url), "utf8"),
 );
 const net = buildTrackNetwork(alignments, 2);
 const origin = { easting: net.originEasting, northing: net.originNorthing };

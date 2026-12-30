@@ -1,4 +1,6 @@
 import type { ControlPoint, NamedAlignment } from "./types";
+import { buildAlignment } from "../geometry/alignment";
+import { nearestOnTrack } from "../network/trackNetwork";
 
 /**
  * SPHD_* = new (TML-era) alignment; PHD_* = old. Where they share a corridor,
@@ -21,6 +23,21 @@ export const SPHD_PHD_REALIGN_PAIRS: ReadonlyArray<{
 export const OMITTED_SPHD_PHD_SOURCES: ReadonlySet<string> = new Set(
   SPHD_PHD_REALIGN_PAIRS.flatMap((p) => [p.neu, p.old]),
 );
+
+/**
+ * After combine, W11/W12 share a long west throat with M2. Keep M2 as owner;
+ * trim branch starts at the first control that begins leaving M2.
+ */
+export const COMB_SHARED_THROAT_TRIMS: ReadonlyArray<{
+  host: string;
+  branch: string;
+}> = [
+  { host: "COMB_PHD_M2", branch: "COMB_PHD_W11" },
+  { host: "COMB_PHD_M2", branch: "COMB_PHD_W12" },
+];
+
+const THROAT_SEP_M = 0.75;
+const THROAT_DH_DEG = 5;
 
 function clonePoint(p: ControlPoint): ControlPoint {
   return { ...p };
@@ -77,6 +94,84 @@ export type CombineSphdPhdResult = {
   notes: string[];
 };
 
+function absDhDeg(a: number, b: number): number {
+  const d =
+    ((((a - b + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) -
+    Math.PI;
+  const deg = (Math.abs(d) * 180) / Math.PI;
+  return Math.min(deg, Math.abs(180 - deg));
+}
+
+function segmentOnHost(
+  branch: ReturnType<typeof buildAlignment>,
+  host: ReturnType<typeof buildAlignment>,
+  s0: number,
+  s1: number,
+): boolean {
+  const lo = Math.min(s0, s1);
+  const hi = Math.max(s0, s1);
+  const step = Math.max(0.5, (hi - lo) / 8);
+  for (let s = lo; s <= hi + 1e-9; s += step) {
+    const ss = Math.min(s, hi);
+    const p = branch.poseAt(ss);
+    const n = nearestOnTrack(host, p.x, p.y);
+    const hp = host.poseAt(n.s);
+    if (n.dist > THROAT_SEP_M || absDhDeg(p.heading, hp.heading) > THROAT_DH_DEG) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Drop branch geom/sheet points before the first control that starts leaving
+ * the host corridor (shared throat stays on the host only).
+ */
+export function trimBranchStartOffHost(
+  branch: NamedAlignment,
+  host: NamedAlignment,
+  origin: { easting: number; northing: number },
+): { alignment: NamedAlignment; note: string | null } {
+  if (branch.points.length < 3 || host.points.length < 2) {
+    return { alignment: branch, note: null };
+  }
+  const bModel = buildAlignment(branch.name, branch.points, 1, origin);
+  const hModel = buildAlignment(host.name, host.points, 1, origin);
+  const ctrls = bModel.controlLocal;
+  if (ctrls.length < 2) return { alignment: branch, note: null };
+
+  let cutS: number | null = null;
+  for (let i = 0; i < ctrls.length - 1; i++) {
+    const a = ctrls[i];
+    const b = ctrls[i + 1];
+    if (segmentOnHost(bModel, hModel, a.chainage, b.chainage)) continue;
+    // First segment that leaves host — keep from this segment's start control.
+    cutS = a.chainage;
+    break;
+  }
+  if (cutS == null || cutS <= ctrls[0].chainage + 0.05) {
+    return { alignment: branch, note: null };
+  }
+
+  const points = branch.points.filter((p) => p.chainage >= cutS! - 0.05);
+  const sheetPoints = branch.sheetPoints.filter(
+    (p) => p.chainage >= cutS! - 0.05,
+  );
+  if (points.length < 2) return { alignment: branch, note: null };
+
+  const trimmed: NamedAlignment = {
+    name: branch.name,
+    points: points.map(clonePoint),
+    sheetPoints: sheetPoints.map(clonePoint),
+  };
+  const dropped = branch.points.length - trimmed.points.length;
+  const note =
+    `${branch.name}: trim shared start on ${host.name} ` +
+    `(drop ${dropped} pts before ${ctrls.find((c) => Math.abs(c.chainage - cutS!) < 0.05)?.type ?? "ctrl"}@${cutS.toFixed(2)}; ` +
+    `throat stays on ${host.name})`;
+  return { alignment: trimmed, note };
+}
+
 /**
  * Drop SPHD/PHD source pairs and insert combined tracks (SPHD preferred).
  * Call after sense-normalize so radii/hands are already settled.
@@ -111,7 +206,37 @@ export function combineSphdPhdRealigned(
   const omit = new Set(omitted);
   const kept = sources.filter((a) => !omit.has(a.name));
   // Insert combined after other PHD/SPHD for stable ordering
-  const alignments = [...kept, ...combined];
+  let alignments = [...kept, ...combined];
 
-  return { alignments, combined, omitted, notes };
+  // Shared west throat: keep COMB_PHD_M2, trim W11/W12 starts.
+  const main = sources.find((a) => a.name === "TML_Down") ?? kept[0];
+  if (main?.points[0]?.easting != null && main.points[0].northing != null) {
+    const origin = {
+      easting: main.points[0].easting,
+      northing: main.points[0].northing,
+    };
+    const map = new Map(alignments.map((a) => [a.name, a]));
+    for (const t of COMB_SHARED_THROAT_TRIMS) {
+      const host = map.get(t.host);
+      const branch = map.get(t.branch);
+      if (!host || !branch) {
+        notes.push(`skip throat trim ${t.branch}: missing host/branch`);
+        continue;
+      }
+      const { alignment, note } = trimBranchStartOffHost(branch, host, origin);
+      if (note) {
+        map.set(t.branch, alignment);
+        notes.push(note);
+      }
+    }
+    alignments = [...map.values()];
+  }
+
+  const combinedNames = new Set(SPHD_PHD_REALIGN_PAIRS.map((p) => p.combined));
+  return {
+    alignments,
+    combined: alignments.filter((a) => combinedNames.has(a.name)),
+    omitted,
+    notes,
+  };
 }

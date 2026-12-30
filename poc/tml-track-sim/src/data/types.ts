@@ -8,6 +8,7 @@ export type PointType =
   | "ST"
   | "PC"
   | "PT"
+  | "PI"
   | "SS"
   | "CC"
   | "EQNBK"

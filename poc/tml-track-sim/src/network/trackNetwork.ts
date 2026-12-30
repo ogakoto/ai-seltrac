@@ -109,6 +109,24 @@ function headingDeltaDeg(a: number, b: number): number {
   return (Math.abs(d) * 180) / Math.PI;
 }
 
+/** World travel heading for chainage direction `dir` on a pose tangent. */
+function travelHeading(poseHeading: number, dir: 1 | -1): number {
+  return dir > 0 ? poseHeading : poseHeading + Math.PI;
+}
+
+/**
+ * Pick chainage dir on `toPoseHeading` whose travel matches `fromTravelHeading`.
+ * Keeps transfer hops from flipping world travel sense at tip joins.
+ */
+function matchingDir(
+  fromTravelHeading: number,
+  toPoseHeading: number,
+): 1 | -1 {
+  const dPlus = headingDeltaDeg(fromTravelHeading, toPoseHeading);
+  const dMinus = headingDeltaDeg(fromTravelHeading, toPoseHeading + Math.PI);
+  return dPlus <= dMinus ? 1 : -1;
+}
+
 function nearestOnHostLocal(
   host: AlignmentModel,
   x: number,
@@ -497,26 +515,41 @@ function addCrossover(
     });
   }
 
+  const fromTrack = net.tracks[opts.fromTrack];
+  const toTrack = net.tracks[opts.toTrack];
+  const viaStart = via.poseAt(via.sMin);
+  const viaEnd = via.poseAt(via.sMax);
+  const fromPose = fromTrack.poseAt(fromJoin.s);
+  const toPose = toTrack.poseAt(toJoin.s);
+
+  // Facing enter only — trailing past reverse points must stay on the through road.
+  const enterAToDir: 1 | -1 = 1;
+  const facingFromDir = matchingDir(
+    travelHeading(viaStart.heading, enterAToDir),
+    fromPose.heading,
+  );
+  const exitAToDir = matchingDir(
+    travelHeading(viaEnd.heading, 1),
+    toPose.heading,
+  );
+  const enterBToDir: 1 | -1 = -1;
+  const facingToDir = matchingDir(
+    travelHeading(viaEnd.heading, enterBToDir),
+    toPose.heading,
+  );
+  const exitBToDir = matchingDir(
+    travelHeading(viaStart.heading, -1),
+    fromPose.heading,
+  );
+
   net.transfers.push({
-    id: `${opts.id}_enter_fwd`,
+    id: `${opts.id}_enter`,
     fromTrack: opts.fromTrack,
     fromS: fromJoin.s,
-    fromDir: 1,
+    fromDir: facingFromDir,
     toTrack: opts.viaId,
     toS: via.sMin,
-    toDir: 1,
-    switchId: swA,
-    when: "reverse",
-    label: `${opts.name} enter`,
-  });
-  net.transfers.push({
-    id: `${opts.id}_enter_rev`,
-    fromTrack: opts.fromTrack,
-    fromS: fromJoin.s,
-    fromDir: -1,
-    toTrack: opts.viaId,
-    toS: via.sMin,
-    toDir: 1,
+    toDir: enterAToDir,
     switchId: swA,
     when: "reverse",
     label: `${opts.name} enter`,
@@ -528,7 +561,7 @@ function addCrossover(
     fromDir: 1,
     toTrack: opts.toTrack,
     toS: toJoin.s,
-    toDir: 1,
+    toDir: exitAToDir,
     unconditional: true,
     label: `${opts.name} exit`,
   });
@@ -536,10 +569,10 @@ function addCrossover(
     id: `${opts.id}_enter_b`,
     fromTrack: opts.toTrack,
     fromS: toJoin.s,
-    fromDir: 1,
+    fromDir: facingToDir,
     toTrack: opts.viaId,
     toS: via.sMax,
-    toDir: -1,
+    toDir: enterBToDir,
     switchId: opts.bothEnds ? swB : swA,
     when: "reverse",
     label: `${opts.name} enter B`,
@@ -551,7 +584,7 @@ function addCrossover(
     fromDir: -1,
     toTrack: opts.fromTrack,
     toS: fromJoin.s,
-    toDir: -1,
+    toDir: exitBToDir,
     unconditional: true,
     label: `${opts.name} exit B`,
   });
@@ -606,6 +639,19 @@ function addTipJoin(
     reverseLabel: `Enter ${shortTrack(opts.viaId)}`,
   });
 
+  const host = net.tracks[opts.hostId];
+  const tipPose = via.poseAt(viaS);
+  const hostPose = host.poseAt(opts.join.s);
+  const exitToDir = matchingDir(
+    travelHeading(tipPose.heading, viaDirOut),
+    hostPose.heading,
+  );
+  // Facing host approach only — trailing (converging) must not divert onto the via.
+  const facingHostDir = matchingDir(
+    travelHeading(tipPose.heading, viaDirIn),
+    hostPose.heading,
+  );
+
   // Leave via → host (unconditional at tip)
   net.transfers.push({
     id: `${opts.id}_exit`,
@@ -614,28 +660,16 @@ function addTipJoin(
     fromDir: viaDirOut,
     toTrack: opts.hostId,
     toS: opts.join.s,
-    toDir: 1,
+    toDir: exitToDir,
     unconditional: true,
     label: `${opts.name} exit`,
   });
-  // Enter via from host when reverse
+  // Enter via from host when reverse (facing points only)
   net.transfers.push({
-    id: `${opts.id}_enter_fwd`,
+    id: `${opts.id}_enter`,
     fromTrack: opts.hostId,
     fromS: opts.join.s,
-    fromDir: 1,
-    toTrack: opts.viaId,
-    toS: viaS,
-    toDir: viaDirIn,
-    switchId: opts.id,
-    when: "reverse",
-    label: `${opts.name} enter`,
-  });
-  net.transfers.push({
-    id: `${opts.id}_enter_rev`,
-    fromTrack: opts.hostId,
-    fromS: opts.join.s,
-    fromDir: -1,
+    fromDir: facingHostDir,
     toTrack: opts.viaId,
     toS: viaS,
     toDir: viaDirIn,
@@ -989,7 +1023,8 @@ export function buildTrackNetwork(
     }
   }
 
-  // Drop display-only vias that never joined and sit far from mains
+  // Drop display-only vias that never joined and sit far from every kept track
+  // (mains or other vias — keeps parallel yard roads like SPHD_PWS01 next to PWS02).
   for (const via of vias) {
     if (!tracks[via.name]) continue;
     const used = bag.transfers.some(
@@ -999,14 +1034,17 @@ export function buildTrackNetwork(
     const model = tracks[via.name];
     const a = model.poseAt(model.sMin);
     const b = model.poseAt(model.sMax);
-    const nearMain =
-      Math.min(
-        nearestOnTrack(tracks.TML_Up, a.x, a.y).dist,
-        nearestOnTrack(tracks.TML_Down, a.x, a.y).dist,
-        nearestOnTrack(tracks.TML_Up, b.x, b.y).dist,
-        nearestOnTrack(tracks.TML_Down, b.x, b.y).dist,
-      ) <= 5;
-    if (!nearMain) {
+    let nearAny = Infinity;
+    for (const otherId of trackOrder) {
+      if (otherId === via.name || !tracks[otherId]) continue;
+      const o = tracks[otherId];
+      nearAny = Math.min(
+        nearAny,
+        nearestOnTrack(o, a.x, a.y).dist,
+        nearestOnTrack(o, b.x, b.y).dist,
+      );
+    }
+    if (nearAny > 5) {
       delete tracks[via.name];
       const ix = trackOrder.indexOf(via.name);
       if (ix >= 0) trackOrder.splice(ix, 1);
@@ -1040,14 +1078,22 @@ export function isTransferActive(
   return network.positions[transfer.switchId] === transfer.when;
 }
 
+export function setSwitch(
+  network: TrackNetwork,
+  switchId: string,
+  position: SwitchPosition,
+): SwitchPosition {
+  network.positions[switchId] = position;
+  return position;
+}
+
 export function toggleSwitch(
   network: TrackNetwork,
   switchId: string,
 ): SwitchPosition {
   const cur = network.positions[switchId] ?? "normal";
   const next: SwitchPosition = cur === "normal" ? "reverse" : "normal";
-  network.positions[switchId] = next;
-  return next;
+  return setSwitch(network, switchId, next);
 }
 
 export function nearestSwitch(

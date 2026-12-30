@@ -369,6 +369,9 @@ ASALocalRun/
 # Local History for Visual Studio
 .localhistory/
 
+# POC prebuilt proprietary network caches (do not publish)
+poc/**/.local/
+
 # Visual Studio History (VSHistory) files
 .vshistory/
 
