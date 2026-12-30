@@ -483,10 +483,3 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
-
-# Proprietary alignment CSVs / ANALYSIS may be committed to *private* git.
-# Do not ship them in public packages or publish builds (see POC READMEs /
-# .cursor/rules/proprietary-alignment.mdc). Ignore only generated local dumps:
-poc/**/scripts/tml_join_report.json
-poc/**/scripts/control_points.*
-poc/**/scripts/test_alignment_full.csv

@@ -1,0 +1,4100 @@
+{
+  "csvPath": "C:\\Users\\Timo\\OneDrive\\test_alignment.csv",
+  "origin": {
+    "easting": 832151.4500419525,
+    "northing": 826052.272608155
+  },
+  "residuals": [
+    {
+      "name": "TML_Up",
+      "nPts": 446,
+      "elements": 445,
+      "sMin": 81177.12398,
+      "sMax": 140195.3235,
+      "maxResidual": 130.98825967161298,
+      "worstAt": 87029.60416
+    },
+    {
+      "name": "TML_Down",
+      "nPts": 486,
+      "elements": 485,
+      "sMin": 81171.81018,
+      "sMax": 140224.8749,
+      "maxResidual": 43.75692499346716,
+      "worstAt": 87008.46134
+    },
+    {
+      "name": "KSR_XOVER_MX19A",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 200.47508,
+      "maxResidual": 9.182808303050217,
+      "worstAt": 94.95681
+    },
+    {
+      "name": "PHD_P3",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 2121.3256,
+      "sMax": 2485.3959,
+      "maxResidual": 2.8598754444630594,
+      "worstAt": 2485.3959
+    },
+    {
+      "name": "TMC_TT_XOVER_2",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 116.8986575,
+      "maxResidual": 2.552682630357137,
+      "worstAt": 50.029863
+    },
+    {
+      "name": "TAW_XOVER_MX1B",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 102.2528,
+      "maxResidual": 2.497254111064198,
+      "worstAt": 102.2528
+    },
+    {
+      "name": "TAW_XOVER_MX1A",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 102.2545,
+      "maxResidual": 2.497052027187643,
+      "worstAt": 102.2545
+    },
+    {
+      "name": "KSR_XOVER_MX18A",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 0,
+      "sMax": 193.9559,
+      "maxResidual": 1.9896479760110246,
+      "worstAt": 44.1665
+    },
+    {
+      "name": "ETS_XOVER_A",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 0,
+      "sMax": 140.9070185,
+      "maxResidual": 1.9507139584259385,
+      "worstAt": 59.262774
+    },
+    {
+      "name": "ETS_XOVER_B",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 135.2272158,
+      "maxResidual": 1.9506328681697807,
+      "worstAt": 59.2615704
+    },
+    {
+      "name": "TMC_Stabling_Track_3_TMC119",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30981.74997,
+      "sMax": 31004.72403,
+      "maxResidual": 1.4323038134670203,
+      "worstAt": 31004.72403
+    },
+    {
+      "name": "New_TMC_Stabling_Track_3",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 30981.74997,
+      "sMax": 31249.99955,
+      "maxResidual": 1.4323038134670203,
+      "worstAt": 31004.72403
+    },
+    {
+      "name": "TMC_Stabling_Track_5_TMC110",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30892.90797,
+      "sMax": 30915.88203,
+      "maxResidual": 1.4323038134423194,
+      "worstAt": 30915.88203
+    },
+    {
+      "name": "New_TMC_Stabling_Track_5",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 30892.90797,
+      "sMax": 31249.99954,
+      "maxResidual": 1.4323038134423194,
+      "worstAt": 30915.88203
+    },
+    {
+      "name": "TMC_Stabling_Track_6_TMC118",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30982.43931,
+      "sMax": 31005.41269,
+      "maxResidual": 1.4322191361384933,
+      "worstAt": 31005.41269
+    },
+    {
+      "name": "New_TMC_Stabling_Track_6",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 30982.43931,
+      "sMax": 31249.9997,
+      "maxResidual": 1.4322191361384933,
+      "worstAt": 31005.41269
+    },
+    {
+      "name": "TMC_Shunt_Neck_Track_TMC109",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30880.19033,
+      "sMax": 30903.16367,
+      "maxResidual": 1.4322141552548366,
+      "worstAt": 30903.16367
+    },
+    {
+      "name": "New_TMC_Shunt_Neck_Track",
+      "nPts": 11,
+      "elements": 10,
+      "sMin": 30880.19033,
+      "sMax": 31250.00008,
+      "maxResidual": 1.4322141552548366,
+      "worstAt": 30903.16367
+    },
+    {
+      "name": "TMC_Stabling_Track_8_TMC104",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30811.20437,
+      "sMax": 30834.17763,
+      "maxResidual": 1.4322041941189145,
+      "worstAt": 30834.17763
+    },
+    {
+      "name": "New_TMC_Stabling_Track_8",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 30811.20437,
+      "sMax": 31250.00048,
+      "maxResidual": 1.4322041941189145,
+      "worstAt": 30834.17763
+    },
+    {
+      "name": "TMC_XOVER_1_TMC108",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30852.86436,
+      "sMax": 30875.83762,
+      "maxResidual": 1.4322041937540115,
+      "worstAt": 30875.83762
+    },
+    {
+      "name": "TMC_Stabling_Track_7_TMC115",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30948.07546,
+      "sMax": 30971.04854,
+      "maxResidual": 1.4321817807819395,
+      "worstAt": 30971.04854
+    },
+    {
+      "name": "New_TMC_Stabling_Track_7",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 30948.07546,
+      "sMax": 31249.99952,
+      "maxResidual": 1.4321817807819395,
+      "worstAt": 30971.04854
+    },
+    {
+      "name": "TMC_Permanent_Way_Siding_2_TMC102",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30705.2636,
+      "sMax": 30728.23628,
+      "maxResidual": 1.4321319716311642,
+      "worstAt": 30728.23628
+    },
+    {
+      "name": "New_TMC_Permanent_Way_Siding_2",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 30705.2636,
+      "sMax": 30956.89238,
+      "maxResidual": 1.4321319716311642,
+      "worstAt": 30728.23628
+    },
+    {
+      "name": "TMC_Stabling_Track_9_TMC111",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30920.45666,
+      "sMax": 30943.42934,
+      "maxResidual": 1.4321319715656102,
+      "worstAt": 30943.42934
+    },
+    {
+      "name": "New_TMC_Stabling_Track_9",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 30920.45666,
+      "sMax": 31250.00032,
+      "maxResidual": 1.4321319715656102,
+      "worstAt": 30943.42934
+    },
+    {
+      "name": "TMC_Running_Maintenance_Track_2_TMC120",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30949.7173,
+      "sMax": 30972.68997,
+      "maxResidual": 1.4321307261861986,
+      "worstAt": 30972.68997
+    },
+    {
+      "name": "TMC_Stabling_Track_1_TMC112",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30919.43972,
+      "sMax": 30942.41228,
+      "maxResidual": 1.4321170291220753,
+      "worstAt": 30942.41228
+    },
+    {
+      "name": "New_TMC_Stabling_Track_1",
+      "nPts": 9,
+      "elements": 8,
+      "sMin": 30919.43972,
+      "sMax": 31250.00044,
+      "maxResidual": 1.4321170291220753,
+      "worstAt": 30942.41228
+    },
+    {
+      "name": "TMC_Stabling_Track_4_TMC116",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30950.00473,
+      "sMax": 30972.97727,
+      "maxResidual": 1.4321145392612382,
+      "worstAt": 30972.97727
+    },
+    {
+      "name": "New_TMC_Stabling_Track_4",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 30950.00473,
+      "sMax": 31250.00051,
+      "maxResidual": 1.4321145392612382,
+      "worstAt": 30972.97727
+    },
+    {
+      "name": "TMC_XOVER_1_TMC103",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30764.58501,
+      "sMax": 30787.55699,
+      "maxResidual": 1.432044809152974,
+      "worstAt": 30787.55699
+    },
+    {
+      "name": "New_TMC_XOVER_1",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30764.58501,
+      "sMax": 30875.83762,
+      "maxResidual": 1.432044809152974,
+      "worstAt": 30787.55699
+    },
+    {
+      "name": "TMC_Running_Maintenance_Track_1_TMC121",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30978.27846,
+      "sMax": 31001.25043,
+      "maxResidual": 1.4320435641634028,
+      "worstAt": 31001.25043
+    },
+    {
+      "name": "TMC_Heavy_Lifting_Track_1_TMC117",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30958.83176,
+      "sMax": 30981.80373,
+      "maxResidual": 1.4320435641615814,
+      "worstAt": 30981.80373
+    },
+    {
+      "name": "TMC_XOVER_2_TMC107",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30.81798911,
+      "sMax": 53.78995569,
+      "maxResidual": 1.4320431397422697,
+      "worstAt": 53.78995569
+    },
+    {
+      "name": "TMC_Shunt_Neck_Track_TMC122",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 31008.38846,
+      "sMax": 31031.36042,
+      "maxResidual": 1.4320423191186769,
+      "worstAt": 31031.36042
+    },
+    {
+      "name": "TMC_Permanent_Way_Siding_1_TMC113",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30908.48597,
+      "sMax": 30931.45793,
+      "maxResidual": 1.4320423190401603,
+      "worstAt": 30931.45793
+    },
+    {
+      "name": "TMC_Stabling_Track_10_TMC114",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30955.62402,
+      "sMax": 30978.59598,
+      "maxResidual": 1.4320423187615392,
+      "worstAt": 30978.59598
+    },
+    {
+      "name": "New_TMC_Stabling_Track_10",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 30955.62402,
+      "sMax": 31249.9996,
+      "maxResidual": 1.4320423187615392,
+      "worstAt": 30978.59598
+    },
+    {
+      "name": "TMC_Stabling_Track_1_TMC123",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 31012.09564,
+      "sMax": 31035.06679,
+      "maxResidual": 1.431941463260067,
+      "worstAt": 31035.06679
+    },
+    {
+      "name": "PHD_E3B",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1652.5288,
+      "sMax": 1910.909,
+      "maxResidual": 1.4308076853730924,
+      "worstAt": 1676.6561
+    },
+    {
+      "name": "PHD_W3",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 1075.6725,
+      "sMax": 1961.4235,
+      "maxResidual": 1.4306381915224509,
+      "worstAt": 1099.7984
+    },
+    {
+      "name": "PHD_W4",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1109.2177,
+      "sMax": 2034.9909,
+      "maxResidual": 1.4306049555808251,
+      "worstAt": 1133.3433
+    },
+    {
+      "name": "PHD_EW1",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1027.2886,
+      "sMax": 1145.9203,
+      "maxResidual": 1.430604460447867,
+      "worstAt": 1051.4142
+    },
+    {
+      "name": "PHD_W11",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1153.1468,
+      "sMax": 1978.1093,
+      "maxResidual": 1.4306032007646776,
+      "worstAt": 1177.2724
+    },
+    {
+      "name": "PHD_P1",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 2158.7358,
+      "sMax": 2536.5437,
+      "maxResidual": 1.4305914436024583,
+      "worstAt": 2182.8613
+    },
+    {
+      "name": "AUS_POCKET_TRACK_C2",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 0,
+      "sMax": 91.4403,
+      "maxResidual": 1.4305899902534305,
+      "worstAt": 24.1254
+    },
+    {
+      "name": "PHD_W8",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": 1040.5427,
+      "sMax": 2126.9802,
+      "maxResidual": 1.4305895499717038,
+      "worstAt": 1064.6682
+    },
+    {
+      "name": "AUS_POCKET_TRACK_C3",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 76.4602,
+      "maxResidual": 1.4305893778224867,
+      "worstAt": 24.1254
+    },
+    {
+      "name": "HEO_XOVER_MX3",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 64.6362,
+      "maxResidual": 1.4305801525768074,
+      "worstAt": 24.1254
+    },
+    {
+      "name": "PHD_W6",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1077.4582,
+      "sMax": 2002.0022,
+      "maxResidual": 1.4305800673268072,
+      "worstAt": 1101.5836
+    },
+    {
+      "name": "PHD_W9",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1132.7968,
+      "sMax": 1968.0319,
+      "maxResidual": 1.4305800673250855,
+      "worstAt": 1156.9222
+    },
+    {
+      "name": "TMC_TT_XOVER_1",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 60.4133922,
+      "maxResidual": 1.430579944933307,
+      "worstAt": 24.1254
+    },
+    {
+      "name": "PHD_P2",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 2116.8051,
+      "sMax": 2445.5306,
+      "maxResidual": 1.4305796486741034,
+      "worstAt": 2140.9305
+    },
+    {
+      "name": "PHD_W10",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1091.108,
+      "sMax": 2013.7267,
+      "maxResidual": 1.4305780641806873,
+      "worstAt": 1115.2334
+    },
+    {
+      "name": "CIO_POCKET_TRACK_XOVER_B",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 0,
+      "sMax": 74.6363627,
+      "maxResidual": 1.4305771329081582,
+      "worstAt": 24.1253805
+    },
+    {
+      "name": "AUS_POCKET_TRACK_C1",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 0,
+      "sMax": 89.6485,
+      "maxResidual": 1.4305760330200705,
+      "worstAt": 24.1254
+    },
+    {
+      "name": "PHD_W7",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1112.4433,
+      "sMax": 1968.05,
+      "maxResidual": 1.430571181402665,
+      "worstAt": 1136.5686
+    },
+    {
+      "name": "PHD_M2",
+      "nPts": 13,
+      "elements": 12,
+      "sMin": 974.8222,
+      "sMax": 2203.571,
+      "maxResidual": 1.4305665785419217,
+      "worstAt": 998.9475
+    },
+    {
+      "name": "AUS_POCKET_TRACK_C4",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 76.4602,
+      "maxResidual": 1.430566448366867,
+      "worstAt": 24.1254
+    },
+    {
+      "name": "PHD_E3A",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1337.5382,
+      "sMax": 1602.1519,
+      "maxResidual": 1.4305183412891431,
+      "worstAt": 1361.6631
+    },
+    {
+      "name": "PHD_W1",
+      "nPts": 24,
+      "elements": 23,
+      "sMin": 98.1657,
+      "sMax": 2824.4103,
+      "maxResidual": 1.3782380962119636,
+      "worstAt": 2631.8185
+    },
+    {
+      "name": "TMC_XOVER_2_TMC105",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": -11.21534752,
+      "sMax": 11.21534752,
+      "maxResidual": 1.3654364274199382,
+      "worstAt": 11.21534752
+    },
+    {
+      "name": "New_TMC_XOVER_2",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": -11.21534752,
+      "sMax": 53.78995569,
+      "maxResidual": 1.3654364274199382,
+      "worstAt": 11.21534752
+    },
+    {
+      "name": "WKS_XOVER_MX4A",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 102.2545,
+      "maxResidual": 1.2487198007863838,
+      "worstAt": 34.9867
+    },
+    {
+      "name": "TMC_TT_XOVER_3",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 0,
+      "sMax": 139.2236225,
+      "maxResidual": 1.2487186865991915,
+      "worstAt": 34.9866956
+    },
+    {
+      "name": "TMC_TT_XOVER_4B",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 102.2545333,
+      "maxResidual": 1.24871834310837,
+      "worstAt": 34.9866957
+    },
+    {
+      "name": "TMC_TT_XOVER_4A",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 0,
+      "sMax": 105.3447299,
+      "maxResidual": 1.2487177556039109,
+      "worstAt": 34.9866956
+    },
+    {
+      "name": "KSR_XOVER_MX19B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 0,
+      "sMax": 239.66053,
+      "maxResidual": 1.2486922102518356,
+      "worstAt": 34.98633
+    },
+    {
+      "name": "PHD_POCKET_TRACK_MX17H",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 105.056,
+      "maxResidual": 1.2486319384788787,
+      "worstAt": 34.9855
+    },
+    {
+      "name": "PHD_POCKET_TRACK_MX17F",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 116.27656,
+      "maxResidual": 1.2486288093245554,
+      "worstAt": 34.98543
+    },
+    {
+      "name": "PHD_POCKET_TRACK_MX17B",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 105.0498,
+      "maxResidual": 1.2486254967698003,
+      "worstAt": 34.9854
+    },
+    {
+      "name": "WKS_XOVER_MX4B",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 102.2558,
+      "maxResidual": 1.2486190038773026,
+      "worstAt": 34.9853
+    },
+    {
+      "name": "HIK_XOVER_A_X",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 98.050506,
+      "maxResidual": 1.2486166756469597,
+      "worstAt": 34.9852703
+    },
+    {
+      "name": "HIK_XOVER_B_X",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 98.050506,
+      "maxResidual": 1.248616519282163,
+      "worstAt": 34.9852703
+    },
+    {
+      "name": "PHD_W5",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": 914.1631,
+      "sMax": 2002.5553,
+      "maxResidual": 1.2486027684583425,
+      "worstAt": 949.1482
+    },
+    {
+      "name": "PHD_POCKET_TRACK",
+      "nPts": 12,
+      "elements": 11,
+      "sMin": 21717.1273,
+      "sMax": 23389.675,
+      "maxResidual": 1.2485978180491062,
+      "worstAt": 21752.1123
+    },
+    {
+      "name": "PHD_XOVER_MX17D",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 107.8635,
+      "maxResidual": 1.2485978180491062,
+      "worstAt": 34.985
+    },
+    {
+      "name": "PHD_XOVER_MX17I",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 107.8636,
+      "maxResidual": 1.2485974158727093,
+      "worstAt": 34.985
+    },
+    {
+      "name": "PHD_SZ",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 2719.3362,
+      "sMax": 2931.9335,
+      "maxResidual": 1.2485963244757743,
+      "worstAt": 2754.3212
+    },
+    {
+      "name": "PHD_W2",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": 1893.8657,
+      "sMax": 2681.829,
+      "maxResidual": 1.2485962152194194,
+      "worstAt": 1928.8507
+    },
+    {
+      "name": "PHD_POCKET_TRACK_MX17G",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 116.2751,
+      "maxResidual": 1.2485907267972214,
+      "worstAt": 34.9849
+    },
+    {
+      "name": "PHD_POCKET_TRACK_MX17E",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 105.0605,
+      "maxResidual": 1.248569162509809,
+      "worstAt": 34.9846
+    },
+    {
+      "name": "PHD_POCKET_TRACK_MX17C",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 116.2775,
+      "maxResidual": 1.2485266369705366,
+      "worstAt": 34.98401
+    },
+    {
+      "name": "PHD_E1_E3",
+      "nPts": 20,
+      "elements": 19,
+      "sMin": 741.6346,
+      "sMax": 2355.5614,
+      "maxResidual": 1.1244291271886173,
+      "worstAt": 786.6261
+    },
+    {
+      "name": "TMC_Shunt_Neck_Track",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 30891.677,
+      "sMax": 31250.00008,
+      "maxResidual": 0.5029542569080271,
+      "worstAt": 31039.81951
+    },
+    {
+      "name": "SPHD_M02",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 974.822,
+      "sMax": 1775.9379999999999,
+      "maxResidual": 0.19915438073738434,
+      "worstAt": 1212.656
+    },
+    {
+      "name": "TMC_Stabling_Track_1",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30930.926,
+      "sMax": 31250.00044,
+      "maxResidual": 0.12520345929883178,
+      "worstAt": 31250.00044
+    },
+    {
+      "name": "New_TMC_Permanent_Way_Siding_1",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 30659.76765,
+      "sMax": 30931.45793,
+      "maxResidual": 0.04473667230192672,
+      "worstAt": 30931.45793
+    },
+    {
+      "name": "New_TMC_Heavy_Lifting_Track_1",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 30768.234,
+      "sMax": 30981.80373,
+      "maxResidual": 0.04473503262933284,
+      "worstAt": 30981.80373
+    },
+    {
+      "name": "New_TMC_Running_Maintenance_Track_2",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 30704.76,
+      "sMax": 30972.68997,
+      "maxResidual": 0.044729391663704196,
+      "worstAt": 30972.68997
+    },
+    {
+      "name": "New_TMC_Running_Maintenance_Track_1",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 30704.76,
+      "sMax": 31001.25043,
+      "maxResidual": 0.044681798868564146,
+      "worstAt": 31001.25043
+    },
+    {
+      "name": "TMC_Permanent_Way_Siding_1",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 30659.76765,
+      "sMax": 30919.97195,
+      "maxResidual": 0.026969843729465825,
+      "worstAt": 30663.43967
+    },
+    {
+      "name": "TUM_XOVER_TX32A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -0.931841027,
+      "sMax": 190.9219604,
+      "maxResidual": 0.006972938391712944,
+      "worstAt": 50.18908
+    },
+    {
+      "name": "TWW_LOOP_TRACK",
+      "nPts": 14,
+      "elements": 13,
+      "sMin": -27.38374779,
+      "sMax": 700.91654,
+      "maxResidual": 0.0024379180235617006,
+      "worstAt": 120.594
+    },
+    {
+      "name": "TMC_Stabling_Track_2",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 30608.04201,
+      "sMax": 31249.99987,
+      "maxResidual": 0.0023052835782117645,
+      "worstAt": 30656.42558
+    },
+    {
+      "name": "New_TMC_Stabling_Track_2",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 30608.04201,
+      "sMax": 31249.99987,
+      "maxResidual": 0.0023052835782117645,
+      "worstAt": 30656.42558
+    },
+    {
+      "name": "PHD_M1",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1599.7862,
+      "sMax": 1992.6114,
+      "maxResidual": 0.0023006961810532207,
+      "worstAt": 1855.0193
+    },
+    {
+      "name": "AUS_POCKET_TRACK",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 417.3774,
+      "maxResidual": 0.001203288626793562,
+      "worstAt": 193.1369
+    },
+    {
+      "name": "SIH_XOVER_TX31A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -3.577290368,
+      "sMax": 239.0728827,
+      "maxResidual": 0.0010447843930935512,
+      "worstAt": 34.98627
+    },
+    {
+      "name": "HHS_Emg_Launching_Track",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 0,
+      "sMax": 139.862,
+      "maxResidual": 0.0010044138533838124,
+      "worstAt": 139.862
+    },
+    {
+      "name": "HHS_Stabling_Siding_6",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 0,
+      "sMax": 482.868,
+      "maxResidual": 0.0009613599943711651,
+      "worstAt": 214.902
+    },
+    {
+      "name": "HHS_Launching_Track",
+      "nPts": 27,
+      "elements": 26,
+      "sMin": 0.042,
+      "sMax": 987.963,
+      "maxResidual": 0.0009487621068003665,
+      "worstAt": 987.963
+    },
+    {
+      "name": "HHS_Retreival_Track",
+      "nPts": 12,
+      "elements": 11,
+      "sMin": 644.062,
+      "sMax": 981.163,
+      "maxResidual": 0.000895339642048659,
+      "worstAt": 673.095
+    },
+    {
+      "name": "TUM_XOVER_TX32B",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": -12.7554,
+      "sMax": 573.5394511,
+      "maxResidual": 0.0008825630306170207,
+      "worstAt": 0
+    },
+    {
+      "name": "TMC_TT1",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 92073.654,
+      "sMax": 92733.453,
+      "maxResidual": 0.0008603747489094625,
+      "worstAt": 92628.755
+    },
+    {
+      "name": "PHD_E5T",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 1166.992,
+      "sMax": 1305.185223,
+      "maxResidual": 0.0008581335196434017,
+      "worstAt": 1192.939604
+    },
+    {
+      "name": "SPHD_E11",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1221.773,
+      "sMax": 2145.69,
+      "maxResidual": 0.0008364728167372593,
+      "worstAt": 1295.447
+    },
+    {
+      "name": "HHS_Inspection_Track",
+      "nPts": 9,
+      "elements": 8,
+      "sMin": 0,
+      "sMax": 462.803,
+      "maxResidual": 0.0008091447858023963,
+      "worstAt": 108.889
+    },
+    {
+      "name": "SIH_XOVER_TX31B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -1.576579444,
+      "sMax": 333.1244848,
+      "maxResidual": 0.0007847798717088818,
+      "worstAt": 34.98411
+    },
+    {
+      "name": "SPHD_E05",
+      "nPts": 28,
+      "elements": 27,
+      "sMin": 741.635,
+      "sMax": 2994.8900000000003,
+      "maxResidual": 0.0007817741530934921,
+      "worstAt": 2959.9040000000005
+    },
+    {
+      "name": "HHS_Stabling_Siding_9",
+      "nPts": 9,
+      "elements": 8,
+      "sMin": 0,
+      "sMax": 438.284,
+      "maxResidual": 0.0007638975199904916,
+      "worstAt": 141.341
+    },
+    {
+      "name": "SPHD_W12",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 976.768,
+      "sMax": 1250,
+      "maxResidual": 0.0007538593474386683,
+      "worstAt": 1000.894
+    },
+    {
+      "name": "EWL_KAT_XOVER",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 144.755,
+      "maxResidual": 0.0007537340387681118,
+      "worstAt": 144.755
+    },
+    {
+      "name": "SPHD_E07",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 1258.103,
+      "sMax": 2006.171,
+      "maxResidual": 0.0007429705270225166,
+      "worstAt": 1982.045
+    },
+    {
+      "name": "TMC_TT2",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": 92121.821,
+      "sMax": 92739.48,
+      "maxResidual": 0.0007104296487066684,
+      "worstAt": 92194.238
+    },
+    {
+      "name": "SPHD_E03",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 1232.854,
+      "sMax": 2103.245,
+      "maxResidual": 0.0006930434213164529,
+      "worstAt": 2079.119
+    },
+    {
+      "name": "HHS_Stabling_Siding_1",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 0,
+      "sMax": 325.036,
+      "maxResidual": 0.0006908081945490247,
+      "worstAt": 325.036
+    },
+    {
+      "name": "SPHD_E06",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 1290.63,
+      "sMax": 2039.716,
+      "maxResidual": 0.0006823806994841026,
+      "worstAt": 2039.716
+    },
+    {
+      "name": "HHS_Stabling_Siding_11",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 0,
+      "sMax": 335.899,
+      "maxResidual": 0.0006689409205490697,
+      "worstAt": 335.899
+    },
+    {
+      "name": "SPHD_E04",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 1266.399,
+      "sMax": 2069.7,
+      "maxResidual": 0.0006516195139360536,
+      "worstAt": 2045.574
+    },
+    {
+      "name": "SPHD_E09",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1191.903,
+      "sMax": 2047.175,
+      "maxResidual": 0.0006322790809668882,
+      "worstAt": 1216.029
+    },
+    {
+      "name": "SPHD_E08",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1289.724,
+      "sMax": 2084.443,
+      "maxResidual": 0.0005814100301346755,
+      "worstAt": 1972.432
+    },
+    {
+      "name": "XPHD01",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 122.011,
+      "maxResidual": 0.0005529109073482772,
+      "worstAt": 122.011
+    },
+    {
+      "name": "SPHD_M01",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1234.15,
+      "sMax": 1774.86,
+      "maxResidual": 0.0005412337461298461,
+      "worstAt": 1270.143
+    },
+    {
+      "name": "HHS_Stabling_Siding_4",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 0,
+      "sMax": 265.871,
+      "maxResidual": 0.0004904345753059141,
+      "worstAt": 265.871
+    },
+    {
+      "name": "SPHD_E10",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 1264.516,
+      "sMax": 2010.725,
+      "maxResidual": 0.0004894431576061726,
+      "worstAt": 1958.946
+    },
+    {
+      "name": "HHS_Stabling_Siding_3",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 0,
+      "sMax": 411.651,
+      "maxResidual": 0.0004881060035952977,
+      "worstAt": 411.651
+    },
+    {
+      "name": "SPHD_W11",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 978.076,
+      "sMax": 1250,
+      "maxResidual": 0.0004782610537363151,
+      "worstAt": 1203.098
+    },
+    {
+      "name": "SPHD_PWS02",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 2176.537,
+      "sMax": 2452.843,
+      "maxResidual": 0.0004742809885626304,
+      "worstAt": 2452.843
+    },
+    {
+      "name": "HHS_Stabling_Siding_7",
+      "nPts": 7,
+      "elements": 6,
+      "sMin": 0,
+      "sMax": 377.49,
+      "maxResidual": 0.000454926824298106,
+      "worstAt": 377.49
+    },
+    {
+      "name": "HHS_Stabling_Siding_2",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 0,
+      "sMax": 270.382,
+      "maxResidual": 0.00041783689154124945,
+      "worstAt": 270.382
+    },
+    {
+      "name": "HHS_Stabling_Siding_5",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 0,
+      "sMax": 293.339,
+      "maxResidual": 0.0004022109790707949,
+      "worstAt": 293.339
+    },
+    {
+      "name": "HHS_Cleaning_Track",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": 0,
+      "sMax": 426.354,
+      "maxResidual": 0.00037499648965542005,
+      "worstAt": 98.908
+    },
+    {
+      "name": "TMC_TT1_X",
+      "nPts": 9,
+      "elements": 8,
+      "sMin": 30081.45116,
+      "sMax": 30643,
+      "maxResidual": 0.0003540033071105051,
+      "worstAt": 30643
+    },
+    {
+      "name": "TIS_Pocket_Track_TX26B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -34.56254401,
+      "sMax": 302.6254092,
+      "maxResidual": 0.0003477866713655616,
+      "worstAt": 34.98356
+    },
+    {
+      "name": "HHS_Stabling_Siding_8",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 0,
+      "sMax": 266.606,
+      "maxResidual": 0.00031435479380832336,
+      "worstAt": 266.606
+    },
+    {
+      "name": "HHS_Stabling_Siding_10",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 0,
+      "sMax": 266.884,
+      "maxResidual": 0.0002812254397391697,
+      "worstAt": 29.913
+    },
+    {
+      "name": "EWL_KAT_SIDING",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 98189.91,
+      "sMax": 98522.755,
+      "maxResidual": 0.00022256665333379895,
+      "worstAt": 98220.022
+    },
+    {
+      "name": "TWW_XOVER_MX9A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -147.3014006,
+      "sMax": 198.0184671,
+      "maxResidual": 0.00021979876205872187,
+      "worstAt": 143.57192
+    },
+    {
+      "name": "PHD_OHL_Training_Track",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 2188.9758,
+      "sMax": 2382.1021,
+      "maxResidual": 0.00020837963613687318,
+      "worstAt": 2357.8021
+    },
+    {
+      "name": "TIS_Pocket_Track_TX26C",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -84.56313059,
+      "sMax": 268.1488242,
+      "maxResidual": 0.00020728219104574117,
+      "worstAt": 34.98443
+    },
+    {
+      "name": "TIS_Pocket_Track",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -380.6327222,
+      "sMax": 555,
+      "maxResidual": 0.00019234659206306872,
+      "worstAt": 42.7642
+    },
+    {
+      "name": "PHD_P4",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1943.8605,
+      "sMax": 2238.8978,
+      "maxResidual": 0.00016578635752692738,
+      "worstAt": 2214.7721
+    },
+    {
+      "name": "PHD_LT1",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1651.8259,
+      "sMax": 1952.8311,
+      "maxResidual": 0.00014126819691715717,
+      "worstAt": 1911.3153
+    },
+    {
+      "name": "PHD_M4",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 1599.7886,
+      "sMax": 2000.4227,
+      "maxResidual": 0.0001405475717094091,
+      "worstAt": 1839.8988
+    },
+    {
+      "name": "EWL_HUH_XOVER_A",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 48.165,
+      "maxResidual": 0.00013480283942602392,
+      "worstAt": 48.165
+    },
+    {
+      "name": "TMC_Stabling_Track_10",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 30967.11,
+      "sMax": 31249.9996,
+      "maxResidual": 0.00013339059772708196,
+      "worstAt": 31023.01467
+    },
+    {
+      "name": "TMC_TT2_X",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 30067.78095,
+      "sMax": 30588,
+      "maxResidual": 0.00012978126304685503,
+      "worstAt": 30279.57842
+    },
+    {
+      "name": "TWW_EMG_SIDING",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 459.9985,
+      "sMax": 640.929002,
+      "maxResidual": 0.00012733049190545315,
+      "worstAt": 506.0685
+    },
+    {
+      "name": "MEF_XOVER_MX5A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -28.50066428,
+      "sMax": 1250.540964,
+      "maxResidual": 0.0001235534334818989,
+      "worstAt": 34.98411
+    },
+    {
+      "name": "PHD_LT2",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 1651.8259,
+      "sMax": 2059.8317,
+      "maxResidual": 0.00012011940327165256,
+      "worstAt": 2059.8317
+    },
+    {
+      "name": "A16_S1",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": -92.8047284,
+      "sMax": 488.8730313,
+      "maxResidual": 0.00011876960013306596,
+      "worstAt": 121.2325598
+    },
+    {
+      "name": "TIS_Pocket_Track_TX26A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -361.2038404,
+      "sMax": 176.2970136,
+      "maxResidual": 0.00010873257099595783,
+      "worstAt": 174.20354
+    },
+    {
+      "name": "TMC_Wheel_Lathe_Track",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 30818.054,
+      "sMax": 31023.5815,
+      "maxResidual": 0.00010645889632847406,
+      "worstAt": 30944.4471
+    },
+    {
+      "name": "New_TMC_Wheel_Lathe_Track",
+      "nPts": 3,
+      "elements": 2,
+      "sMin": 30818.054,
+      "sMax": 30944.4471,
+      "maxResidual": 0.00010645889632847406,
+      "worstAt": 30944.4471
+    },
+    {
+      "name": "MEF_XOVER_MX5B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -17.79194404,
+      "sMax": 1273.276794,
+      "maxResidual": 0.00010464198689764518,
+      "worstAt": 120.47603
+    },
+    {
+      "name": "TMC_Stabling_Track_4",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30961.491,
+      "sMax": 31250.00051,
+      "maxResidual": 0.00010126613919295292,
+      "worstAt": 31004.99731
+    },
+    {
+      "name": "TMC_Stabling_Track_7",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 30959.562,
+      "sMax": 31249.99952,
+      "maxResidual": 0.00010095474261145898,
+      "worstAt": 31040.29163
+    },
+    {
+      "name": "EWL_HUH_XOVER_B",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 48.165,
+      "maxResidual": 0.00009808913899307636,
+      "worstAt": 48.165
+    },
+    {
+      "name": "MOL_EAL_Connection",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": 30991.97149,
+      "sMax": 31518.20421,
+      "maxResidual": 0.00009719455390048962,
+      "worstAt": 31192.20986
+    },
+    {
+      "name": "PHD_P4A",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1947.4288,
+      "sMax": 2187.6784,
+      "maxResidual": 0.00009572358626175874,
+      "worstAt": 2116.9891
+    },
+    {
+      "name": "CIO_POCKET_TRACK_XOVER_A",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": -10.0491528,
+      "sMax": 173.788902,
+      "maxResidual": 0.00009493550368897208,
+      "worstAt": 0
+    },
+    {
+      "name": "TMC_Running_Maintenance_Track_1",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30704.76,
+      "sMax": 30989.76445,
+      "maxResidual": 0.00008656292883739884,
+      "worstAt": 30943.68845
+    },
+    {
+      "name": "NAC_XOVER_MX3B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -23.58444975,
+      "sMax": 145.9441687,
+      "maxResidual": 0.00008357304791298732,
+      "worstAt": 34.98672
+    },
+    {
+      "name": "SPHD_E05-TP",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 2900.107,
+      "sMax": 2912.107,
+      "maxResidual": 0.00008312872067982621,
+      "worstAt": 2912.107
+    },
+    {
+      "name": "TWW_XOVER_MX9B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -65.05639745,
+      "sMax": 223.7030926,
+      "maxResidual": 0.00007983183488334474,
+      "worstAt": 53.37141
+    },
+    {
+      "name": "YUL_XOVER_TX22A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -159.9173519,
+      "sMax": 113.1840728,
+      "maxResidual": 0.00007735234444297096,
+      "worstAt": 102.25563
+    },
+    {
+      "name": "TMC_XOVER_1",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 30776.071,
+      "sMax": 30864.35099,
+      "maxResidual": 0.00007672404865309145,
+      "worstAt": 30797.39619
+    },
+    {
+      "name": "PHD_W12",
+      "nPts": 9,
+      "elements": 8,
+      "sMin": 1152.3456,
+      "sMax": 2095.3371,
+      "maxResidual": 0.00007668783044745064,
+      "worstAt": 1945.2151
+    },
+    {
+      "name": "NAC_XOVER_MX3A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -20.47135488,
+      "sMax": 145.9902695,
+      "maxResidual": 0.00007405653609846278,
+      "worstAt": 34.98448
+    },
+    {
+      "name": "TMC_Stabling_Track_9",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 30931.943,
+      "sMax": 31250.00032,
+      "maxResidual": 0.00007379656921251227,
+      "worstAt": 31020.10176
+    },
+    {
+      "name": "CIO_POCKET_TRACK",
+      "nPts": 10,
+      "elements": 9,
+      "sMin": -8.0012573,
+      "sMax": 462.8703242,
+      "maxResidual": 0.00007266141720329822,
+      "worstAt": 0
+    },
+    {
+      "name": "TLT_XOVER_MX13B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -1945.459625,
+      "sMax": 2701.381454,
+      "maxResidual": 0.00007165787499448465,
+      "worstAt": 81.52717
+    },
+    {
+      "name": "PHD_M3",
+      "nPts": 5,
+      "elements": 4,
+      "sMin": 1599.7886,
+      "sMax": 1958.3113,
+      "maxResidual": 0.00006871403884608993,
+      "worstAt": 1913.4193
+    },
+    {
+      "name": "A16_S2",
+      "nPts": 8,
+      "elements": 7,
+      "sMin": 0,
+      "sMax": 438.9671338,
+      "maxResidual": 0.00006860731715076385,
+      "worstAt": 132.8486084
+    },
+    {
+      "name": "TMC_Stabling_Track_5",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30904.395,
+      "sMax": 31249.99954,
+      "maxResidual": 0.00006819117617171167,
+      "worstAt": 31249.99954
+    },
+    {
+      "name": "TMC_Stabling_Track_3",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30993.237,
+      "sMax": 31249.99955,
+      "maxResidual": 0.00006818758884196488,
+      "worstAt": 31249.99955
+    },
+    {
+      "name": "TMC_Heavy_Lifting_Track_2",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30768.234,
+      "sMax": 31032.83686,
+      "maxResidual": 0.00006571627377438644,
+      "worstAt": 31032.83686
+    },
+    {
+      "name": "New_TMC_Heavy_Lifting_Track_2",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30768.234,
+      "sMax": 31032.83686,
+      "maxResidual": 0.00006571627377438644,
+      "worstAt": 31032.83686
+    },
+    {
+      "name": "SPHD_P4A",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 1947.429,
+      "sMax": 2030.372,
+      "maxResidual": 0.00006221703269593967,
+      "worstAt": 2030.372
+    },
+    {
+      "name": "TMC_Stabling_Track_8",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30822.691,
+      "sMax": 31250.00048,
+      "maxResidual": 0.00006178633748959991,
+      "worstAt": 30989.3609
+    },
+    {
+      "name": "TMC_Running_Maintenance_Track_2",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": 30704.76,
+      "sMax": 30961.20363,
+      "maxResidual": 0.00006137036910950834,
+      "worstAt": 30943.07924
+    },
+    {
+      "name": "XTMS02_01",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 130.7364484,
+      "maxResidual": 0.000060166516674028126,
+      "worstAt": 35.47819736
+    },
+    {
+      "name": "XTMS01_01",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 0,
+      "sMax": 130.7364484,
+      "maxResidual": 0.00005864678854366743,
+      "worstAt": 35.47819739
+    },
+    {
+      "name": "TLT_XOVER_MX13A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -1944.785595,
+      "sMax": 2562.597926,
+      "maxResidual": 0.00005516583682497972,
+      "worstAt": 57.40205
+    },
+    {
+      "name": "TWW_XOVER_MX10A",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -71.412413,
+      "sMax": 179.3230349,
+      "maxResidual": 0.0000542542426010001,
+      "worstAt": 179.3230349
+    },
+    {
+      "name": "TMC_Heavy_Lifting_Track_1",
+      "nPts": 4,
+      "elements": 3,
+      "sMin": 30768.234,
+      "sMax": 30970.31774,
+      "maxResidual": 0.00005415935172453309,
+      "worstAt": 30911.05612
+    },
+    {
+      "name": "YUL_XOVER_TX22B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -159.9195824,
+      "sMax": 211.6263129,
+      "maxResidual": 0.00004783656167687475,
+      "worstAt": 102.25518
+    },
+    {
+      "name": "TWW_XOVER_MX10B",
+      "nPts": 6,
+      "elements": 5,
+      "sMin": -80.6249939,
+      "sMax": 168.2063629,
+      "maxResidual": 0.00004152618228138884,
+      "worstAt": 34.98494
+    },
+    {
+      "name": "TMC_Stabling_Track_6",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30993.926,
+      "sMax": 31249.9997,
+      "maxResidual": 0.00003801320335707079,
+      "worstAt": 31249.9997
+    },
+    {
+      "name": "TMC_Permanent_Way_Siding_2",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 30716.74994,
+      "sMax": 30956.89238,
+      "maxResidual": 0.00003127398986777659,
+      "worstAt": 30956.89238
+    },
+    {
+      "name": "TMC_XOVER_2",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 0,
+      "sMax": 42.3039724,
+      "maxResidual": 0.00003120695158941342,
+      "worstAt": 42.3039724
+    },
+    {
+      "name": "SPHD_P03",
+      "nPts": 2,
+      "elements": 1,
+      "sMin": 2422.516,
+      "sMax": 2456.016,
+      "maxResidual": 0.00001311070444731589,
+      "worstAt": 2456.016
+    }
+  ],
+  "joins": [
+    {
+      "via": "TMC_Permanent_Way_Siding_1",
+      "tip": "end",
+      "tipS": 30919.97195,
+      "main": "TML_Down",
+      "mainS": 91884.52049000701,
+      "distM": 24.78196894031101,
+      "dHdeg": 2.5780686007267177,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "HHS_Stabling_Siding_3",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 102189.753000007,
+      "distM": 24.77562911171666,
+      "dHdeg": 14.534678234911276,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E08",
+      "tip": "end",
+      "tipS": 2084.443,
+      "main": "TML_Down",
+      "mainS": 122620.44026524501,
+      "distM": 24.732392321938235,
+      "dHdeg": 13.599881533865805,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_1_TMC113",
+      "tip": "start",
+      "tipS": 30908.48597,
+      "main": "TML_Down",
+      "mainS": 91896.72049000702,
+      "distM": 24.196728775026067,
+      "dHdeg": 0.2536106157562101,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_P2",
+      "tip": "start",
+      "tipS": 2116.8051,
+      "main": "TML_Up",
+      "mainS": 122655.37823652293,
+      "distM": 24.029882749068232,
+      "dHdeg": 3.400068420656683,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Permanent_Way_Siding_1",
+      "tip": "end",
+      "tipS": 30931.45793,
+      "main": "TML_Down",
+      "mainS": 91873.12049000704,
+      "distM": 23.811256060315475,
+      "dHdeg": 5.077480579576347,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_P03",
+      "tip": "start",
+      "tipS": 2422.516,
+      "main": "TML_Up",
+      "mainS": 122961.08660000702,
+      "distM": 23.3901806536445,
+      "dHdeg": 7.556206248589354,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_XOVER_1",
+      "tip": "start",
+      "tipS": 30776.071,
+      "main": "TML_Down",
+      "mainS": 92032.80864696349,
+      "distM": 23.217034434772405,
+      "dHdeg": 13.068182551182227,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W8",
+      "tip": "start",
+      "tipS": 1040.5427,
+      "main": "TML_Up",
+      "mainS": 121582.12760000698,
+      "distM": 23.161046368898788,
+      "dHdeg": 11.522026227302199,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Stabling_Track_3",
+      "tip": "end",
+      "tipS": 31249.99955,
+      "main": "TML_Down",
+      "mainS": 91550.97889531565,
+      "distM": 22.64356462265861,
+      "dHdeg": 4.073940465484313,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Stabling_Track_3",
+      "tip": "end",
+      "tipS": 31249.99955,
+      "main": "TML_Down",
+      "mainS": 91550.97889531565,
+      "distM": 22.64304946387876,
+      "dHdeg": 4.073942491305081,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_P4A",
+      "tip": "end",
+      "tipS": 2187.6784,
+      "main": "TML_Up",
+      "mainS": 122725.86722144748,
+      "distM": 22.599915352441556,
+      "dHdeg": 0.00001458054324092009,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_1_TMC113",
+      "tip": "end",
+      "tipS": 30931.45793,
+      "main": "TML_Down",
+      "mainS": 91873.22049000693,
+      "distM": 22.381015985556452,
+      "dHdeg": 8.65016913490127,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_XOVER_1_TMC103",
+      "tip": "start",
+      "tipS": 30764.58501,
+      "main": "TML_Down",
+      "mainS": 92044.52819022434,
+      "distM": 21.947975221550227,
+      "dHdeg": 10.330932436925304,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_XOVER_1",
+      "tip": "start",
+      "tipS": 30764.58501,
+      "main": "TML_Down",
+      "mainS": 92044.52819022434,
+      "distM": 21.947975221550227,
+      "dHdeg": 10.330932436925304,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W3",
+      "tip": "start",
+      "tipS": 1075.6725,
+      "main": "TML_Up",
+      "mainS": 121614.72760000701,
+      "distM": 21.682150020974028,
+      "dHdeg": 2.0344896627131877,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Permanent_Way_Siding_2",
+      "tip": "end",
+      "tipS": 30956.89238,
+      "main": "TML_Down",
+      "mainS": 91847.32049000694,
+      "distM": 21.404460646680644,
+      "dHdeg": 5.528662696651155,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_2",
+      "tip": "end",
+      "tipS": 30956.89238,
+      "main": "TML_Down",
+      "mainS": 91847.32049000694,
+      "distM": 21.403740913291518,
+      "dHdeg": 5.528677460727871,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E04",
+      "tip": "start",
+      "tipS": 1266.399,
+      "main": "TML_Down",
+      "mainS": 121803.48559699116,
+      "distM": 20.785132875604237,
+      "dHdeg": 6.800014076840943,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E04",
+      "tip": "end",
+      "tipS": 2069.7,
+      "main": "TML_Down",
+      "mainS": 122606.75981968947,
+      "distM": 20.78500493141004,
+      "dHdeg": 6.800157625940686,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_PWS02",
+      "tip": "end",
+      "tipS": 2452.843,
+      "main": "TML_Up",
+      "mainS": 122989.68660000694,
+      "distM": 19.392223948065123,
+      "dHdeg": 8.604950318304523,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Stabling_Track_1_TMC123",
+      "tip": "end",
+      "tipS": 31035.06679,
+      "main": "TML_Down",
+      "mainS": 91769.04642000704,
+      "distM": 19.36370754022354,
+      "dHdeg": 6.762456150931139,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_P1",
+      "tip": "start",
+      "tipS": 2158.7358,
+      "main": "TML_Up",
+      "mainS": 122697.31347772897,
+      "distM": 19.029900372734918,
+      "dHdeg": 3.4001164261721835,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_P03",
+      "tip": "end",
+      "tipS": 2456.016,
+      "main": "TML_Up",
+      "mainS": 122994.686600007,
+      "distM": 18.645922715558047,
+      "dHdeg": 8.834099703512829,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E11",
+      "tip": "start",
+      "tipS": 1221.773,
+      "main": "TML_Down",
+      "mainS": 121764.5386733403,
+      "distM": 18.550615481243106,
+      "dHdeg": 13.600004263686849,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Stabling_Track_2",
+      "tip": "end",
+      "tipS": 31249.99987,
+      "main": "TML_Down",
+      "mainS": 91551.27889531567,
+      "distM": 18.403740501049786,
+      "dHdeg": 4.073953545098762,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Stabling_Track_2",
+      "tip": "end",
+      "tipS": 31249.99987,
+      "main": "TML_Down",
+      "mainS": 91551.27889531567,
+      "distM": 18.403740501049786,
+      "dHdeg": 4.073953545098762,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W3",
+      "tip": "end",
+      "tipS": 1961.4235,
+      "main": "TML_Up",
+      "mainS": 122499.71876918625,
+      "distM": 18.4000745287517,
+      "dHdeg": 9.365169565869744,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Stabling_Track_1_TMC123",
+      "tip": "start",
+      "tipS": 31012.09564,
+      "main": "TML_Down",
+      "mainS": 91791.19585000694,
+      "distM": 18.39800902617053,
+      "dHdeg": 1.9129293060158599,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_2_TMC102",
+      "tip": "end",
+      "tipS": 30728.23628,
+      "main": "TML_Down",
+      "mainS": 92081.58682000703,
+      "distM": 18.25368589395132,
+      "dHdeg": 12.985679740332262,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_E3B",
+      "tip": "end",
+      "tipS": 1910.909,
+      "main": "TML_Down",
+      "mainS": 122447.58329905459,
+      "distM": 18.21476700352919,
+      "dHdeg": 0.00016443699176302767,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_E3B",
+      "tip": "start",
+      "tipS": 1652.5288,
+      "main": "TML_Down",
+      "mainS": 122189.64365953076,
+      "distM": 18.214596537134195,
+      "dHdeg": 3.4002424391843307,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_E3A",
+      "tip": "start",
+      "tipS": 1337.5382,
+      "main": "TML_Down",
+      "mainS": 121874.78503127684,
+      "distM": 18.214412286544974,
+      "dHdeg": 3.400019160278828,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_E3A",
+      "tip": "end",
+      "tipS": 1602.1519,
+      "main": "TML_Down",
+      "mainS": 122139.0162903245,
+      "distM": 18.214258487338093,
+      "dHdeg": 0.000442482491689292,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "HHS_Stabling_Siding_9",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 102162.95300000695,
+      "distM": 18.147583524783318,
+      "dHdeg": 12.592004061455329,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Wheel_Lathe_Track",
+      "tip": "end",
+      "tipS": 31023.5815,
+      "main": "TML_Down",
+      "mainS": 91780.32731375696,
+      "distM": 17.370850727163614,
+      "dHdeg": 2.3932113373893764,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_EW1",
+      "tip": "end",
+      "tipS": 1145.9203,
+      "main": "TML_Up",
+      "mainS": 121684.527600007,
+      "distM": 17.321772328297453,
+      "dHdeg": 0.13441736804709772,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_P2",
+      "tip": "end",
+      "tipS": 2445.5306,
+      "main": "TML_Up",
+      "mainS": 122984.18660000697,
+      "distM": 16.9169098797957,
+      "dHdeg": 1.568457814858399,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "HHS_Emg_Launching_Track",
+      "tip": "end",
+      "tipS": 139.862,
+      "main": "TML_Up",
+      "mainS": 102227.04975000699,
+      "distM": 16.8283733783624,
+      "dHdeg": 2.7851273463176973,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E03",
+      "tip": "start",
+      "tipS": 1232.854,
+      "main": "TML_Down",
+      "mainS": 121770.03029286409,
+      "distM": 16.785117219311665,
+      "dHdeg": 6.799986182846276,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E03",
+      "tip": "end",
+      "tipS": 2103.245,
+      "main": "TML_Down",
+      "mainS": 122640.31512381654,
+      "distM": 16.785078394057738,
+      "dHdeg": 6.800177523329024,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "HHS_Cleaning_Track",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 102174.15300000702,
+      "distM": 16.359799383836897,
+      "dHdeg": 4.853272094604724,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT1",
+      "tip": "start",
+      "tipS": 92073.654,
+      "main": "TML_Down",
+      "mainS": 92071.740457833,
+      "distM": 15.716524875334526,
+      "dHdeg": 1.550605200833994,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "New_TMC_Wheel_Lathe_Track",
+      "tip": "end",
+      "tipS": 30944.4471,
+      "main": "TML_Down",
+      "mainS": 91858.92049000703,
+      "distM": 15.427313775187525,
+      "dHdeg": 1.3566906166734296,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_Wheel_Lathe_Track",
+      "tip": "start",
+      "tipS": 30818.054,
+      "main": "TML_Down",
+      "mainS": 91987.4170644635,
+      "distM": 15.403222075460597,
+      "dHdeg": 1.8273641926988644,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "New_TMC_Wheel_Lathe_Track",
+      "tip": "start",
+      "tipS": 30818.054,
+      "main": "TML_Down",
+      "mainS": 91987.4170644635,
+      "distM": 15.403222075460597,
+      "dHdeg": 1.8273641926988644,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_EW1",
+      "tip": "start",
+      "tipS": 1027.2886,
+      "main": "TML_Up",
+      "mainS": 121566.71481591609,
+      "distM": 15.325540858845079,
+      "dHdeg": 4.156779409248237,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_2",
+      "tip": "start",
+      "tipS": 30716.74994,
+      "main": "TML_Down",
+      "mainS": 92092.98682000699,
+      "distM": 14.867337307320643,
+      "dHdeg": 10.289209748494256,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_2_TMC102",
+      "tip": "start",
+      "tipS": 30705.2636,
+      "main": "TML_Down",
+      "mainS": 92104.78682000698,
+      "distM": 14.136604904004365,
+      "dHdeg": 7.741501332582851,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Permanent_Way_Siding_2",
+      "tip": "start",
+      "tipS": 30705.2636,
+      "main": "TML_Down",
+      "mainS": 92104.78682000698,
+      "distM": 14.136604904004365,
+      "dHdeg": 7.741501332582851,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W12",
+      "tip": "end",
+      "tipS": 2095.3371,
+      "main": "TML_Up",
+      "mainS": 122626.32140905218,
+      "distM": 13.891939066840814,
+      "dHdeg": 6.799928578356088,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W5",
+      "tip": "end",
+      "tipS": 2002.5553,
+      "main": "TML_Up",
+      "mainS": 122539.35709414436,
+      "distM": 13.507366324881302,
+      "dHdeg": 6.800131095615177,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT_XOVER_3",
+      "tip": "end",
+      "tipS": 139.2236225,
+      "main": "TML_Down",
+      "mainS": 92193.9934498252,
+      "distM": 13.484845196125736,
+      "dHdeg": 4.091012575170217,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "HHS_Stabling_Siding_6",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 102134.42076250703,
+      "distM": 13.250921779635144,
+      "dHdeg": 4.396922415363748,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "EWL_KAT_SIDING",
+      "tip": "end",
+      "tipS": 98522.755,
+      "main": "TML_Up",
+      "mainS": 98523.79748454303,
+      "distM": 12.949981315667982,
+      "dHdeg": 0.0000011318312983902962,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT2_X",
+      "tip": "end",
+      "tipS": 30588,
+      "main": "TML_Down",
+      "mainS": 92206.04842218885,
+      "distM": 12.625272948768263,
+      "dHdeg": 4.091018640480463,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Stabling_Track_2",
+      "tip": "start",
+      "tipS": 30608.04201,
+      "main": "TML_Down",
+      "mainS": 92206.04842218885,
+      "distM": 12.625272159079373,
+      "dHdeg": 4.088274371497178,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Stabling_Track_2",
+      "tip": "start",
+      "tipS": 30608.04201,
+      "main": "TML_Down",
+      "mainS": 92206.04842218885,
+      "distM": 12.625272159079373,
+      "dHdeg": 4.088274371497178,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E09",
+      "tip": "start",
+      "tipS": 1191.903,
+      "main": "TML_Down",
+      "mainS": 121732.78336921333,
+      "distM": 12.353487185256263,
+      "dHdeg": 6.80001407684565,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_P3",
+      "tip": "end",
+      "tipS": 2485.3959,
+      "main": "TML_Up",
+      "mainS": 123023.78660000695,
+      "distM": 12.346724261562054,
+      "dHdeg": 17.241548169793006,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_E11",
+      "tip": "end",
+      "tipS": 2145.69,
+      "main": "TML_Down",
+      "mainS": 122677.96204746733,
+      "distM": 12.289942062547713,
+      "dHdeg": 6.800108473122169,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_P1",
+      "tip": "end",
+      "tipS": 2536.5437,
+      "main": "TML_Up",
+      "mainS": 123076.58970465817,
+      "distM": 11.76533550961862,
+      "dHdeg": 0.20309455185087535,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "New_TMC_Stabling_Track_1",
+      "tip": "end",
+      "tipS": 31250.00044,
+      "main": "TML_Down",
+      "mainS": 91551.7674766736,
+      "distM": 11.521709531016748,
+      "dHdeg": 4.073964502704124,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Stabling_Track_1",
+      "tip": "end",
+      "tipS": 31250.00044,
+      "main": "TML_Down",
+      "mainS": 91551.6674766736,
+      "distM": 11.511273165042812,
+      "dHdeg": 4.581060674274374,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT_XOVER_1",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 92472.95232516824,
+      "distM": 11.120022519200274,
+      "dHdeg": 3.3999206356929164,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_M2",
+      "tip": "end",
+      "tipS": 2203.571,
+      "main": "TML_Up",
+      "mainS": 122730.26105394331,
+      "distM": 11.000423212165577,
+      "dHdeg": 0.00023060039742263977,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_XOVER_MX17D",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 122578.29541910242,
+      "distM": 11.000215290102952,
+      "dHdeg": 2.0453843139257004,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_XOVER_MX17I",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 122833.10378258658,
+      "distM": 11.000205644243362,
+      "dHdeg": 2.0455439164550353,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W8",
+      "tip": "end",
+      "tipS": 2126.9802,
+      "main": "TML_Up",
+      "mainS": 122662.66590151451,
+      "distM": 11.000179762860153,
+      "dHdeg": 0.000005043007556506079,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_P4",
+      "tip": "end",
+      "tipS": 2238.8978,
+      "main": "TML_Up",
+      "mainS": 122776.69012764518,
+      "distM": 11.000155599025145,
+      "dHdeg": 0.000002871337236888266,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_W4",
+      "tip": "end",
+      "tipS": 2034.9909,
+      "main": "TML_Up",
+      "mainS": 122572.50467035871,
+      "distM": 11.00007324709293,
+      "dHdeg": 0.0001420734666419449,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_M2",
+      "tip": "start",
+      "tipS": 974.8222,
+      "main": "TML_Up",
+      "mainS": 121524.70112273423,
+      "distM": 10.282665014842618,
+      "dHdeg": 9.40377477390469,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_W11",
+      "tip": "start",
+      "tipS": 978.076,
+      "main": "TML_Up",
+      "mainS": 121524.70112273423,
+      "distM": 10.282665014842618,
+      "dHdeg": 6.003676988244714,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_W12",
+      "tip": "start",
+      "tipS": 976.768,
+      "main": "TML_Up",
+      "mainS": 121524.70112273423,
+      "distM": 10.282665014842618,
+      "dHdeg": 6.003676988244714,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "SPHD_M02",
+      "tip": "start",
+      "tipS": 974.822,
+      "main": "TML_Up",
+      "mainS": 121524.70112273423,
+      "distM": 10.282665014842618,
+      "dHdeg": 6.003676988244714,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_E5T",
+      "tip": "start",
+      "tipS": 1166.992,
+      "main": "TML_Down",
+      "mainS": 121709.71689111815,
+      "distM": 9.609544380573858,
+      "dHdeg": 8.268622452124745,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT1_X",
+      "tip": "end",
+      "tipS": 30643,
+      "main": "TML_Down",
+      "mainS": 92150.78682000694,
+      "distM": 8.971085539934567,
+      "dHdeg": 8.284891400885783,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_Permanent_Way_Siding_1",
+      "tip": "start",
+      "tipS": 30659.76765,
+      "main": "TML_Down",
+      "mainS": 92150.78682000694,
+      "distM": 8.971012404202842,
+      "dHdeg": 8.713997871642482,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "New_TMC_Permanent_Way_Siding_1",
+      "tip": "start",
+      "tipS": 30659.76765,
+      "main": "TML_Down",
+      "mainS": 92150.78682000694,
+      "distM": 8.971012404202842,
+      "dHdeg": 8.713997871642482,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT2",
+      "tip": "end",
+      "tipS": 92739.48,
+      "main": "TML_Down",
+      "mainS": 92741.19962500696,
+      "distM": 8.310071532352909,
+      "dHdeg": 0.00001337746352288833,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TIS_Pocket_Track_TX26A",
+      "tip": "end",
+      "tipS": 176.2970136,
+      "main": "TML_Up",
+      "mainS": 131009.82914555156,
+      "distM": 7.8764325157817225,
+      "dHdeg": 1.6240446632144139,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_W2",
+      "tip": "end",
+      "tipS": 2681.829,
+      "main": "TML_Up",
+      "mainS": 123223.26610000693,
+      "distM": 7.728986862150147,
+      "dHdeg": 1.9172912217773894,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "XPHD01",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 122770.03354683242,
+      "distM": 7.009880444179908,
+      "dHdeg": 1.428470565200107e-7,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "A16_S1",
+      "tip": "end",
+      "tipS": 488.8730313,
+      "main": "TML_Down",
+      "mainS": 138689.70520000698,
+      "distM": 7.000384509496376,
+      "dHdeg": 0.10892833867785762,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "A16_S2",
+      "tip": "end",
+      "tipS": 438.9671338,
+      "main": "TML_Up",
+      "mainS": 138942.04340000698,
+      "distM": 7.000057017500443,
+      "dHdeg": 0.0000027957876640955293,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TWW_EMG_SIDING",
+      "tip": "start",
+      "tipS": 459.9985,
+      "main": "TML_Up",
+      "mainS": 114955.16435790177,
+      "distM": 6.872860625049703,
+      "dHdeg": 0.41658778541461045,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "SPHD_E05-TP",
+      "tip": "start",
+      "tipS": 2900.107,
+      "main": "TML_Down",
+      "mainS": 123431.80328649342,
+      "distM": 6.85544242130662,
+      "dHdeg": 6.407174439779346,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "AUS_POCKET_TRACK",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 105497.76529451249,
+      "distM": 6.848163781067115,
+      "dHdeg": 1.0002235615675437,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT_XOVER_1",
+      "tip": "end",
+      "tipS": 60.4133922,
+      "main": "TML_Down",
+      "mainS": 92412.7664951683,
+      "distM": 6.819755126312469,
+      "dHdeg": 0.00046250953365849587,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C2",
+      "tip": "end",
+      "tipS": 91.4403,
+      "main": "TML_Down",
+      "mainS": 105568.56871613603,
+      "distM": 6.6767698481053195,
+      "dHdeg": 1.215541813503323,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C1",
+      "tip": "end",
+      "tipS": 89.6485,
+      "main": "TML_Down",
+      "mainS": 105598.50232353644,
+      "distM": 6.440500691332674,
+      "dHdeg": 0.3322626800665252,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT_XOVER_4A",
+      "tip": "end",
+      "tipS": 105.3447299,
+      "main": "TML_Down",
+      "mainS": 92175.28682000696,
+      "distM": 6.270765144062247,
+      "dHdeg": 4.079962351626404,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C4",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 105846.61597500696,
+      "distM": 6.2000604680974645,
+      "dHdeg": 3.3997107700414126,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C3",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 105808.17047381657,
+      "distM": 6.199679785250835,
+      "dHdeg": 3.3994723748170372,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "AUS_POCKET_TRACK",
+      "tip": "end",
+      "tipS": 417.3774,
+      "main": "TML_Down",
+      "mainS": 105913.46110000701,
+      "distM": 6.194911874800117,
+      "dHdeg": 0.0735298671552379,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_SZ",
+      "tip": "start",
+      "tipS": 2719.3362,
+      "main": "TML_Up",
+      "mainS": 123259.76610000696,
+      "distM": 6.023904323765227,
+      "dHdeg": 1.2891750295149023,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "SPHD_E05-TP",
+      "tip": "end",
+      "tipS": 2912.107,
+      "main": "TML_Down",
+      "mainS": 123443.78035135829,
+      "distM": 5.868911145243684,
+      "dHdeg": 3.024847102417088,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17F",
+      "tip": "end",
+      "tipS": 116.27656,
+      "main": "TML_Up",
+      "mainS": 122402.56678928668,
+      "distM": 5.800394686669984,
+      "dHdeg": 0.00004080593487789234,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17G",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 122708.49497521635,
+      "distM": 5.800305318755935,
+      "dHdeg": 2.0453474383375303,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17C",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 122029.34345092824,
+      "distM": 5.800283979377211,
+      "dHdeg": 2.0453347624085465,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_W2",
+      "tip": "start",
+      "tipS": 1893.8657,
+      "main": "TML_Up",
+      "mainS": 122432.52053300527,
+      "distM": 5.800229548222271,
+      "dHdeg": 2.0452906230188335,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_XOVER_MX17D",
+      "tip": "end",
+      "tipS": 107.8635,
+      "main": "TML_Up",
+      "mainS": 122686.02889648936,
+      "distM": 5.8001458087041815,
+      "dHdeg": 0.00001836222965262276,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_W5",
+      "tip": "start",
+      "tipS": 914.1631,
+      "main": "TML_Up",
+      "mainS": 121455.79304872493,
+      "distM": 5.769171792222501,
+      "dHdeg": 1.5511568083703846,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_XOVER_MX17I",
+      "tip": "end",
+      "tipS": 107.8636,
+      "main": "TML_Up",
+      "mainS": 122940.786600007,
+      "distM": 5.7473217547199305,
+      "dHdeg": 0.28445328721300095,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT_XOVER_2",
+      "tip": "end",
+      "tipS": 116.8986575,
+      "main": "TML_Down",
+      "mainS": 92335.70387000694,
+      "distM": 5.5738225159473025,
+      "dHdeg": 2.000735649039518,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT_XOVER_3",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 92332.703870007,
+      "distM": 5.471393153941094,
+      "dHdeg": 0.1149422308473993,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "CIO_POCKET_TRACK_XOVER_A",
+      "tip": "end",
+      "tipS": 173.788902,
+      "main": "TML_Down",
+      "mainS": 88224.29616000703,
+      "distM": 4.999993562676437,
+      "dHdeg": 0.00023773504480786904,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_SZ",
+      "tip": "end",
+      "tipS": 2931.9335,
+      "main": "TML_Up",
+      "mainS": 123472.47505677934,
+      "distM": 4.9999714027356195,
+      "dHdeg": 0.000023095662626429517,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17B",
+      "tip": "end",
+      "tipS": 105.0498,
+      "main": "TML_Down",
+      "mainS": 121874.68503127684,
+      "distM": 4.999822039075345,
+      "dHdeg": 0.00001529363807838912,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17E",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 122150.09952937206,
+      "distM": 4.999749026753237,
+      "dHdeg": 2.0452631720954084,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17H",
+      "tip": "end",
+      "tipS": 105.056,
+      "main": "TML_Down",
+      "mainS": 122946.49610000695,
+      "distM": 4.9992590789354665,
+      "dHdeg": 0.01552907146429454,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "CIO_POCKET_TRACK_XOVER_B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 87998.238490007,
+      "distM": 4.837771888799115,
+      "dHdeg": 3.7962359225798488,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "CIO_POCKET_TRACK",
+      "tip": "end",
+      "tipS": 462.8703242,
+      "main": "TML_Down",
+      "mainS": 87930.84455156731,
+      "distM": 4.800122202528851,
+      "dHdeg": 0.00004578788033906862,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT_XOVER_4B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 92280.42991382517,
+      "distM": 4.800119851939136,
+      "dHdeg": 2.04556168878515,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TIS_Pocket_Track",
+      "tip": "end",
+      "tipS": 555,
+      "main": "TML_Up",
+      "mainS": 131398.28415767575,
+      "distM": 4.500406747093705,
+      "dHdeg": 0.00007903931115400716,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TIS_Pocket_Track_TX26B",
+      "tip": "start",
+      "tipS": -34.56254401,
+      "main": "TML_Up",
+      "mainS": 131205.74230000697,
+      "distM": 4.425393357524943,
+      "dHdeg": 0.47543688228888614,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TIS_Pocket_Track_TX26C",
+      "tip": "start",
+      "tipS": -84.56313059,
+      "main": "TML_Up",
+      "mainS": 131205.74230000697,
+      "distM": 4.425393357524943,
+      "dHdeg": 0.47516874180766244,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TAW_XOVER_MX1B",
+      "tip": "end",
+      "tipS": 102.2528,
+      "main": "TML_Down",
+      "mainS": 91554.7560580317,
+      "distM": 2.490930752472717,
+      "dHdeg": 8.182410386480662,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TAW_XOVER_MX1A",
+      "tip": "end",
+      "tipS": 102.2545,
+      "main": "TML_Up",
+      "mainS": 91563.79253847321,
+      "distM": 2.4908324402837843,
+      "dHdeg": 8.182029629187156,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "TMC_TT1",
+      "tip": "end",
+      "tipS": 92733.453,
+      "main": "TML_Down",
+      "mainS": 92733.92337500701,
+      "distM": 1.8001589664169682,
+      "dHdeg": 0.00003015538415836132,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT2_X",
+      "tip": "start",
+      "tipS": 30067.78095,
+      "main": "TML_Down",
+      "mainS": 92727.741187507,
+      "distM": 1.5250285801183954,
+      "dHdeg": 1.230016450093511,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TWW_EMG_SIDING",
+      "tip": "end",
+      "tipS": 640.929002,
+      "main": "TML_Up",
+      "mainS": 115135.50189231473,
+      "distM": 1.2481298179287805,
+      "dHdeg": 4.091329880087864,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "HIK_XOVER_B_X",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 92554.93695652873,
+      "distM": 0.6336103064976051,
+      "dHdeg": 1.083703834587263,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "TMC_TT1_X",
+      "tip": "start",
+      "tipS": 30081.45116,
+      "main": "TML_Up",
+      "mainS": 92726.26241053325,
+      "distM": 0.5115117429723225,
+      "dHdeg": 1.2297278519774106,
+      "flag": "POSITION_GAP"
+    },
+    {
+      "via": "HIK_XOVER_A_X",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 92567.133000007,
+      "distM": 0.44595929865980927,
+      "dHdeg": 4.5663996248690815,
+      "flag": "GAP+NONTANGENT"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C3",
+      "tip": "end",
+      "tipS": 76.4602,
+      "main": "TML_Down",
+      "mainS": 105884.29673810219,
+      "distM": 0.04556198131889804,
+      "dHdeg": 0.00017127724278316408,
+      "flag": "OK"
+    },
+    {
+      "via": "XTMS02_01",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 139602.42206719448,
+      "distM": 0.04525502646390952,
+      "dHdeg": 0.005302622052093733,
+      "flag": "OK"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C4",
+      "tip": "end",
+      "tipS": 76.4602,
+      "main": "TML_Up",
+      "mainS": 105922.7426068252,
+      "distM": 0.04085841497112406,
+      "dHdeg": 0.0006150159631421035,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17E",
+      "tip": "end",
+      "tipS": 105.0605,
+      "main": "TML_Up",
+      "mainS": 122256.39498694171,
+      "distM": 0.03958141316271948,
+      "dHdeg": 0.00002482459171938981,
+      "flag": "OK"
+    },
+    {
+      "via": "HHS_Emg_Launching_Track",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 102091.03022500695,
+      "distM": 0.03805230490599437,
+      "dHdeg": 0.000009422751297959489,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_POCKET_TRACK",
+      "tip": "end",
+      "tipS": 23389.675,
+      "main": "TML_Down",
+      "mainS": 123393.27973694395,
+      "distM": 0.037376414787954816,
+      "dHdeg": 0.000004221465549618687,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_HUH_XOVER_B",
+      "tip": "end",
+      "tipS": 48.165,
+      "main": "TML_Down",
+      "mainS": 102139.15849153236,
+      "distM": 0.03691935012109929,
+      "dHdeg": 0.000012358969356794741,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_HUH_XOVER_A",
+      "tip": "end",
+      "tipS": 48.165,
+      "main": "TML_Up",
+      "mainS": 102062.40841250702,
+      "distM": 0.03599442007855782,
+      "dHdeg": 0.00005255578246764377,
+      "flag": "OK"
+    },
+    {
+      "via": "SPHD_E05",
+      "tip": "end",
+      "tipS": 2994.8900000000003,
+      "main": "TML_Down",
+      "mainS": 123525.82362793488,
+      "distM": 0.033770409810853684,
+      "dHdeg": 0.00008391672875424352,
+      "flag": "OK"
+    },
+    {
+      "via": "CIO_POCKET_TRACK",
+      "tip": "start",
+      "tipS": -8.0012573,
+      "main": "TML_Down",
+      "mainS": 88401.7106948719,
+      "distM": 0.03332246161396371,
+      "dHdeg": 0.00005581344272558351,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_KAT_SIDING",
+      "tip": "start",
+      "tipS": 98189.91,
+      "main": "TML_Up",
+      "mainS": 98191.54870103796,
+      "distM": 0.03092082748644001,
+      "dHdeg": 0.000007767214369384838,
+      "flag": "OK"
+    },
+    {
+      "via": "HHS_Retreival_Track",
+      "tip": "end",
+      "tipS": 981.163,
+      "main": "TML_Down",
+      "mainS": 102776.95211667365,
+      "distM": 0.02939299181701123,
+      "dHdeg": 0.00016802953130026795,
+      "flag": "OK"
+    },
+    {
+      "via": "KSR_XOVER_MX19B",
+      "tip": "end",
+      "tipS": 239.66053,
+      "main": "TML_Up",
+      "mainS": 124193.27059535585,
+      "distM": 0.028014851792032083,
+      "dHdeg": 0.000020384618526377773,
+      "flag": "OK"
+    },
+    {
+      "via": "A16_S2",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 138502.74064325017,
+      "distM": 0.02747126256088901,
+      "dHdeg": 0.01040158790406514,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_LOOP_TRACK",
+      "tip": "start",
+      "tipS": -27.38374779,
+      "main": "TML_Up",
+      "mainS": 114470.21736522444,
+      "distM": 0.025699544018102805,
+      "dHdeg": 0.00013255775276864486,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17G",
+      "tip": "end",
+      "tipS": 116.2751,
+      "main": "TML_Up",
+      "mainS": 122824.61611759492,
+      "distM": 0.0254452023710649,
+      "dHdeg": 0.000026748338564920665,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_W1",
+      "tip": "end",
+      "tipS": 2824.4103,
+      "main": "TML_Up",
+      "mainS": 123364.73651095803,
+      "distM": 0.025156549936479346,
+      "dHdeg": 0.0000012484187794603959,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_KAT_XOVER",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 98146.49496907913,
+      "distM": 0.022843320021709836,
+      "dHdeg": 0.000004764829195956106,
+      "flag": "OK"
+    },
+    {
+      "via": "XTMS01_01",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 139572.9251921945,
+      "distM": 0.022797225291523223,
+      "dHdeg": 0.005914770689034623,
+      "flag": "OK"
+    },
+    {
+      "via": "KSR_XOVER_MX19A",
+      "tip": "end",
+      "tipS": 200.47508,
+      "main": "TML_Down",
+      "mainS": 124161.60453929273,
+      "distM": 0.021749043272645978,
+      "dHdeg": 0.000038049121654530147,
+      "flag": "OK"
+    },
+    {
+      "via": "KSR_XOVER_MX18A",
+      "tip": "end",
+      "tipS": 193.9559,
+      "main": "TML_Down",
+      "mainS": 123582.31659730428,
+      "distM": 0.021709605741357805,
+      "dHdeg": 0.00013638847765942615,
+      "flag": "OK"
+    },
+    {
+      "via": "WKS_XOVER_MX4B",
+      "tip": "end",
+      "tipS": 102.2558,
+      "main": "TML_Up",
+      "mainS": 81665.58404694733,
+      "distM": 0.021448066915125734,
+      "dHdeg": 0.00009954362194260177,
+      "flag": "OK"
+    },
+    {
+      "via": "CIO_POCKET_TRACK_XOVER_B",
+      "tip": "end",
+      "tipS": 74.6363627,
+      "main": "TML_Down",
+      "mainS": 87923.8567894396,
+      "distM": 0.02006736757202144,
+      "dHdeg": 0.00014825638392762115,
+      "flag": "OK"
+    },
+    {
+      "via": "HHS_Launching_Track",
+      "tip": "end",
+      "tipS": 987.963,
+      "main": "TML_Up",
+      "mainS": 102762.58441334037,
+      "distM": 0.01907410756525329,
+      "dHdeg": 0.00037576207001776115,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_KAT_XOVER",
+      "tip": "end",
+      "tipS": 144.755,
+      "main": "TML_Down",
+      "mainS": 98298.95553750703,
+      "distM": 0.018998678211744235,
+      "dHdeg": 0.00014663288462457515,
+      "flag": "OK"
+    },
+    {
+      "via": "SPHD_E05",
+      "tip": "start",
+      "tipS": 741.635,
+      "main": "TML_Down",
+      "mainS": 121278.45842353643,
+      "distM": 0.01896909974457613,
+      "dHdeg": 0.00006541378820740256,
+      "flag": "OK"
+    },
+    {
+      "via": "HIK_XOVER_A_X",
+      "tip": "end",
+      "tipS": 98.050506,
+      "main": "TML_Down",
+      "mainS": 92457.06243355533,
+      "distM": 0.018266715463892504,
+      "dHdeg": 0.0001106698874879506,
+      "flag": "OK"
+    },
+    {
+      "via": "TUM_XOVER_TX32B",
+      "tip": "end",
+      "tipS": 573.5394511,
+      "main": "TML_Up",
+      "mainS": 137738.47203946888,
+      "distM": 0.017981704855441673,
+      "dHdeg": 0.00001840490422345033,
+      "flag": "OK"
+    },
+    {
+      "via": "WKS_XOVER_MX4A",
+      "tip": "end",
+      "tipS": 102.2545,
+      "main": "TML_Down",
+      "mainS": 81645.12071258758,
+      "distM": 0.017436720606496897,
+      "dHdeg": 0.0000886279771047027,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17C",
+      "tip": "end",
+      "tipS": 116.2775,
+      "main": "TML_Up",
+      "mainS": 122145.46459330681,
+      "distM": 0.017434906265472342,
+      "dHdeg": 0.00009627473979719051,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 121769.78204431699,
+      "distM": 0.014365580668803708,
+      "dHdeg": 2.0453956994532954,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "ETS_XOVER_A",
+      "tip": "end",
+      "tipS": 140.9070185,
+      "main": "TML_Down",
+      "mainS": 103304.97950000699,
+      "distM": 0.01347766008462081,
+      "dHdeg": 0.0009111419560321963,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_E1_E3",
+      "tip": "end",
+      "tipS": 2355.5614,
+      "main": "TML_Down",
+      "mainS": 122891.76314381654,
+      "distM": 0.010726540791998867,
+      "dHdeg": 0.00011322014238641325,
+      "flag": "OK"
+    },
+    {
+      "via": "XPHD01",
+      "tip": "end",
+      "tipS": 122.011,
+      "main": "TML_Down",
+      "mainS": 122891.76314381654,
+      "distM": 0.010534898084413907,
+      "dHdeg": 0.000053329723758835196,
+      "flag": "OK"
+    },
+    {
+      "via": "HIK_XOVER_B_X",
+      "tip": "end",
+      "tipS": 98.050506,
+      "main": "TML_Up",
+      "mainS": 92469.22851217566,
+      "distM": 0.009534513309384146,
+      "dHdeg": 0.00022656449057291403,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_HUH_XOVER_B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 102064.40320000701,
+      "distM": 0.008869877903753334,
+      "dHdeg": 0.000009422751297959489,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_LOOP_TRACK",
+      "tip": "end",
+      "tipS": 700.91654,
+      "main": "TML_Up",
+      "mainS": 115195.43976923781,
+      "distM": 0.0077752220802004115,
+      "dHdeg": 0.000488944699822706,
+      "flag": "OK"
+    },
+    {
+      "via": "HEO_XOVER_MX3",
+      "tip": "end",
+      "tipS": 64.6362,
+      "main": "TML_Up",
+      "mainS": 84152.6923127729,
+      "distM": 0.0057908482244156635,
+      "dHdeg": 0.000041671303376179614,
+      "flag": "OK"
+    },
+    {
+      "via": "EWL_HUH_XOVER_A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 102041.34577966802,
+      "distM": 0.005204875066828769,
+      "dHdeg": 0.00003074152420416499,
+      "flag": "OK"
+    },
+    {
+      "via": "TMC_TT_XOVER_4B",
+      "tip": "end",
+      "tipS": 102.2545333,
+      "main": "TML_Down",
+      "mainS": 92178.28682000702,
+      "distM": 0.004606416218440921,
+      "dHdeg": 0.000004619724123723318,
+      "flag": "OK"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C2",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 105477.52874124682,
+      "distM": 0.0037498534480848037,
+      "dHdeg": 3.3984384516141333,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "ETS_XOVER_B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 103164.25277518477,
+      "distM": 0.0026174635537349004,
+      "dHdeg": 1.8863408939218802,
+      "flag": "OK"
+    },
+    {
+      "via": "CIO_POCKET_TRACK_XOVER_A",
+      "tip": "start",
+      "tipS": -10.0491528,
+      "main": "TML_Up",
+      "mainS": 88421.677381124,
+      "distM": 0.002437351828846111,
+      "dHdeg": 0.00012532180349547799,
+      "flag": "OK"
+    },
+    {
+      "via": "TAW_XOVER_MX1B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 91665.70209217805,
+      "distM": 0.0024359798995152167,
+      "dHdeg": 2.0455141658224645,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "PHD_E1_E3",
+      "tip": "start",
+      "tipS": 741.6346,
+      "main": "TML_Down",
+      "mainS": 121278.4411395606,
+      "distM": 0.0016856036279849125,
+      "dHdeg": 1.4320784762121226,
+      "flag": "OK"
+    },
+    {
+      "via": "TMC_TT_XOVER_4A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 92280.39665927323,
+      "distM": 0.0015926892286219124,
+      "dHdeg": 2.0453390799352698,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "PHD_POCKET_TRACK",
+      "tip": "start",
+      "tipS": 21717.1273,
+      "main": "TML_Up",
+      "mainS": 121720.27808193602,
+      "distM": 0.001560707570144642,
+      "dHdeg": 2.0453843139257004,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "ETS_XOVER_B",
+      "tip": "end",
+      "tipS": 135.2272158,
+      "main": "TML_Up",
+      "mainS": 103283.9615830671,
+      "distM": 0.001388763564067342,
+      "dHdeg": 0.00007243323781040206,
+      "flag": "OK"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17F",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 122286.43381075835,
+      "distM": 0.001244636124436024,
+      "dHdeg": 2.0453629189035505,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "KSR_XOVER_MX18A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 123386.36179899552,
+      "distM": 0.0011788206936417236,
+      "dHdeg": 2.5821336659187426,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "PHD_W1",
+      "tip": "start",
+      "tipS": 98.1657,
+      "main": "TML_Up",
+      "mainS": 120638.92840101702,
+      "distM": 0.000896148970808116,
+      "dHdeg": 1.4322825669415846,
+      "flag": "OK"
+    },
+    {
+      "via": "ETS_XOVER_A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 103148.85573839568,
+      "distM": 0.0008554775303792322,
+      "dHdeg": 1.886446002034158,
+      "flag": "OK"
+    },
+    {
+      "via": "WKS_XOVER_MX4A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 81767.71684727674,
+      "distM": 0.000737418495841791,
+      "dHdeg": 2.0455624785292943,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "AUS_POCKET_TRACK_C1",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 105510.38626957107,
+      "distM": 0.0006363930055763842,
+      "dHdeg": 3.4006732273747313,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "TAW_XOVER_MX1A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 91656.6876542882,
+      "distM": 0.0004919625013875013,
+      "dHdeg": 2.045499943502909,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "PHD_POCKET_TRACK_MX17H",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 122843.06672697343,
+      "distM": 0.00047008718609951877,
+      "dHdeg": 2.0453722137123034,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "WKS_XOVER_MX4B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 81747.25342095416,
+      "distM": 0.0004298552422415227,
+      "dHdeg": 2.0454176080519253,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "TMC_TT_XOVER_2",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 92452.55203538136,
+      "distM": 0.00024005838098616755,
+      "dHdeg": 2.9249817766218853,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "HEO_XOVER_MX3",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 84191.86508152928,
+      "distM": 0.00009409854236568515,
+      "dHdeg": 3.399953424835273,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "XTMS01_01",
+      "tip": "end",
+      "tipS": 130.7364484,
+      "main": "TML_Down",
+      "mainS": 139733.03240000698,
+      "distM": 0.0000922077856605627,
+      "dHdeg": 0.000007408372994669646,
+      "flag": "OK"
+    },
+    {
+      "via": "XTMS02_01",
+      "tip": "end",
+      "tipS": 130.7364484,
+      "main": "TML_Up",
+      "mainS": 139703.513000007,
+      "distM": 0.00008284108303200877,
+      "dHdeg": 0.00002480183736964325,
+      "flag": "OK"
+    },
+    {
+      "via": "KSR_XOVER_MX19A",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Up",
+      "mainS": 123959.53778966164,
+      "distM": 0.0000812427556869441,
+      "dHdeg": 5.551615827267066,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "YUL_XOVER_TX22A",
+      "tip": "end",
+      "tipS": 113.1840728,
+      "main": "TML_Up",
+      "mainS": 126573.063600007,
+      "distM": 0.00006571865448317008,
+      "dHdeg": 0.00015425183321370693,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX10A",
+      "tip": "end",
+      "tipS": 179.3230349,
+      "main": "TML_Up",
+      "mainS": 115374.553400007,
+      "distM": 0.000054261227515833695,
+      "dHdeg": 0.000019150616310733142,
+      "flag": "OK"
+    },
+    {
+      "via": "KSR_XOVER_MX19B",
+      "tip": "start",
+      "tipS": 0,
+      "main": "TML_Down",
+      "mainS": 123957.54155679762,
+      "distM": 0.000047615368595205916,
+      "dHdeg": 2.0453440607677913,
+      "flag": "NON_TANGENT"
+    },
+    {
+      "via": "TWW_XOVER_MX9B",
+      "tip": "end",
+      "tipS": 223.7030926,
+      "main": "TML_Up",
+      "mainS": 114548.85830000699,
+      "distM": 0.00004671013303484727,
+      "dHdeg": 0.0000178147121000936,
+      "flag": "OK"
+    },
+    {
+      "via": "TIS_Pocket_Track_TX26B",
+      "tip": "end",
+      "tipS": 302.6254092,
+      "main": "TML_Down",
+      "mainS": 131561.47920009677,
+      "distM": 0.000044473922152415564,
+      "dHdeg": 0.00007410436426591454,
+      "flag": "OK"
+    },
+    {
+      "via": "TIS_Pocket_Track_TX26C",
+      "tip": "end",
+      "tipS": 268.1488242,
+      "main": "TML_Up",
+      "mainS": 131558.33769977442,
+      "distM": 0.000043666575593779465,
+      "dHdeg": 0.00008075646392520386,
+      "flag": "OK"
+    },
+    {
+      "via": "MEF_XOVER_MX5A",
+      "tip": "end",
+      "tipS": 1250.540964,
+      "main": "TML_Up",
+      "mainS": 112007.35090008545,
+      "distM": 0.000027918345527221916,
+      "dHdeg": 0.000001570212798801527,
+      "flag": "OK"
+    },
+    {
+      "via": "TLT_XOVER_MX13A",
+      "tip": "end",
+      "tipS": 2562.597926,
+      "main": "TML_Up",
+      "mainS": 120557.960500007,
+      "distM": 0.00002506296044134903,
+      "dHdeg": 6.267831836339693e-7,
+      "flag": "OK"
+    },
+    {
+      "via": "YUL_XOVER_TX22B",
+      "tip": "end",
+      "tipS": 211.6263129,
+      "main": "TML_Down",
+      "mainS": 126686.39930006178,
+      "distM": 0.000014383531577341728,
+      "dHdeg": 0.000023210911806422967,
+      "flag": "OK"
+    },
+    {
+      "via": "SIH_XOVER_TX31A",
+      "tip": "end",
+      "tipS": 239.0728827,
+      "main": "TML_Up",
+      "mainS": 135137.3872000316,
+      "distM": 0.000012903302398007527,
+      "dHdeg": 0.000009085578889622482,
+      "flag": "OK"
+    },
+    {
+      "via": "MEF_XOVER_MX5B",
+      "tip": "end",
+      "tipS": 1273.276794,
+      "main": "TML_Down",
+      "mainS": 112029.01170000699,
+      "distM": 0.000010181886226519981,
+      "dHdeg": 1.0539281914665887e-7,
+      "flag": "OK"
+    },
+    {
+      "via": "SIH_XOVER_TX31B",
+      "tip": "end",
+      "tipS": 333.1244848,
+      "main": "TML_Down",
+      "mainS": 135254.6088999213,
+      "distM": 0.000008700317442564717,
+      "dHdeg": 0.000005277974468598252,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX10B",
+      "tip": "end",
+      "tipS": 168.2063629,
+      "main": "TML_Down",
+      "mainS": 115365.27630002752,
+      "distM": 0.000003660743527074358,
+      "dHdeg": 0.000027148062356955955,
+      "flag": "OK"
+    },
+    {
+      "via": "TLT_XOVER_MX13B",
+      "tip": "end",
+      "tipS": 2701.381454,
+      "main": "TML_Down",
+      "mainS": 120698.19585902478,
+      "distM": 0.000002454984408789063,
+      "dHdeg": 6.278820271097588e-7,
+      "flag": "OK"
+    },
+    {
+      "via": "NAC_XOVER_MX3B",
+      "tip": "end",
+      "tipS": 145.9441687,
+      "main": "TML_Down",
+      "mainS": 107875.011600007,
+      "distM": 0.0000012273870892496536,
+      "dHdeg": 0.00001634390138030735,
+      "flag": "OK"
+    },
+    {
+      "via": "NAC_XOVER_MX3A",
+      "tip": "end",
+      "tipS": 145.9902695,
+      "main": "TML_Up",
+      "mainS": 107874.24080000698,
+      "distM": 7.748002807668461e-7,
+      "dHdeg": 0.0001246639364456088,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX9A",
+      "tip": "end",
+      "tipS": 198.0184671,
+      "main": "TML_Down",
+      "mainS": 114530.12670000698,
+      "distM": 4.3927269425508706e-7,
+      "dHdeg": 0.00006186409906205264,
+      "flag": "OK"
+    },
+    {
+      "via": "TUM_XOVER_TX32A",
+      "tip": "end",
+      "tipS": 190.9219604,
+      "main": "TML_Down",
+      "mainS": 137363.003700007,
+      "distM": 2.622482014841875e-8,
+      "dHdeg": 0.000010399701923914676,
+      "flag": "OK"
+    },
+    {
+      "via": "TUM_XOVER_TX32A",
+      "tip": "start",
+      "tipS": -0.931841027,
+      "main": "TML_Up",
+      "mainS": 137148.059100007,
+      "distM": 6.985082510494135e-9,
+      "dHdeg": 0.007901049174957852,
+      "flag": "OK"
+    },
+    {
+      "via": "SIH_XOVER_TX31A",
+      "tip": "start",
+      "tipS": -3.577290368,
+      "main": "TML_Down",
+      "mainS": 134918.04960000698,
+      "distM": 6.985027370487935e-9,
+      "dHdeg": 0.001643005849378933,
+      "flag": "OK"
+    },
+    {
+      "via": "SIH_XOVER_TX31B",
+      "tip": "start",
+      "tipS": -1.576579444,
+      "main": "TML_Up",
+      "mainS": 134896.87860000698,
+      "distM": 6.985027370487935e-9,
+      "dHdeg": 0.001183119320921906,
+      "flag": "OK"
+    },
+    {
+      "via": "TLT_XOVER_MX13B",
+      "tip": "start",
+      "tipS": -1945.459625,
+      "main": "TML_Up",
+      "mainS": 116050.245800007,
+      "distM": 6.985009266707763e-9,
+      "dHdeg": 3.5208188179508427e-7,
+      "flag": "OK"
+    },
+    {
+      "via": "TLT_XOVER_MX13A",
+      "tip": "start",
+      "tipS": -1944.785595,
+      "main": "TML_Down",
+      "mainS": 116052.38050000698,
+      "distM": 6.985009266707763e-9,
+      "dHdeg": 1.7541881167962916e-7,
+      "flag": "OK"
+    },
+    {
+      "via": "MEF_XOVER_MX5A",
+      "tip": "start",
+      "tipS": -28.50066428,
+      "main": "TML_Down",
+      "mainS": 110727.42240000698,
+      "distM": 6.98499069290553e-9,
+      "dHdeg": 0.00010590948552233333,
+      "flag": "OK"
+    },
+    {
+      "via": "MEF_XOVER_MX5B",
+      "tip": "start",
+      "tipS": -17.79194404,
+      "main": "TML_Up",
+      "mainS": 110739.206100007,
+      "distM": 6.9849840279171166e-9,
+      "dHdeg": 0.00005376111422194551,
+      "flag": "OK"
+    },
+    {
+      "via": "MOL_EAL_Connection",
+      "tip": "start",
+      "tipS": 30991.97149,
+      "main": "TML_Up",
+      "mainS": 91815.32943000698,
+      "distM": 6.984983318306106e-9,
+      "dHdeg": 0.000025096596114414316,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX10A",
+      "tip": "start",
+      "tipS": -71.412413,
+      "main": "TML_Down",
+      "mainS": 115125.86570000698,
+      "distM": 6.984936144508895e-9,
+      "dHdeg": 0.000035825594706274884,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX10B",
+      "tip": "start",
+      "tipS": -80.6249939,
+      "main": "TML_Up",
+      "mainS": 115114.822600007,
+      "distM": 6.984936144508895e-9,
+      "dHdeg": 0.00001676724056185257,
+      "flag": "OK"
+    },
+    {
+      "via": "A16_S1",
+      "tip": "start",
+      "tipS": -92.8047284,
+      "main": "TML_Down",
+      "mainS": 139269.04620000697,
+      "distM": 6.984932961645206e-9,
+      "dHdeg": 0.00003619636087104619,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX9B",
+      "tip": "start",
+      "tipS": -65.05639745,
+      "main": "TML_Down",
+      "mainS": 114263.32540000699,
+      "distM": 6.984881432404534e-9,
+      "dHdeg": 0.000009080468527026932,
+      "flag": "OK"
+    },
+    {
+      "via": "TWW_XOVER_MX9A",
+      "tip": "start",
+      "tipS": -147.3014006,
+      "main": "TML_Up",
+      "mainS": 114182.510000007,
+      "distM": 6.984781955173728e-9,
+      "dHdeg": 0.00001808771821717614,
+      "flag": "OK"
+    },
+    {
+      "via": "TUM_XOVER_TX32B",
+      "tip": "start",
+      "tipS": -12.7554,
+      "main": "TML_Down",
+      "mainS": 137176.33660000697,
+      "distM": 6.9847787539669894e-9,
+      "dHdeg": 0.00023791214781230806,
+      "flag": "OK"
+    },
+    {
+      "via": "YUL_XOVER_TX22A",
+      "tip": "start",
+      "tipS": -159.9173519,
+      "main": "TML_Down",
+      "mainS": 126314.99750000698,
+      "distM": 6.984672806149021e-9,
+      "dHdeg": 0.000015136599921213605,
+      "flag": "OK"
+    },
+    {
+      "via": "YUL_XOVER_TX22B",
+      "tip": "start",
+      "tipS": -159.9195824,
+      "main": "TML_Up",
+      "mainS": 126300.10150000699,
+      "distM": 6.984672806149021e-9,
+      "dHdeg": 0.000003748719987873739,
+      "flag": "OK"
+    },
+    {
+      "via": "NAC_XOVER_MX3A",
+      "tip": "start",
+      "tipS": -20.47135488,
+      "main": "TML_Down",
+      "mainS": 107708.83650000699,
+      "distM": 6.984629653824621e-9,
+      "dHdeg": 0.0001368446395037287,
+      "flag": "OK"
+    },
+    {
+      "via": "NAC_XOVER_MX3B",
+      "tip": "start",
+      "tipS": -23.58444975,
+      "main": "TML_Up",
+      "mainS": 107704.90190000698,
+      "distM": 6.984629653824621e-9,
+      "dHdeg": 0.00011461205860765937,
+      "flag": "OK"
+    },
+    {
+      "via": "TIS_Pocket_Track",
+      "tip": "start",
+      "tipS": -380.6327222,
+      "main": "TML_Up",
+      "mainS": 130460.52460000699,
+      "distM": 6.983981330225967e-9,
+      "dHdeg": 0.000013814860170903555,
+      "flag": "OK"
+    },
+    {
+      "via": "TIS_Pocket_Track_TX26A",
+      "tip": "start",
+      "tipS": -361.2038404,
+      "main": "TML_Down",
+      "mainS": 130495.76020000699,
+      "distM": 6.983981330225967e-9,
+      "dHdeg": 0.000005734436938929291,
+      "flag": "OK"
+    }
+  ],
+  "kept": [
+    "A16_S1",
+    "A16_S2",
+    "AUS_POCKET_TRACK_C1",
+    "AUS_POCKET_TRACK_C2",
+    "AUS_POCKET_TRACK_C3",
+    "AUS_POCKET_TRACK_C4",
+    "CIO_POCKET_TRACK",
+    "CIO_POCKET_TRACK_XOVER_A",
+    "CIO_POCKET_TRACK_XOVER_B",
+    "ETS_XOVER_A",
+    "ETS_XOVER_B",
+    "EWL_HUH_XOVER_A",
+    "EWL_HUH_XOVER_B",
+    "EWL_KAT_SIDING",
+    "EWL_KAT_XOVER",
+    "HEO_XOVER_MX3",
+    "HHS_Emg_Launching_Track",
+    "HHS_Launching_Track",
+    "HHS_Retreival_Track",
+    "HIK_XOVER_A_X",
+    "HIK_XOVER_B_X",
+    "KSR_XOVER_MX18A",
+    "KSR_XOVER_MX19A",
+    "KSR_XOVER_MX19B",
+    "MEF_XOVER_MX5A",
+    "MEF_XOVER_MX5B",
+    "MOL_EAL_Connection",
+    "NAC_XOVER_MX3A",
+    "NAC_XOVER_MX3B",
+    "PHD_E1_E3",
+    "PHD_POCKET_TRACK",
+    "PHD_POCKET_TRACK_MX17B",
+    "PHD_POCKET_TRACK_MX17C",
+    "PHD_POCKET_TRACK_MX17E",
+    "PHD_POCKET_TRACK_MX17F",
+    "PHD_POCKET_TRACK_MX17G",
+    "PHD_POCKET_TRACK_MX17H",
+    "PHD_SZ",
+    "PHD_W1",
+    "SIH_XOVER_TX31A",
+    "SIH_XOVER_TX31B",
+    "SPHD_E05",
+    "TAW_XOVER_MX1A",
+    "TAW_XOVER_MX1B",
+    "TIS_Pocket_Track",
+    "TIS_Pocket_Track_TX26A",
+    "TIS_Pocket_Track_TX26B",
+    "TIS_Pocket_Track_TX26C",
+    "TLT_XOVER_MX13A",
+    "TLT_XOVER_MX13B",
+    "TMC_TT1",
+    "TMC_TT1_X",
+    "TMC_TT2_X",
+    "TMC_TT_XOVER_2",
+    "TMC_TT_XOVER_4A",
+    "TMC_TT_XOVER_4B",
+    "TML_Down",
+    "TML_Up",
+    "TUM_XOVER_TX32A",
+    "TUM_XOVER_TX32B",
+    "TWW_EMG_SIDING",
+    "TWW_LOOP_TRACK",
+    "TWW_XOVER_MX10A",
+    "TWW_XOVER_MX10B",
+    "TWW_XOVER_MX9A",
+    "TWW_XOVER_MX9B",
+    "WKS_XOVER_MX4A",
+    "WKS_XOVER_MX4B",
+    "XPHD01",
+    "XTMS01_01",
+    "XTMS02_01",
+    "YUL_XOVER_TX22A",
+    "YUL_XOVER_TX22B"
+  ]
+}
