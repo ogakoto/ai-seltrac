@@ -36,6 +36,29 @@ const RADIUS_SIGN_FIXES: Array<{
 ];
 
 /**
+ * Move a control's plan XY only (chainage unchanged). Applied on sheet rows
+ * before sense-normalize — e.g. pull a tip onto a host control.
+ */
+const TIP_XY_MOVES: Array<{
+  name: string;
+  chainage: number;
+  type: string;
+  northing: number;
+  easting: number;
+  note: string;
+}> = [
+  {
+    // Sheet POE becomes normalized POB (TT2 tip). XY-only → TT2 PC@92238.201.
+    name: "TMC_TT_XOVER_3",
+    chainage: 139.2236225,
+    type: "POE",
+    northing: 825411.9763,
+    easting: 835866.4682,
+    note: "POB/POE tip XY → TMC_TT2 PC@92238.201 (chainage unchanged)",
+  },
+];
+
+/**
  * Replace a sheet PI (two-tangent kink) with a circular BV fillet PC→PT.
  * Coordinates / chainages are computed from the PI and its neighbours at
  * apply time (T = R tan(θ/2), L = R θ).
@@ -303,12 +326,30 @@ export function applySheetCorrections(
 ): { alignments: NamedAlignment[]; notes: string[] } {
   const notes: string[] = [];
 
-  // 1) Per-alignment radius + PI fillets; remember fillets by host name.
+  // 1) Per-alignment XY tip moves, radius fixes, PI fillets.
   const fillets = new Map<string, FilletResult>();
   let out: NamedAlignment[] = alignments.map((aln) => {
     let points = aln.points;
     let sheetPoints = aln.sheetPoints;
     let touched = false;
+
+    const xyMoves = TIP_XY_MOVES.filter((f) => f.name === aln.name);
+    if (xyMoves.length) {
+      const applyXy = (p: ControlPoint): ControlPoint => {
+        for (const f of xyMoves) {
+          if (p.type !== f.type) continue;
+          if (Math.abs(p.chainage - f.chainage) > CH_TOL) continue;
+          touched = true;
+          notes.push(
+            `${aln.name}: ${p.type}@${p.chainage.toFixed(2)} XY → N=${f.northing} E=${f.easting} (${f.note})`,
+          );
+          return { ...p, northing: f.northing, easting: f.easting };
+        }
+        return p;
+      };
+      points = points.map(applyXy);
+      sheetPoints = sheetPoints.map(applyXy);
+    }
 
     const radiusFixes = RADIUS_SIGN_FIXES.filter((f) => f.name === aln.name);
     if (radiusFixes.length) {

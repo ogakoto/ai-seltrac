@@ -215,7 +215,26 @@ omit, COMB west-throat trim, and Tai Wai **BV8** PI/tip fillets:
 | Near tips not wired (sep≤5 m) | **1** (`SPHD_E05-TP` end — trap point) |
 | Soft tip stubs after trim (≥8 m) | **0** |
 | Via↔via tips near but unwired | **0** |
-| Nonsensical body overlays (≥50% of shorter, run≥40 m) | **0** |
+| Nonsensical body overlays (≥50% of shorter, run≥40 m) | **0** (see XOVER_3 note) |
+
+### Study: `TMC_TT_XOVER_3` ↔ `TMC_TT2` (overlap flag)
+
+Script: `npx tsx scripts/study_tmc_tt_xover3.mjs`
+
+| | |
+| --- | --- |
+| Role | Scissors **TT2 → TT1** (not a duplicate road) |
+| Controls | `POB@0` → `PC@104.24` (R=490) → `PT@139.22` |
+| Start | On `TMC_TT2` `PT@92194` (sep 0, dH 0°) — wired `tmc_tt_xover_3_start` |
+| End | On `TMC_TT1` (~sep 0.05 m) — wired `tmc_tt_xover_3_end` |
+| On TT2 | **~0–52.5 m** fully coincident (virtual tangent) |
+| Leave | Gradual; by `PC@104` already ~3 m off TT2; end ~4.3 m from TT2 |
+
+**Applied (option A):** sheet tip XY (normalized `POB`, sheet `POE`) moved to
+`TMC_TT2` `PC@92238.201` — **chainage unchanged**. Start now seats on that PC
+(0 cm / 0°); switch `tmc_tt_xover_3_start` → `TT2@92238.20:PC`.  
+`POB→PC` chord ≈60 m vs Δch 104 m (ratio ~0.58) — accepted XY-only tradeoff.
+Durable via `sheetCorrections` `TIP_XY_MOVES`.
 
 ### Accepted (not defects)
 
