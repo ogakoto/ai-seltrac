@@ -3,7 +3,9 @@ import * as THREE from "three";
 
 /** Alignment local (x=east, y=north, z=elev) → Three.js (X, Y-up, Z = -north). */
 export function poseToWorld(pose: Pose): THREE.Vector3 {
-  return new THREE.Vector3(pose.x, pose.z ?? 0, -pose.y);
+  // VA z = inner rail; centreline sits at z + cant/2.
+  const cantM = (pose.cantMm ?? 0) / 1000;
+  return new THREE.Vector3(pose.x, (pose.z ?? 0) + cantM * 0.5, -pose.y);
 }
 
 export function xyToWorld(x: number, y: number, elev = 0): THREE.Vector3 {

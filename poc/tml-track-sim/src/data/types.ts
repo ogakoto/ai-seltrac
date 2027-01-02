@@ -28,6 +28,11 @@ export interface ControlPoint {
   spiralLength?: number;
   /** Signed radius (m); negative = right-hand / CW in sheet convention. */
   radius?: number;
+  /**
+   * Applied cant from HA sheet (mm, unsigned). Curve hand stays in signed R.
+   * Typically labelled on SC (full cant); sparse CC/PC.
+   */
+  cantMm?: number;
   /** Circle centre northing (m), when provided on PC/SC/CC. */
   circleNorthing?: number;
   /** Circle centre easting (m), when provided on PC/SC/CC. */

@@ -10,6 +10,8 @@ export interface VerticalElement {
   g0: number;
   /** Exit grade % (curve); same as g0 on straight. */
   g1: number;
+  /** Rail elev at s0 (m) — required so pose z matches grade (not knot chords). */
+  z0: number;
 }
 
 /** Piecewise vertical profile in continuous chainage (same EQN model as HA). */
@@ -64,6 +66,24 @@ export function gradePercentOnElement(
   if (el.kind === "straight" || Math.abs(el.s1 - el.s0) < 1e-9) return el.g0;
   const t = (Math.min(Math.max(s, el.s0), el.s1) - el.s0) / (el.s1 - el.s0);
   return el.g0 + (el.g1 - el.g0) * t;
+}
+
+/**
+ * Elev on a VA segment — same parabola / grade-tangent model as grade.
+ * Prefer this over linear elevKnots whenever vaElements are present.
+ */
+export function elevOnElement(el: VerticalElement, s: number): number {
+  const z0 = el.z0;
+  if (z0 == null || !Number.isFinite(z0)) {
+    // Legacy hydrate without z0 — caller should fall back to knots.
+    return Number.NaN;
+  }
+  const x = Math.min(Math.max(s, el.s0), el.s1) - el.s0;
+  const L = el.s1 - el.s0;
+  if (el.kind === "straight" || L < 1e-9) {
+    return z0 + (el.g0 / 100) * x;
+  }
+  return parabolaElev(z0, el.g0, el.g1, L, x);
 }
 
 type CurveSeg = {
@@ -159,6 +179,7 @@ export function buildVerticalProfile(
       label: "PVC→PVT (VC)",
       g0: g1,
       g1: g2,
+      z0: pvc.elevation,
     });
   }
   curveSegs.sort((a, b) => a.s0 - b.s0);
@@ -194,6 +215,7 @@ export function buildVerticalProfile(
       label: `${a.type}→${b.type} (grade)`,
       g0: g,
       g1: g,
+      z0: a.elevation,
     });
   }
   elements.sort((a, b) => a.s0 - b.s0 || a.s1 - b.s1);

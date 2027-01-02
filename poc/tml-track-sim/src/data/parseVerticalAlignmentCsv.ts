@@ -1,3 +1,4 @@
+import type { NamedAlignment } from "./types";
 import type {
   NamedVerticalAlignment,
   VerticalControlPoint,
@@ -212,4 +213,74 @@ export function requireVerticalAlignment(
     );
   }
   return found;
+}
+
+function swapVerticalType(t: VerticalPointType): VerticalPointType {
+  if (t === "POB") return "POE";
+  if (t === "POE") return "POB";
+  if (t === "PVC") return "PVT";
+  if (t === "PVT") return "PVC";
+  return t;
+}
+
+/**
+ * Mirror a sheet-sense VA onto an HA that was sense-reversed
+ * (`normalizeNonMainlineToMainSense`). Chainage' = (sMin+sMax) − s,
+ * grades flip sign, PVC↔PVT / POB↔POE; vertical R / crest-sag unchanged.
+ */
+export function reverseVerticalAlignment(
+  aln: NamedVerticalAlignment,
+  haSMin: number,
+  haSMax: number,
+): NamedVerticalAlignment {
+  const S = haSMin + haSMax;
+  const mapPts = (pts: VerticalControlPoint[]): VerticalControlPoint[] =>
+    pts
+      .slice()
+      .reverse()
+      .map((p) => {
+        const q: VerticalControlPoint = {
+          ...p,
+          type: swapVerticalType(p.type),
+          chainage: S - p.chainage,
+        };
+        if (p.gradePercent != null) q.gradePercent = -p.gradePercent;
+        return q;
+      });
+  return {
+    name: aln.name,
+    points: mapPts(aln.points),
+    sheetPoints: mapPts(aln.sheetPoints),
+  };
+}
+
+/**
+ * Remap VA rows for alignments whose HA was MOS-reversed so continuous
+ * stations join the prepared horizontal sense.
+ */
+export function alignVerticalToHorizontalSense(
+  vaAll: NamedVerticalAlignment[],
+  haAll: NamedAlignment[],
+  reversedNames: ReadonlySet<string> | readonly string[],
+): { alignments: NamedVerticalAlignment[]; notes: string[] } {
+  const rev = new Set(reversedNames);
+  const haBy = new Map(haAll.map((a) => [a.name, a]));
+  const notes: string[] = [];
+  const alignments = vaAll.map((va) => {
+    if (!rev.has(va.name)) return va;
+    const ha = haBy.get(va.name);
+    if (!ha?.points.length) {
+      notes.push(
+        `[va] ${va.name}: HA reversed but missing prepared points — VA left in sheet sense`,
+      );
+      return va;
+    }
+    const sMin = ha.points[0].chainage;
+    const sMax = ha.points[ha.points.length - 1].chainage;
+    notes.push(
+      `[va] ${va.name}: remapped VA to match HA sense reverse (S=${(sMin + sMax).toFixed(3)})`,
+    );
+    return reverseVerticalAlignment(va, sMin, sMax);
+  });
+  return { alignments, notes };
 }

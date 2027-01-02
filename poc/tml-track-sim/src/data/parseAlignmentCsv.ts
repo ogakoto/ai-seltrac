@@ -72,6 +72,8 @@ interface RawRow {
   easting?: number;
   spiralLength?: number;
   radius?: number;
+  /** Applied cant mm (unsigned); sheet blank → undefined. */
+  cantMm?: number;
   circleNorthing?: number;
   circleEasting?: number;
   tangentNorthing1?: number;
@@ -83,6 +85,9 @@ interface RawRow {
 function fillGeomFields(pt: ControlPoint, row: RawRow): void {
   if (row.spiralLength != null) pt.spiralLength = row.spiralLength;
   if (row.radius != null && row.radius !== 0) pt.radius = row.radius;
+  if (row.cantMm != null && Number.isFinite(row.cantMm)) {
+    pt.cantMm = Math.abs(row.cantMm);
+  }
   if (row.circleNorthing != null && row.circleEasting != null) {
     pt.circleNorthing = row.circleNorthing;
     pt.circleEasting = row.circleEasting;
@@ -128,6 +133,7 @@ export function parseAlignmentCsv(text: string): NamedAlignment[] {
   const iE = idx(["easting"]);
   const iSpiral = idx(["sprial length", "spiral length"]);
   const iRadius = idx(["radius"]);
+  const iCant = idx(["cant"]);
   const iCy = idx(["circle center y"]);
   const iCx = idx(["circle center x"]);
   const iTn1 = idx(["tangent northing 1"]);
@@ -159,6 +165,7 @@ export function parseAlignmentCsv(text: string): NamedAlignment[] {
       easting: parseNum(cols[iE]),
       spiralLength: iSpiral >= 0 ? parseNum(cols[iSpiral]) : undefined,
       radius: iRadius >= 0 ? parseNum(cols[iRadius]) : undefined,
+      cantMm: iCant >= 0 ? parseNum(cols[iCant]) : undefined,
       circleNorthing: iCy >= 0 ? parseNum(cols[iCy]) : undefined,
       circleEasting: iCx >= 0 ? parseNum(cols[iCx]) : undefined,
       tangentNorthing1: iTn1 >= 0 ? parseNum(cols[iTn1]) : undefined,

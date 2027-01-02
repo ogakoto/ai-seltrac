@@ -13,7 +13,14 @@ import {
 } from "./math";
 import type { Pose, SampledPoint, TrackElement, Vec2 } from "./types";
 import {
+  bankSignFromElement,
+  cantFromKnots,
+  rollFromCantMm,
+  type CantKnot,
+} from "./cantProfile";
+import {
   elevFromKnots,
+  elevOnElement,
   gradeFromKnots,
   gradePercentOnElement,
   vaElementAt,
@@ -54,6 +61,8 @@ export interface AlignmentModel {
   elevKnots?: { s: number; z: number }[];
   /** Sheet VA segments for HUD (mains with VA; omitted on tip-inherited). */
   vaElements?: VerticalElement[];
+  /** Compact cant samples (mm) for hydrate / poseAt roll. */
+  cantKnots?: CantKnot[];
   poseAt(chainage: number): PoseAtResult;
 }
 
@@ -457,6 +466,7 @@ export function poseAtFromElements(
   elements: TrackElement[],
   elevKnots?: { s: number; z: number }[],
   vaElements?: VerticalElement[],
+  cantKnots?: CantKnot[],
 ): AlignmentModel["poseAt"] {
   return (chainage: number) => {
     if (!elements.length) {
@@ -465,6 +475,8 @@ export function poseAtFromElements(
         y: 0,
         z: 0,
         pitch: 0,
+        cantMm: 0,
+        roll: 0,
         heading: 0,
         kappa: 0,
         chainage: 0,
@@ -489,7 +501,7 @@ export function poseAtFromElements(
     let gradePercent = 0;
     if (elevKnots?.length) {
       z = elevFromKnots(elevKnots, s);
-      // Knot chords are a fallback; prefer exact VC g0→g1 below.
+      // Knot chords are a fallback; prefer exact VA element elev/grade below.
       gradePercent = gradeFromKnots(elevKnots, s);
     }
     const ve = vaElementAt(vaElements, s);
@@ -497,6 +509,10 @@ export function poseAtFromElements(
     let gradeTo: number | undefined;
     if (ve) {
       gradePercent = gradePercentOnElement(ve, s);
+      const zExact = elevOnElement(ve, s);
+      // Same segment model as grade — avoids linear elevKnot chords that
+      // keep moving while HUD grade still reads ~0 at PVC.
+      if (Number.isFinite(zExact)) z = zExact;
       if (
         ve.kind === "curve" &&
         Math.abs(ve.g1 - ve.g0) > 1e-6
@@ -506,13 +522,21 @@ export function poseAtFromElements(
       }
     }
     const pitch = Math.atan(gradePercent / 100);
+    const base = evalElement(el, s);
+    const cantMm = cantKnots?.length ? cantFromKnots(cantKnots, s) : 0;
+    const roll = rollFromCantMm(
+      cantMm,
+      bankSignFromElement(el, base.kappa),
+    );
     return {
-      ...evalElement(el, s),
+      ...base,
       chainage: s,
       label: el.label,
       radius: el.radius,
       z,
       pitch,
+      cantMm,
+      roll,
       vaLabel: ve?.label ?? (elevKnots?.length ? "inherited" : "—"),
       gradePercent,
       gradeFrom,
@@ -530,6 +554,7 @@ export function hydrateAlignment(data: AlignmentData): AlignmentModel {
       data.elements,
       data.elevKnots,
       data.vaElements,
+      data.cantKnots,
     ),
   };
 }

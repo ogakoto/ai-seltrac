@@ -1,5 +1,7 @@
 import type { ControlPoint, NamedAlignment } from "./types";
+import type { NamedVerticalAlignment, VerticalControlPoint } from "./verticalTypes";
 import { buildAlignment } from "../geometry/alignment";
+import { buildVerticalProfile } from "../geometry/verticalProfile";
 import { nearestOnTrack } from "../network/trackNetwork";
 
 /**
@@ -238,5 +240,126 @@ export function combineSphdPhdRealigned(
     combined: alignments.filter((a) => combinedNames.has(a.name)),
     omitted,
     notes,
+  };
+}
+
+/**
+ * Sheet VA is named SPHD_*; live HA is COMB_PHD_*. Rename and clip VA to the
+ * prepared COMB span (W11/W12 throat head stays on COMB_PHD_M2 via SPHD_M02 VA).
+ */
+export function aliasSphdVerticalToCombined(
+  vaAlignments: NamedVerticalAlignment[],
+  haAlignments: NamedAlignment[],
+): { alignments: NamedVerticalAlignment[]; notes: string[] } {
+  const neuToComb = new Map(
+    SPHD_PHD_REALIGN_PAIRS.map((p) => [p.neu, p.combined]),
+  );
+  const haByName = new Map(haAlignments.map((a) => [a.name, a]));
+  const notes: string[] = [];
+  const out: NamedVerticalAlignment[] = [];
+
+  for (const va of vaAlignments) {
+    const combName = neuToComb.get(va.name);
+    if (!combName) {
+      out.push(va);
+      continue;
+    }
+    const ha = haByName.get(combName);
+    if (!ha?.points.length) {
+      notes.push(
+        `[va] ${va.name}→${combName}: no prepared HA — keep sheet name`,
+      );
+      out.push(va);
+      continue;
+    }
+    const clipped = clipVerticalToHaSpan(va, ha, combName);
+    out.push(clipped.alignment);
+    if (clipped.note) notes.push(clipped.note);
+  }
+  return { alignments: out, notes };
+}
+
+function clipVerticalToHaSpan(
+  va: NamedVerticalAlignment,
+  ha: NamedAlignment,
+  combName: string,
+): { alignment: NamedVerticalAlignment; note?: string } {
+  const ha0 = ha.points[0].chainage;
+  const ha1 = ha.points[ha.points.length - 1].chainage;
+  const profile = buildVerticalProfile(va);
+  const geom = va.sheetPoints.filter(
+    (p) =>
+      p.type === "POB" ||
+      p.type === "POE" ||
+      p.type === "PVC" ||
+      p.type === "PVI" ||
+      p.type === "PVT",
+  );
+  if (!geom.length) {
+    return { alignment: { ...va, name: combName } };
+  }
+
+  const kept = geom.filter(
+    (p) => p.chainage >= ha0 - 0.05 && p.chainage <= ha1 + 0.05,
+  );
+  const droppedHead = geom.filter((p) => p.chainage < ha0 - 0.05).length;
+  const droppedTail = geom.filter((p) => p.chainage > ha1 + 0.05).length;
+
+  const sheetPoints: VerticalControlPoint[] = [];
+
+  // POB at max(sheet POB, HA start) so throat-trimmed COMB spans stay in-domain.
+  const needSynthPob = !kept.length || kept[0].chainage > ha0 + 0.05;
+  if (needSynthPob) {
+    sheetPoints.push({
+      type: "POB",
+      chainage: ha0,
+      elevation: profile.elevAt(ha0),
+      gradePercent: profile.gradePercentAt(ha0),
+    });
+  }
+
+  for (const p of kept) {
+    if (p.type === "POB" && needSynthPob) continue;
+    if (p.type === "POB" && !needSynthPob && p.chainage < ha0 - 0.05) continue;
+    // If first kept is POB slightly after ha0, still OK; if POB before was
+    // dropped, needSynthPob already added HA-start POB.
+    if (
+      sheetPoints.length &&
+      Math.abs(sheetPoints[sheetPoints.length - 1].chainage - p.chainage) < 1e-6
+    ) {
+      continue;
+    }
+    if (p.type === "POE") continue; // rebuild POE below
+    sheetPoints.push({ ...p });
+  }
+
+  // POE at HA end when COMB has old PHD tail beyond SPHD VA; else sheet POE.
+  const sheetPoe = geom.find((p) => p.type === "POE");
+  const poeS = ha1;
+  const poeZ = profile.elevAt(Math.min(poeS, profile.sMax));
+  const poeG = profile.gradePercentAt(Math.min(poeS, profile.sMax));
+  sheetPoints.push({
+    type: "POE",
+    chainage: poeS,
+    elevation: sheetPoe?.elevation != null && poeS <= profile.sMax + 0.05
+      ? sheetPoe.elevation
+      : poeZ,
+    gradePercent: sheetPoe?.gradePercent ?? poeG,
+  });
+
+  const points = sheetPoints.filter(
+    (p) =>
+      p.type === "POB" ||
+      p.type === "POE" ||
+      p.type === "PVC" ||
+      p.type === "PVI" ||
+      p.type === "PVT",
+  );
+
+  const note = `[va] ${va.name}→${combName}: clip head=${droppedHead} tail=${droppedTail} → ${points[0]?.chainage.toFixed(2)}…${points.at(-1)?.chainage.toFixed(2)}`;
+
+  return {
+    alignment: { name: combName, points, sheetPoints },
+    note,
   };
 }

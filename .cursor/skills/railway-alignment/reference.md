@@ -92,13 +92,41 @@ z(x) = z_{\mathrm{PVC}} + \frac{g_1}{100}x + \frac{g_2-g_1}{200\,L}x^2
 with sheet \(R\) and \(L=|R|A/100\) (symmetric limbs). Hold as-built level on
 existing stations when design datum differs by cm.
 
+## Cant / superelevation (TML HA)
+
+Sheet **Cant** is applied cant in **millimetres** (unsigned). Gauge
+\(G = 1.435\,\mathrm{m}\).
+
+\[
+\phi = \atantwo(c_{\mathrm{m}}, G) \approx \frac{c_{\mathrm{mm}}}{1000\,G}
+\quad\text{(small-angle OK for display)}
+\]
+
+**Outer rail up / inner datum:** inner rail at VA \(z\); outer at \(z + c\);
+track centreline at \(z + c/2\); bank into curve with \(\mathrm{sign}(\kappa)\).
+
+| Element | Cant model |
+| --- | --- |
+| TS→SC | \(0 \rightarrow C\) |
+| Arc | constant \(C\) |
+| CS→SC (compound mid, no SS) | \(C_1 \rightarrow C_2\) |
+| CS→ST | \(C \rightarrow 0\) |
+| SS | \(C = 0\) and \(\kappa = 0\) at join |
+| CC, \(C_L = C_R\) | hold \(C\) |
+| Named run-out (drawing) | linear on stated chainage interval |
+
+Abrupt = ΔC across a joint with no spiral/run-out to absorb it. Walk:
+`.local/cant_spiral_exceptions.md`. **PHD_W1:** hold 25 mm CS@238.59–SC@253.59;
+run-out 20→0 from CC@2619.70 to PT@2631.82.
+
 ## Correction layering
 
 1. `omitLegacyAlignments` — drop names/prefixes  
-2. `sheetCorrections` — R-hand, PI fillets, tip extends  
+2. `sheetCorrections` — R-hand, PI fillets, tip extends (+ future cant holds/run-outs)  
 3. `normalizeNonMainlineToMainSense` — reverse opposed vias  
 4. `combineSphdPhdRealigned` — overlays + throat trims  
-5. Network tip stubs / via-via snaps  
+5. Network tip stubs / via-via snaps / through-continuity joins  
 6. VA CSV walk fixes + `applyVerticalElevationToNetwork`  
+7. Cant profile from HA + drawing notes → `cantKnots` / roll (when wired)  
 
 Keep corrections **idempotent** and **noted** (string notes on points / ANALYSIS).

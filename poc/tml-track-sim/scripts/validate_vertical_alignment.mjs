@@ -7,12 +7,77 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseAlignmentCsv } from "../src/data/parseAlignmentCsv.ts";
-import { parseVerticalAlignmentCsv } from "../src/data/parseVerticalAlignmentCsv.ts";
+import { prepareTmlAlignments } from "../src/data/prepareTmlAlignments.ts";
+import { aliasSphdVerticalToCombined } from "../src/data/combineSphdPhd.ts";
+import {
+  alignVerticalToHorizontalSense,
+  parseVerticalAlignmentCsv,
+} from "../src/data/parseVerticalAlignmentCsv.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, ".local");
+/** Required mains — always expected in both HA and VA. */
 const MAIN_NAMES = ["TML_Up", "TML_Down"];
+/** Extra named roads that now carry VA (validate when present). */
+const EXTRA_VA_NAMES = [
+  "TMC_TT1",
+  "TMC_TT2",
+  "CIO_POCKET_TRACK",
+  "HHS_Launching_Track",
+  "HHS_Retreival_Track",
+  "HHS_Emg_Launching_Track",
+  "HHS_Cleaning_Track",
+  "HHS_Stabling_Siding_1",
+  "HHS_Stabling_Siding_2",
+  "HHS_Stabling_Siding_3",
+  "HHS_Stabling_Siding_4",
+  "HHS_Stabling_Siding_5",
+  "HHS_Stabling_Siding_6",
+  "HHS_Stabling_Siding_7",
+  "HHS_Stabling_Siding_8",
+  "HHS_Stabling_Siding_9",
+  "HHS_Stabling_Siding_10",
+  "HHS_Stabling_Siding_11",
+  "HHS_Inspection_Track",
+  "EWL_KAT_SIDING",
+  "EWL_KAT_XOVER",
+  "EWL_HUH_XOVER_A",
+  "EWL_HUH_XOVER_B",
+  "AUS_POCKET_TRACK",
+  "TWW_LOOP_TRACK",
+  "TWW_EMG_SIDING",
+  "PHD_POCKET_TRACK",
+  "PHD_W1",
+  "PHD_W2",
+  "PHD_SZ",
+  "PHD_W5",
+  "PHD_W4",
+  "PHD_W3",
+  "PHD_EW1",
+  "PHD_W6",
+  "PHD_W7",
+  "PHD_W8",
+  "PHD_W9",
+  "PHD_W10",
+  "COMB_PHD_W11",
+  "COMB_PHD_W12",
+  "COMB_PHD_M2",
+  "SPHD_E05",
+  "SPHD_E05-TP",
+  "SPHD_E03",
+  "SPHD_E04",
+  "SPHD_E06",
+  "SPHD_E07",
+  "SPHD_E08",
+  "SPHD_E09",
+  "SPHD_E10",
+  "SPHD_E11",
+  "A16_S1",
+  "A16_S2",
+  "KSR_XOVER_MX18A",
+  "TIS_Pocket_Track",
+  "TIS_Pocket_Track_TX26A",
+];
 
 /** Grade continuity / sheet-vs-derived (percent). */
 const GRADE_EPS = 0.001;
@@ -616,8 +681,23 @@ const vaText = readFileSync(
 );
 const haText = readFileSync(join(root, "src/data/tml_alignment.csv"), "utf8");
 
-const vaAll = parseVerticalAlignmentCsv(vaText);
-const haAll = parseAlignmentCsv(haText);
+const prepared = prepareTmlAlignments(haText);
+const haAll = prepared.alignments;
+const vaAligned = alignVerticalToHorizontalSense(
+  parseVerticalAlignmentCsv(vaText),
+  haAll,
+  prepared.reversed,
+);
+const vaAliased = aliasSphdVerticalToCombined(vaAligned.alignments, haAll);
+const vaAll = vaAliased.alignments;
+for (const note of vaAligned.notes) {
+  const name = note.match(/\[va\]\s+(\S+):/)?.[1] ?? "*";
+  add("info", "va_sense_remap", name, note);
+}
+for (const note of vaAliased.notes) {
+  const name = note.match(/\[va\]\s+(\S+)/)?.[1]?.replace(/→.*/, "") ?? "*";
+  add("info", "va_sphd_comb_alias", name, note);
+}
 
 const vaNames = new Set(vaAll.map((a) => a.name));
 const haNames = new Set(haAll.map((a) => a.name));
@@ -644,7 +724,14 @@ for (const n of MAIN_NAMES) {
   }
 }
 
-for (const name of MAIN_NAMES) {
+const validateNames = [
+  ...MAIN_NAMES,
+  ...EXTRA_VA_NAMES.filter((n) => vaNames.has(n)),
+  ...[...vaNames].filter(
+    (n) => !MAIN_NAMES.includes(n) && !EXTRA_VA_NAMES.includes(n) && haNames.has(n),
+  ),
+];
+for (const name of validateNames) {
   const va = vaAll.find((a) => a.name === name);
   const ha = haAll.find((a) => a.name === name);
   if (!va || !ha) continue;
@@ -676,10 +763,10 @@ lines.push(`| fail | ${counts.fail} |`);
 lines.push(`| warn | ${counts.warn} |`);
 lines.push(`| info | ${counts.info} |`);
 lines.push("");
-lines.push("### Join to horizontal (mains)");
+lines.push("### Join to horizontal");
 lines.push("");
 lines.push(
-  "- VA covers **TML_Up** / **TML_Down** only; all other HA alignments have no VA (expected).",
+  `- Validated: ${validateNames.map((n) => `\`${n}\``).join(", ")}. Other HA roads without VA remain expected until supplied.`,
 );
 lines.push(
   "- Continuous chainage spans match HA 100% (identical start/end after EQN).",
@@ -890,7 +977,7 @@ if (codes.length) {
   console.log("  no fail/warn findings");
 }
 
-for (const name of MAIN_NAMES) {
+for (const name of validateNames) {
   const va = vaAll.find((a) => a.name === name);
   if (!va) continue;
   const tc = typeCounts(va.sheetPoints);

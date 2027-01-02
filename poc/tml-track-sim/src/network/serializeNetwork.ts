@@ -47,6 +47,7 @@ export function serializeTrackNetwork(
       residuals: t.residuals,
       elevKnots: t.elevKnots,
       vaElements: t.vaElements,
+      cantKnots: t.cantKnots,
     };
   }
   return {

@@ -71,6 +71,7 @@ export function createTrainMesh(opts: TrainMeshOptions = {}): THREE.Group {
     new THREE.BoxGeometry(2.4, 1.1, 0.12),
     glass,
   );
+  windshield.name = "windshield";
   windshield.position.set(0, 2.55, -7.45);
   group.add(windshield);
 
@@ -115,9 +116,10 @@ export function createTrainMesh(opts: TrainMeshOptions = {}): THREE.Group {
   headlamp.position.set(0, 1.35, -7.55);
   group.add(headlamp);
 
+  // Just ahead of the windshield (z≈−7.45) so the nose/body don't fill the view.
   const cabAnchor = new THREE.Object3D();
   cabAnchor.name = "cabAnchor";
-  cabAnchor.position.set(0, 2.7, -6.8);
+  cabAnchor.position.set(0, 2.65, -7.85);
   group.add(cabAnchor);
 
   const chaseAnchor = new THREE.Object3D();
@@ -136,6 +138,9 @@ const _fwd = new THREE.Vector3();
  * Yaw: lookAt on the horizontal forward, then +π (chase/cab −Z convention).
  * Pitch: local rotateX from VA grade — positive grade / +chainage → nose up;
  * reverse travel flips pitch so the nose follows the rail.
+ * Roll: local rotateZ from cant (outer rail up in world). Pose.roll is
+ * chainage-invariant; after the reverse yaw the local frame is flipped, so
+ * apply roll * travelDir so the same world side stays high.
  */
 export function syncTrainMesh(
   mesh: THREE.Group,
@@ -156,6 +161,10 @@ export function syncTrainMesh(
   // After π, local −Z is travel forward. +rotateX tips −Z toward +Y (nose up).
   const pitch = (pose.pitch ?? 0) * travelDir;
   if (Math.abs(pitch) > 1e-6) mesh.rotateX(pitch);
+
+  // Outer-up in world: flip local roll when travel yaw is reversed.
+  const roll = (pose.roll ?? 0) * travelDir;
+  if (Math.abs(roll) > 1e-6) mesh.rotateZ(roll);
 
   if (smooth < 1 && mesh.userData.orientInit) {
     _targetQuat.copy(mesh.quaternion);

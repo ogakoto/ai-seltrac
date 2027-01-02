@@ -13,6 +13,13 @@ export interface Pose extends Vec2 {
   z?: number;
   /** Grade pitch (rad), atan(grade%/100); 0 if flat / unknown. */
   pitch?: number;
+  /** Applied cant magnitude (mm, unsigned). */
+  cantMm?: number;
+  /**
+   * Bank into curve (rad): atan(cant_m / G) * sign(κ). Outer rail up.
+   * Does not flip with travel sense.
+   */
+  roll?: number;
 }
 
 export type ElementKind = "straight" | "clothoid" | "arc";

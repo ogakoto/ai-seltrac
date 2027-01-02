@@ -73,6 +73,30 @@ const JOIN_SNAP_M = 2.0;
 /** Single-tip pocket/siding joins — keep tighter to skip plan-only approaches. */
 const TIP_JOIN_SNAP_M = 1.0;
 const TIP_JOIN_DH_DEG = 2.0;
+
+/**
+ * Tip seams that are through-running (same physical road continues under two
+ * sheet names) — not turnouts. Wire with unconditional transfers; no SwitchDef.
+ * Extended stub trim collapses duplicate overlap to a single PC≡PC seam.
+ */
+export const THROUGH_CONTINUITY_PAIRS: ReadonlyArray<{
+  a: string;
+  b: string;
+}> = [
+  { a: "TMC_TT1", b: "TMC_Permanent_Way_Siding_1" },
+  { a: "TMC_TT2", b: "TMC_Stabling_Track_2" },
+];
+
+function throughPartner(
+  trackId: string,
+  otherId: string,
+): boolean {
+  return THROUGH_CONTINUITY_PAIRS.some(
+    (p) =>
+      (p.a === trackId && p.b === otherId) ||
+      (p.b === trackId && p.a === otherId),
+  );
+}
 /** Generic control search radius (UI / helpers). */
 const CONTROL_SNAP_M = 0.75;
 /**
@@ -443,6 +467,74 @@ export function trimViaTipStubs(
   return { model, notes };
 }
 
+/**
+ * For through-continuity pairs, keep trimming tip segments that still lie on
+ * the partner (even when the tip is already PC/PT) until a single seam remains.
+ */
+export function trimThroughContinuityOverlaps(
+  tracks: Record<string, AlignmentModel>,
+): { notes: string[] } {
+  const notes: string[] = [];
+
+  const trimEndWhileOn = (
+    branchId: string,
+    hostId: string,
+  ): boolean => {
+    const branch = tracks[branchId];
+    const host = tracks[hostId];
+    if (!branch || !host) return false;
+    const ctrls = branch.controlLocal;
+    if (ctrls.length < 2) return false;
+    const tip = ctrls[ctrls.length - 1];
+    const inner = ctrls[ctrls.length - 2];
+    if (inner.chainage <= branch.sMin + 1e-3) return false;
+    if (!segmentFullyOnHost(branch, inner.chainage, tip.chainage, host)) {
+      return false;
+    }
+    const len = Math.abs(tip.chainage - inner.chainage);
+    tracks[branchId] = truncateAlignment(branch, inner.chainage);
+    notes.push(
+      `${branchId}: through-trim end ${tip.type}→${inner.type} (${len.toFixed(1)}m on ${hostId}); tip now ${inner.type}@${inner.chainage.toFixed(2)}`,
+    );
+    return true;
+  };
+
+  const trimStartWhileOn = (
+    branchId: string,
+    hostId: string,
+  ): boolean => {
+    const branch = tracks[branchId];
+    const host = tracks[hostId];
+    if (!branch || !host) return false;
+    const ctrls = branch.controlLocal;
+    if (ctrls.length < 2) return false;
+    const tip = ctrls[0];
+    const inner = ctrls[1];
+    if (inner.chainage >= branch.sMax - 1e-3) return false;
+    if (!segmentFullyOnHost(branch, tip.chainage, inner.chainage, host)) {
+      return false;
+    }
+    const len = Math.abs(inner.chainage - tip.chainage);
+    tracks[branchId] = truncateAlignmentStart(branch, inner.chainage);
+    notes.push(
+      `${branchId}: through-trim start ${tip.type}→${inner.type} (${len.toFixed(1)}m on ${hostId}); tip now ${inner.type}@${inner.chainage.toFixed(2)}`,
+    );
+    return true;
+  };
+
+  for (let pass = 0; pass < 6; pass++) {
+    let changed = false;
+    for (const { a, b } of THROUGH_CONTINUITY_PAIRS) {
+      if (trimEndWhileOn(a, b)) changed = true;
+      if (trimEndWhileOn(b, a)) changed = true;
+      if (trimStartWhileOn(a, b)) changed = true;
+      if (trimStartWhileOn(b, a)) changed = true;
+    }
+    if (!changed) break;
+  }
+  return { notes };
+}
+
 function shortTrack(id: string): string {
   return id.replace(/^TML_/, "").replace(/_/g, " ");
 }
@@ -609,6 +701,11 @@ function addTipJoin(
     hostId: string;
     tip: "start" | "end";
     join: JoinHit;
+    /**
+     * Through-running continuity (same road, two sheet names): both ways
+     * unconditional, no SwitchDef. Default = turnout (host stay / enter via).
+     */
+    through?: boolean;
   },
 ): boolean {
   const via = net.tracks[opts.viaId];
@@ -616,28 +713,31 @@ function addTipJoin(
   const viaS = opts.tip === "start" ? via.sMin : via.sMax;
   const viaDirOut: 1 | -1 = opts.tip === "start" ? -1 : 1;
   const viaDirIn: 1 | -1 = opts.tip === "start" ? 1 : -1;
+  const through = !!opts.through;
 
   console.info(
-    `[${opts.id}] ${opts.hostId}@${opts.join.s.toFixed(2)}` +
+    `[${opts.id}${through ? " through" : ""}] ${opts.hostId}@${opts.join.s.toFixed(2)}` +
       `${opts.join.controlType ? `:${opts.join.controlType}` : ""} ` +
       `↔ ${opts.viaId}:${opts.tip} ` +
       `(${opts.join.dist.toFixed(3)}m / ${opts.join.dH.toFixed(2)}°` +
       `${opts.join.onControl ? " CTRL" : ""})`,
   );
 
-  net.positions[opts.id] = "normal";
-  net.switches.push({
-    id: opts.id,
-    name: opts.name,
-    trackId: opts.hostId,
-    chainage: opts.join.s,
-    x: opts.join.x,
-    y: opts.join.y,
-    controlType: opts.join.controlType,
-    controlTrackId: opts.join.controlTrackId,
-    normalLabel: `Stay ${shortTrack(opts.hostId)}`,
-    reverseLabel: `Enter ${shortTrack(opts.viaId)}`,
-  });
+  if (!through) {
+    net.positions[opts.id] = "normal";
+    net.switches.push({
+      id: opts.id,
+      name: opts.name,
+      trackId: opts.hostId,
+      chainage: opts.join.s,
+      x: opts.join.x,
+      y: opts.join.y,
+      controlType: opts.join.controlType,
+      controlTrackId: opts.join.controlTrackId,
+      normalLabel: `Stay ${shortTrack(opts.hostId)}`,
+      reverseLabel: `Enter ${shortTrack(opts.viaId)}`,
+    });
+  }
 
   const host = net.tracks[opts.hostId];
   const tipPose = via.poseAt(viaS);
@@ -646,7 +746,8 @@ function addTipJoin(
     travelHeading(tipPose.heading, viaDirOut),
     hostPose.heading,
   );
-  // Facing host approach only — trailing (converging) must not divert onto the via.
+  // Facing host approach — for turnouts, trailing must not divert onto the via.
+  // For through continuity, both travel senses hop unconditionally.
   const facingHostDir = matchingDir(
     travelHeading(tipPose.heading, viaDirIn),
     hostPose.heading,
@@ -664,7 +765,7 @@ function addTipJoin(
     unconditional: true,
     label: `${opts.name} exit`,
   });
-  // Enter via from host when reverse (facing points only)
+  // Enter via from host: reverse-gated for turnouts; always for through.
   net.transfers.push({
     id: `${opts.id}_enter`,
     fromTrack: opts.hostId,
@@ -673,8 +774,9 @@ function addTipJoin(
     toTrack: opts.viaId,
     toS: viaS,
     toDir: viaDirIn,
-    switchId: opts.id,
-    when: "reverse",
+    ...(through
+      ? { unconditional: true }
+      : { switchId: opts.id, when: "reverse" as const }),
     label: `${opts.name} enter`,
   });
 
@@ -830,6 +932,16 @@ export function buildTrackNetwork(
     if (!changed) break;
   }
 
+  // 2b) Through-continuity pairs: collapse remaining tip-on-partner overlap
+  //     (PC→PT still coincident after POB/POE stub trim) to one seam.
+  {
+    const { notes } = trimThroughContinuityOverlaps(tracks);
+    for (const n of notes) {
+      console.info(`[trim] ${n}`);
+      trimmed++;
+    }
+  }
+
   // 3) Wire joins using trimmed tips
   for (const via of vias) {
     const model = tracks[via.name];
@@ -949,6 +1061,7 @@ export function buildTrackNetwork(
     trackOrder.push(via.name);
     for (const t of tips) {
       const tipId = `${idBase}_${t.tip}`;
+      const through = throughPartner(via.name, t.mainId);
       const ok = addTipJoin(bag, {
         id: tipId,
         name: `${pretty} (${t.tip})`,
@@ -956,13 +1069,14 @@ export function buildTrackNetwork(
         hostId: t.mainId,
         tip: t.tip,
         join: t.join,
+        through,
       });
       if (ok) {
         wiredTip++;
         if (!t.join.onControl) {
           offControl++;
           warnings.push(
-            `${via.name} ${t.tip} switch not on host control (${t.mainId} @${t.join.s.toFixed(2)})`,
+            `${via.name} ${t.tip} ${through ? "through-join" : "switch"} not on host control (${t.mainId} @${t.join.s.toFixed(2)})`,
           );
         }
       }
@@ -1002,6 +1116,7 @@ export function buildTrackNetwork(
       }
       if (!best) continue;
       const tipId = `${idBase}_${tip}`;
+      const through = throughPartner(viaName, best.hostId);
       const ok = addTipJoin(bag, {
         id: tipId,
         name: `${pretty} (${tip})`,
@@ -1009,6 +1124,7 @@ export function buildTrackNetwork(
         hostId: best.hostId,
         tip,
         join: best.join,
+        through,
       });
       if (ok) {
         wiredViaVia++;
@@ -1016,7 +1132,7 @@ export function buildTrackNetwork(
         if (!best.join.onControl) {
           offControl++;
           warnings.push(
-            `${viaName} ${tip} switch not on host control (${best.hostId} @${best.join.s.toFixed(2)})`,
+            `${viaName} ${tip} ${through ? "through-join" : "switch"} not on host control (${best.hostId} @${best.join.s.toFixed(2)})`,
           );
         }
       }

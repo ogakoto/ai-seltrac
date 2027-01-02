@@ -5,6 +5,7 @@ import {
   applyVerticalElevationToNetwork,
   profilesFromVerticalCsv,
 } from "./applyVerticalElevation";
+import { applyCantToNetwork } from "./applyCant";
 import { buildTrackNetwork } from "../network/trackNetwork";
 import type { TmlRuntime } from "./tmlRuntime";
 
@@ -12,8 +13,16 @@ import type { TmlRuntime } from "./tmlRuntime";
 export function loadLiveRuntime(): TmlRuntime {
   const prepared = prepareTmlAlignments(csvText);
   let network = buildTrackNetwork(prepared.alignments, 2);
-  const profiles = profilesFromVerticalCsv(vaCsvText);
-  network = applyVerticalElevationToNetwork(network, profiles);
+  const profiles = profilesFromVerticalCsv(vaCsvText, {
+    haAlignments: prepared.alignments,
+    reversedNames: prepared.reversed,
+  });
+  network = applyVerticalElevationToNetwork(
+    network,
+    profiles,
+    prepared.alignments,
+  );
+  network = applyCantToNetwork(network, prepared.alignments);
   return {
     mode: "live",
     network,
@@ -26,6 +35,7 @@ export function loadLiveRuntime(): TmlRuntime {
       profiles.size
         ? `vertical alignment on ${[...profiles.keys()].join(", ")}`
         : "",
+      "HA cant → pose.roll (outer rail up)",
     ].filter(Boolean),
   };
 }

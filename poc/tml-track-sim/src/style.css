@@ -352,58 +352,6 @@ button:hover {
   line-height: 1.45;
 }
 
-.switch-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.switch-btn {
-  display: grid;
-  gap: 0.15rem;
-  text-align: left;
-  border-radius: 12px;
-  padding: 0.55rem 0.75rem;
-  min-width: 9.5rem;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-}
-
-.switch-btn:hover {
-  background: #fff;
-  transform: translateY(-1px);
-}
-
-.switch-btn .sw-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.switch-btn .sw-pos {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-}
-
-.switch-btn.normal {
-  border-color: rgba(31, 111, 139, 0.45);
-  box-shadow: inset 3px 0 0 #1f6f8b;
-}
-
-.switch-btn.normal .sw-pos {
-  color: #1f6f8b;
-}
-
-.switch-btn.reverse {
-  border-color: rgba(196, 92, 38, 0.5);
-  box-shadow: inset 3px 0 0 #c45c26;
-}
-
-.switch-btn.reverse .sw-pos {
-  color: #c45c26;
-}
-
 .cp-toolbar {
   display: flex;
   flex-wrap: wrap;

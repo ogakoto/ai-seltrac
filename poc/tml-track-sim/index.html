@@ -48,8 +48,16 @@
             <span class="value" id="hud-va-element">—</span>
           </div>
           <div class="metric">
+            <span class="label">Elev</span>
+            <span class="value" id="hud-elev">—</span>
+          </div>
+          <div class="metric">
             <span class="label">Grade</span>
             <span class="value" id="hud-grade">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">Cant</span>
+            <span class="value" id="hud-cant">—</span>
           </div>
           <div class="metric">
             <span class="label">Nearest switch</span>
@@ -78,7 +86,7 @@
           <p class="hint">
             <kbd>W</kbd>/<kbd>↑</kbd> accel · <kbd>S</kbd>/<kbd>↓</kbd> brake ·
             <kbd>Space</kbd> stop · <kbd>T</kbd> toggle nearest switch · legend
-            highlight · click switch / panel · drag pan · scroll zoom
+            highlight · click switch · drag pan · scroll zoom
           </p>
           <div class="buttons">
             <button type="button" id="btn-reset">Reset train</button>
@@ -94,16 +102,6 @@
           </div>
         </div>
       </main>
-
-      <section class="switch-panel" aria-label="Switch levers">
-        <h2>Switches</h2>
-        <p class="switch-help">
-          <strong>NORMAL</strong> stays on the through route.
-          <strong>REVERSE</strong> takes the crossover. Auto-detected from tips
-          that snap onto opposite mains within 2&nbsp;m.
-        </p>
-        <div id="switch-list" class="switch-list"></div>
-      </section>
 
       <section class="switch-panel" aria-label="Data warnings">
         <h2>Alignment warnings</h2>

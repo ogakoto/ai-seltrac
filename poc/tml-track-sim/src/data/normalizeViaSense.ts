@@ -70,13 +70,22 @@ function reversePointList(points: ControlPoint[]): ControlPoint[] {
       return q;
     });
 
-  // Radius lived on the curve *start* in the old sense. After reverse, the old
-  // end becomes the new start — move R there and flip hand.
+  // Radius / cant lived on the curve *start* in the old sense. After reverse,
+  // the old end becomes the new start — move R there (flip hand) and remount
+  // unsigned cantMm (do not invent signed sheet cant).
+  for (const p of out) {
+    p.cantMm = undefined;
+  }
   for (let i = 0; i < n - 1; i++) {
     const a = points[i];
     const b = points[i + 1];
     const r = a.radius ?? b.radius;
-    if (r == null || r === 0) continue;
+    const cant =
+      a.cantMm != null
+        ? Math.abs(a.cantMm)
+        : b.cantMm != null
+          ? Math.abs(b.cantMm)
+          : undefined;
     const isCurve =
       (a.type === "PC" && b.type === "PT") ||
       (a.type === "SC" && (b.type === "CS" || b.type === "PT" || b.type === "CC")) ||
@@ -85,7 +94,8 @@ function reversePointList(points: ControlPoint[]): ControlPoint[] {
     if (!isCurve) continue;
     // Old end b → new index n-1-(i+1); that point is the new curve start.
     const newStartIdx = n - 1 - (i + 1);
-    out[newStartIdx].radius = -r;
+    if (r != null && r !== 0) out[newStartIdx].radius = -r;
+    if (cant != null) out[newStartIdx].cantMm = cant;
   }
 
   // Spiral lengths: keep on the same physical vertex (already on out via clone).

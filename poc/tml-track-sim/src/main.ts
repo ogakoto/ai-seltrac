@@ -70,12 +70,13 @@ const hudSpeed = document.querySelector("#hud-speed")!;
 const hudElement = document.querySelector("#hud-element")!;
 const hudRadius = document.querySelector("#hud-radius")!;
 const hudVaElement = document.querySelector("#hud-va-element")!;
+const hudElev = document.querySelector("#hud-elev")!;
 const hudGrade = document.querySelector("#hud-grade")!;
+const hudCant = document.querySelector("#hud-cant")!;
 const hudSwitch = document.querySelector("#hud-switch")!;
 const hudSync = document.querySelector<HTMLElement>("#hud-sync")!;
 const chkLabels = document.querySelector<HTMLInputElement>("#chk-labels")!;
 const chkRawCh = document.querySelector<HTMLInputElement>("#chk-raw-ch")!;
-const switchList = document.querySelector("#switch-list")!;
 const warnBox = document.querySelector("#warn-list");
 const cpAlign = document.querySelector<HTMLSelectElement>("#cp-align")!;
 const cpBody = document.querySelector<HTMLTableSectionElement>("#cp-body")!;
@@ -127,13 +128,11 @@ function applyPositionsSnapshot(
   for (const [id, pos] of Object.entries(positions)) {
     setSwitch(network, id, pos);
   }
-  renderSwitchPanel();
 }
 
 function throwLocal(switchId: string): SwitchPosition {
   const pos = toggleSwitch(network, switchId);
   sync.sendSwitchSet(switchId, pos);
-  renderSwitchPanel();
   return pos;
 }
 
@@ -204,7 +203,6 @@ sync.setHandlers({
   },
   onSwitchSet: (msg) => {
     setSwitch(network, msg.switchId, msg.position);
-    renderSwitchPanel();
   },
   onTrainPose: (msg) => {
     if (msg.from === sync.clientId) return;
@@ -246,23 +244,6 @@ function resetTrain(): void {
   followTrain = true;
 }
 
-function renderSwitchPanel(): void {
-  switchList.innerHTML = "";
-  for (const sw of network.switches) {
-    const pos = network.positions[sw.id] ?? "normal";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `switch-btn ${pos}`;
-    btn.dataset.switchId = sw.id;
-    btn.innerHTML = `<span class="sw-name">${sw.name}</span><span class="sw-pos">${pos === "reverse" ? "REVERSE" : "NORMAL"}</span>`;
-    btn.title = pos === "reverse" ? sw.reverseLabel : sw.normalLabel;
-    btn.addEventListener("click", () => {
-      throwLocal(sw.id);
-    });
-    switchList.appendChild(btn);
-  }
-}
-
 function focusHighlighted(): void {
   if (!highlightedTracks.size) return;
   const rect = canvas.getBoundingClientRect();
@@ -292,7 +273,9 @@ function renderTrackLegend(): void {
   legendList.innerHTML = "";
   btnClearHighlight.hidden = highlightedTracks.size === 0;
 
-  const rows = [...network.trackOrder].sort((a, b) => a.localeCompare(b));
+  const rows = [...network.trackOrder].sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }),
+  );
 
   for (const id of rows) {
     const btn = document.createElement("button");
@@ -329,7 +312,11 @@ function populateCpAlignSelect(): void {
   allOpt.value = "*";
   allOpt.textContent = `All alignments (${total} pts)`;
   cpAlign.appendChild(allOpt);
-  const names = alignments.map((a) => a.name).sort((a, b) => a.localeCompare(b));
+  const names = alignments
+    .map((a) => a.name)
+    .sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }),
+    );
   for (const name of names) {
     const opt = document.createElement("option");
     opt.value = name;
@@ -593,11 +580,18 @@ function frame(now: number): void {
     hudElement.textContent = pose.label;
     hudRadius.textContent = formatRadius(pose.radius);
     hudVaElement.textContent = pose.vaLabel;
+    hudElev.textContent =
+      track.elevKnots?.length && Number.isFinite(pose.z)
+        ? `${pose.z.toFixed(3)} m`
+        : "—";
     hudGrade.textContent = formatGradeHud(
       pose.gradePercent,
       pose.gradeFrom,
       pose.gradeTo,
     );
+    const cant = pose.cantMm ?? 0;
+    hudCant.textContent =
+      Math.abs(cant) < 0.05 ? "0 mm" : `${cant.toFixed(0)} mm`;
 
     const near = nearestSwitch(network, train.trackId, train.chainage, 120);
     if (near) {
@@ -614,7 +608,6 @@ function frame(now: number): void {
 resize();
 fit();
 followTrain = true;
-renderSwitchPanel();
 renderTrackLegend();
 renderWarnings();
 populateCpAlignSelect();

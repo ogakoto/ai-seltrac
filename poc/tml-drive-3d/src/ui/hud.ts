@@ -14,7 +14,9 @@ export interface HudEls {
   element: HTMLElement;
   radius: HTMLElement;
   vaElement: HTMLElement;
+  elev: HTMLElement;
   grade: HTMLElement;
+  cant: HTMLElement;
   camera: HTMLElement;
   transfer: HTMLElement;
   switchEl: HTMLElement;
@@ -29,7 +31,9 @@ export function bindHud(): HudEls {
     element: document.querySelector("#hud-element")!,
     radius: document.querySelector("#hud-radius")!,
     vaElement: document.querySelector("#hud-va-element")!,
+    elev: document.querySelector("#hud-elev")!,
     grade: document.querySelector("#hud-grade")!,
+    cant: document.querySelector("#hud-cant")!,
     camera: document.querySelector("#hud-camera")!,
     transfer: document.querySelector("#hud-transfer")!,
     switchEl: document.querySelector("#hud-switch")!,
@@ -102,16 +106,25 @@ export function updateHud(
     els.element.textContent = pose.label;
     els.radius.textContent = formatRadius(pose.radius);
     els.vaElement.textContent = pose.vaLabel;
+    els.elev.textContent =
+      track.elevKnots?.length && Number.isFinite(pose.z)
+        ? `${pose.z.toFixed(3)} m`
+        : "—";
     els.grade.textContent = formatGradeHud(
       pose.gradePercent,
       pose.gradeFrom,
       pose.gradeTo,
     );
+    const cant = pose.cantMm ?? 0;
+    els.cant.textContent =
+      Math.abs(cant) < 0.05 ? "0 mm" : `${cant.toFixed(0)} mm`;
   } else {
     els.element.textContent = "—";
     els.radius.textContent = "—";
     els.vaElement.textContent = "—";
+    els.elev.textContent = "—";
     els.grade.textContent = "—";
+    els.cant.textContent = "—";
   }
 
   els.transfer.textContent = nextTransferHint(network, train);

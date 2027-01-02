@@ -26,40 +26,6 @@ function makeSkyTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function makeGroundTexture(): THREE.CanvasTexture {
-  const size = 256;
-  const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
-  const g = c.getContext("2d")!;
-  g.fillStyle = "#3d4a32";
-  g.fillRect(0, 0, size, size);
-  g.strokeStyle = "rgba(255,255,255,0.06)";
-  g.lineWidth = 1;
-  for (let i = 0; i <= size; i += 32) {
-    g.beginPath();
-    g.moveTo(i, 0);
-    g.lineTo(i, size);
-    g.stroke();
-    g.beginPath();
-    g.moveTo(0, i);
-    g.lineTo(size, i);
-    g.stroke();
-  }
-  // noise speckles
-  for (let i = 0; i < 1200; i++) {
-    const x = Math.random() * size;
-    const y = Math.random() * size;
-    g.fillStyle = Math.random() > 0.5 ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.05)";
-    g.fillRect(x, y, 2, 2);
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(400, 400);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 export function createDriveScene(canvas: HTMLCanvasElement): DriveScene {
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -81,7 +47,7 @@ export function createDriveScene(canvas: HTMLCanvasElement): DriveScene {
   const camera = new THREE.PerspectiveCamera(
     55,
     canvas.clientWidth / Math.max(canvas.clientHeight, 1),
-    0.4,
+    0.15,
     6000,
   );
   camera.position.set(0, 12, 28);
@@ -106,18 +72,7 @@ export function createDriveScene(canvas: HTMLCanvasElement): DriveScene {
   fill.position.set(-60, 40, -40);
   scene.add(fill);
 
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(30000, 30000),
-    new THREE.MeshStandardMaterial({
-      map: makeGroundTexture(),
-      roughness: 0.95,
-      metalness: 0,
-    }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.08;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  // No ground plane — tunnels / below-datum track would clip through it.
 
   // Distant horizon ring (simple “hills”)
   const horizon = new THREE.Mesh(

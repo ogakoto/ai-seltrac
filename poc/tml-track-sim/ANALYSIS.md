@@ -49,7 +49,7 @@ Vertical alignment work will make this explicit.
 Same situation (plan-close, **vertically separated** — not a join):
 
 - Up 104285…104366 ↔ Down 104280…104361 — plan sep ≈ 0.21 m
-- `TMC_TT1` end (~92734) ↔ Down — plan sep ≈ 1.8 m, dH 0° (**VA later**; not a join)
+- `TMC_TT1` end (~92734) ↔ Down — plan sep ≈ 1.8 m, dH 0° (**VA applied** — lower than Down; not a join)
 
 Other tight plan approach (confirm with VA if needed):
 
@@ -150,7 +150,7 @@ Several sit in the **pre-92800 MOS** zone above.
 | Via | What we see | Verdict |
 | --- | --- | --- |
 | `TAW_XOVER_MX1A/B` (~91650) | After reverse + ±R fix → **0°** tip dH | MOS sense + hand; handled by normalizer |
-| `TMC_TT1` end (~92734) | Plan sep ~1.8 m, dH 0° vs Down | **VA later** — not a join |
+| `TMC_TT1` end (~92734) | Plan sep ~1.8 m, dH 0° vs Down | **VA applied** — lower than Down; not a join |
 | `TWW_EMG_SIDING` end | joins `TWW_LOOP_TRACK` after PT→POE trim | Handled |
 
 Tai Wai Depot plain `TMC_*` is **loaded**; `New_TMC_*` is omitted for now.
@@ -162,6 +162,17 @@ PHD / HHS / SPHD / AUS yards remain tip-wired via intermediate roads.
 
 On both mains, sub-mm `PT→PC` and `ST→TS` pairs mark radius / spiral changes at
 the same station. After the heading-preserve fix they reconstruct cleanly.
+
+## Through-continuity tip joins (not switches)
+
+Some tip seams are the **same physical road** under two sheet names (not a
+turnout). Examples: `TMC_Permanent_Way_Siding_1` → `TMC_TT1`, 
+`TMC_Stabling_Track_2` → `TMC_TT2`.
+
+- Listed in `THROUGH_CONTINUITY_PAIRS` (`trackNetwork.ts`)
+- Extra tip trim collapses duplicate PC→PT overlap onto one `PC≡PC` seam
+- Wired as **unconditional** transfers both ways — **no `SwitchDef`**
+- Distinct from scissors / pocket tips, which stay switch-gated
 
 ## Virtual-tangent tip stubs (ignored for switch placement)
 
@@ -186,7 +197,7 @@ Examples trimmed: `TLT_XOVER_MX13*`, `MEF_XOVER_MX5*`, `TWW_XOVER_MX9*` /
 `MX10*`, `YUL_XOVER_TX22*`, `TIS_Pocket_Track*`, `NAC_XOVER_MX3*`,
 `SIH_XOVER_TX31*`, `TUM_XOVER_TX32*`, `CIO_POCKET_*`, `TWW_LOOP_TRACK`, …
 
-Still **not** a join (plan proximity only): `TMC_TT1` end (~1.8 m / vertical).
+Still **not** a join (plan proximity only): `TMC_TT1` end (~1.8 m plan / ~10 m below Down).
 `TWW_EMG_SIDING` end joins **`TWW_LOOP_TRACK`** after trimming loop-overlap `PT→POE`.
 
 ## Expanded package (non–Tai Wai Depot)
@@ -230,17 +241,19 @@ Script: `npx tsx scripts/study_tmc_tt_xover3.mjs`
 | On TT2 | **~0–52.5 m** fully coincident (virtual tangent) |
 | Leave | Gradual; by `PC@104` already ~3 m off TT2; end ~4.3 m from TT2 |
 
-**Applied (option A):** sheet tip XY (normalized `POB`, sheet `POE`) moved to
-`TMC_TT2` `PC@92238.201` — **chainage unchanged**. Start now seats on that PC
-(0 cm / 0°); switch `tmc_tt_xover_3_start` → `TT2@92238.20:PC`.  
-`POB→PC` chord ≈60 m vs Δch 104 m (ratio ~0.58) — accepted XY-only tradeoff.
-Durable via `sheetCorrections` `TIP_XY_MOVES`.
+**Applied:** sheet tip XY (normalized `POB`, sheet `POE`) → `TMC_TT2`
+`PC@92238.201`, and **POE chainage corrected** to `PT + plan chord`
+(~95.26 m; was 139.22). Sheet `PT→POE` Δch had been ~44 m longer than the
+chord, so reconstruction integrated a 104 m straight then snapped to `PC`
+(**~44 m residual / visible kink**). After fix: `POB→PC` chord≈Δch, residual
+~0; switch `tmc_tt_xover_3_start` → `TT2@92238.20:PC`. Durable via
+`sheetCorrections` `TIP_XY_MOVES` (`toChainage`).
 
 ### Accepted (not defects)
 
 | Item | Tip | Notes |
 | --- | --- | --- |
-| `TMC_TT1` end | `POE` | Lower than main — **VA later**; do not wire |
+| `TMC_TT1` end | `POE` | Lower than main (VA); do not wire |
 | `CIO_POCKET_TRACK` start | `POB` | Real free tip |
 | `TIS_Pocket_Track` end | `POE` | Real free tip |
 | `SPHD_E05-TP` end | `PT` | **Trap point** for protection — not a running join to `SPHD_E05` (sep~0.36 m, dH~3.4°) |
@@ -401,12 +414,16 @@ Angled inventory after fillets (`list_tangent_kinks.mjs`):
 Older TMC non-tangent dump (`.local/tmc_nontangent_joins.md`) predates BV8
 fillets; prefer `angled_tangent_joins.md` for current state.
 
-## Vertical alignment (mains)
+## Vertical alignment
 
 Private sheet: `src/data/tml_vertical_alignment.csv` (PVC/PVI/PVT + EQN;
-**TML_Up** / **TML_Down** only — yards have no VA yet). Same proprietary
-rules as the horizontal CSV; excluded from public builds (`src/data/*.csv`,
-`VITE_TML_DATA=stub`).
+**TML_Up** / **TML_Down** + **TMC_TT1** / **TMC_TT2** +
+**CIO_POCKET_TRACK** + full **HHS_*** + **EWL_KAT_*** /
+**EWL_HUH_XOVER_*** + **AUS_POCKET_TRACK** / **TWW_LOOP_TRACK** /
+**TWW_EMG_SIDING**). Same proprietary rules as the horizontal CSV;
+excluded from public builds (`src/data/*.csv`, `VITE_TML_DATA=stub`).
+MOS-reversed vias (`CIO_POCKET_TRACK`, …) have VA remapped to prepared HA
+sense (`alignVerticalToHorizontalSense`).
 
 ```
 npx tsx scripts/validate_vertical_alignment.mjs
@@ -421,18 +438,125 @@ lookup: alignment / prefix / chainage / original). Helpers:
 | Severity | Count | Notes |
 | --- | ---: | --- |
 | **fail** | **0** | Hard conflicts cleared |
-| warn | 49 | See breakdown |
-| info | 27 | spans, EQN match, near-parallel flats, residuals |
+| warn | 51 | See breakdown |
+| info | 41 | spans, EQN match, near-parallel flats, residuals (+ TT1/TT2) |
 
-Warn breakdown: `straight_grade_vs_elev` ×38 (mostly millipercent /
-rounding on long straights); `orphan_pvi` ×4 (uncurved grade breaks —
-accepted); `mid_curve_eqn` ×3 (EQN between PVI and PVT — keep one curve);
-`L_vs_R_A` ×2 (Da); `grade_jump_between_curves` ×1; `pvi_tangent_conflict`
-×1 (Da ~97905 — still open).
+Warn breakdown: `straight_grade_vs_elev` ×40 (mostly millipercent /
+rounding on long straights; +2 millipercent on TT1/TT2); `orphan_pvi` ×4
+(uncurved grade breaks — accepted); `mid_curve_eqn` ×3 (EQN between PVI
+and PVT — keep one curve); `L_vs_R_A` ×2 (Da); `grade_jump_between_curves`
+×1; `pvi_tangent_conflict` ×1 (Da ~97905 — still open).
 
-**Join / structure:** VA continuous spans match HA 100% on both mains; all
-VA geom stations in HA domain; grades are percent; Up/Down EQN match after
-HA `TML_Down` last `EQNBK` prefix **U11 → D11**.
+**Join / structure:** VA continuous spans match HA 100% on Up/Down and
+TT1/TT2; all VA geom stations in HA domain; grades are percent; Up/Down
+EQN match after HA `TML_Down` last `EQNBK` prefix **U11 → D11**. TT1/TT2
+have no EQN (single continuous stationing). Each TT: 5 PVC→PVI→PVT
+curves, residuals sub-cm on PVI elev / limb asymmetry.
+
+### TMC TT1 / TT2 VA
+
+Sheet rows appended from `TML_Vertical_Alignment.csv` (TT1/TT2 only).
+Accepted as-is (`fail=0`); two `straight_grade_vs_elev` millipercent warns
+only. Network stamps elev on remaining TT1/TT2; **truncated heads** (TT1
+POB→PC ~74 m on `TMC_Permanent_Way_Siding_1`, TT2 POB→PC ~36 m on
+`TMC_Stabling_Track_2`) are painted onto those hosts from the full-sheet
+donor VA (`applyVerticalElevation` through-trim paint). Other vias
+(`TMC_TT_XOVER_3`, …) still inherit tip levels. TT1 POE vs nearest Down:
+plan sep ~1.85 m, Δz ≈ **−10 m** — still **not** a join.
+
+### CIO_POCKET_TRACK VA
+
+Sheet VA (POB@0…POE@462.87, one VC R=2000) stored in sheet sense; remapped
+onto MOS-reversed HA (`fail=0`, no walk warns). Covers net span after end
+stub trim onto Down; free POB tip keeps elev.
+
+### HHS yard VA
+
+Launching / Retreival / Emg / Cleaning / Inspection + Stabling 1–11 applied
+(`fail=0`). Sheet fixes: `HHS_Emg_Launching_Track` POE 139.863→**139.862**
+(match HA PT, 1 mm); `HHS_Stabling_Siding_3` PVI 58.17→**68.17** (symmetric
+limbs with R=−1923.219 family — was 2.5/22.5 m). Flat sidings 1/2/4/5/8/10/11
+are constant 3.65 m. Retreival POE elev/grade nudged to Down tip
+(join continuity).
+
+### EWL KAT / HUH VA
+
+`EWL_KAT_SIDING`, `EWL_KAT_XOVER`, `EWL_HUH_XOVER_A/B` applied (`fail=0`).
+Fixes: KAT siding POB clipped to HA PC@98189.91 (sheet VA head before HA /
+Up join — elev from −0.56% grade); KAT xover POE→HA PT, PVC 89.961→**86.961**
+(restore L=|R|A/100 limbs); HUH A/B elev/grade snapped to main tips
+(join continuity). Check all joints:
+`npx tsx scripts/validate_join_elev.mjs` (transfers + through seams +
+unwired plan-close tips; Up↔Down stack excluded).
+
+### AUS / TWW VA
+
+`AUS_POCKET_TRACK` (flat +0.3%), `TWW_LOOP_TRACK` (6 VCs), `TWW_EMG_SIDING`
+(2 VCs) applied (`fail=0`). LOOP sheet PVI **405→415** (was before PVC;
+midpoint of PVC/PVT). Two millipercent `straight_grade_vs_elev` warns on
+LOOP only. Join elev still clean after apply.
+
+### PHD pocket / W1 / KSR MX18A / TIS pocket VA
+
+`PHD_POCKET_TRACK` (2 VCs), `PHD_W1` (3 VCs), `KSR_XOVER_MX18A` (2 VCs),
+`TIS_Pocket_Track` (1 VC) applied as-is (`fail=0`). Pocket/W1/MX18A VA spans
+match HA PC→PT/POE; TIS VA starts at HA `PC@0` (POB@−380 stub uncovered —
+host paint / tip inherit as elsewhere).
+
+`PHD_W2` (1 VC, R=−10000) applied as-is (`fail=0`); VA POB/POE match HA
+PC→PT span.
+
+`PHD_SZ` sheet only listed POE (14.713 / 0.681%). Reconstructed constant-grade
+POB at HA `PC@2719.3362` (elev **13.265**) — matches `PHD_W1` tip join; free
+POE buffer end.
+
+`PHD_W5` sheet PVI-only (2 VCs): rebuilt PVC/PVT with \(L=|R|A/100\) —
+PVI@965.361 R=1000 (−0.765→−1.4%), PVI@1165.739 R=−2000 (−1.4→0%); POB/POE
+from HA PC→PT. Mid-tangent elev implies ~−1.395% vs sheet −1.4% (~mm).
+
+`PHD_W4` / `PHD_W3` same sag family (R=−2000, −1.4→0%): PVI@1165.975 /
+1166.215 → L=28 PVC/PVT; flat 12.3 after PVT to HA PT. `PHD_EW1` POE-only
+(12.58 / −1.4%) → constant-grade POB at HA PC (matches W5 tip ~mm).
+
+`PHD_W8` / `W7` / `W6` / `W4` / `W3` / `W10` / `W9`: cascade from host tip elev
+(keep PVI R+elev; \(g_1=(z_{\mathrm{PVI}}-z_{\mathrm{tip}})/\Delta ch\); rebuild
+PVC/PVT). Order M2→W8/W10→W6/W7/W9; W5→W3/W4. Tip Δz→0; grades ≈−1.39% /
+≈−0.77%. `PHD_W5` + `COMB_PHD_M2` unchanged.
+
+### SPHD_E05 VA
+
+`SPHD_E05` sheet VA (5 VCs) with HA EQN **1100.461→E 1100**. POE elev/grade
+snapped to **Down** tip (14.899 / 0.6426%; was 14.932 / 0.6643). `SPHD_E05-TP`
+excluded from join-elev unwired-close (trap, not a running join).
+
+### SPHD E03–E11 + E05-TP VA
+
+Sheet POB/POE ~**5 m** beyond HA PC/PT — clipped to HA tips. Single-VC sags
+(R=−2780 or −2000, −0.9→0%); where tip Δz vs host >20 mm, cascade
+\(g_1\) from host tip elev (PVI R+elev held), else sheet grades. `E05-TP`
+constant 0.643%.
+
+### A16_S1 / A16_S2 VA
+
+`A16_S1` MOS-reversed (sheet POB ↔ Down tip). User sheet: POB elev **22.547**
+@ −0.503%, PVI@196.246 R=−5000; S2 sheet as-is (Up tip match). S1 HA POB@−92
+stub / end stub onto Down as network trims.
+
+### SPHD W11 / W12 / M02 → COMB VA
+
+Sheet VA under `SPHD_W11` / `SPHD_W12` / `SPHD_M02` (3 VCs each). Live HA is
+`COMB_PHD_*`: `aliasSphdVerticalToCombined` renames and clips W11/W12 heads to
+post-throat starts (west approach elev lives on `COMB_PHD_M2`); POE extended
+flat 12.3 across old PHD tails. **M02 sheet grades** were 100× small
+(−0.0142…) and third-PVC sign flipped — stored as −1.417 / −1.436 / −0.780 to
+match W11/W12 elev limbs.
+
+### TIS TX26A VA
+
+`TIS_Pocket_Track_TX26A` orphan-PVI grade break (POB→PVI flat → PVI→POE
+−0.3103%, no R) applied (`fail=0`, orphan_pvi warn). POB grade blank→**0**
+so back tangent does not inherit ahead grade. VA ends at HA `PT@174.20`
+(POE stub ~2 m uncovered).
 
 ### Walk fixes applied (source-confirmed)
 
@@ -458,6 +582,49 @@ sheet-grade line (through PVC/PVT). Intersection chainage ignored for tiny
 `elevKnots` for hydrate (`loadLive` + `prebuild_network`). Drive-3d track
 ribbons and train follow elev/pitch; 2D plan view stays plan-only. Grade
 physics (speed on slope) not wired yet.
+
+## Cant (HA sheet)
+
+HA CSV column **Cant** (after Radius): applied cant **mm**, unsigned (hand in
+signed **R**). Filled mainly on **SC** (full applied cant); sparse **CC**/**PC**;
+**TS/CS/ST** blank. Gauge for roll: **1.435 m** (same as `trackView` rails).
+
+**TML rule:** raise **outer** rail; **inner** = low-rail datum (= VA `z` when
+wired). Goal: reconstructed cant along chainage is **smooth** (no sudden step).
+
+### Transition rules (locked)
+
+| Geometry | Cant |
+| --- | --- |
+| `TS→SC` | 0 → C |
+| Arc | constant C |
+| Compound mid `CS→SC` (no tangent / no SS) | C₁ → C₂ (hold if equal) |
+| `CS→ST` | C → 0 |
+| `SS` (reverse) | κ = 0 and cant = 0 at join |
+| `CC` same cant both sides | hold — normal |
+
+### Smoothness walk
+
+Report: `.local/cant_spiral_exceptions.md`.
+
+| Check | Result |
+| --- | --- |
+| SS (18) | OK — zero at SS |
+| CC (11) | OK — ΔC = 0 at CC |
+| Abrupt HARD | **0** after PHD_W1 drawing notes |
+| Info | `TML_Up` S3 `SC(35)→PT→PC(35)` — no exit spiral but same cant |
+
+**PHD_W1 drawing notes (source-confirmed):**
+
+1. **CS 238.5925 → SC 253.5925:** constant **25 mm** (hold on mid spiral).
+2. **CC 2619.698** (sheet R **+1600**): cant **20 mm**, linear to **0** at
+   **PT 2631.8185** (documented short run-out). Drawing “−1600” = hand wording;
+   keep CSV R sign for κ.
+
+**In sim:** parse `cantMm` → `cantProfile` / `cantKnots` → `pose.cantMm` /
+`roll`; drive-3d banks train/rails (outer up, centreline `z+cant/2`); HUD cant
+mm. PHD_W1 hold/run-out encoded in `cantProfile.ts`. Validate:
+`npx tsx scripts/validate_cant.mjs` → `.local/cant_validation.md`.
 
 ## Separated package scope
 

@@ -15,6 +15,11 @@ export function updateDriveCamera(
 ) {
   const lerp = snap ? 1 : 0.14;
 
+  // Cab sits just ahead of the glass; lerp lag / pitch can put the camera
+  // inside the windshield and fill the view with translucent blue.
+  const windshield = train.getObjectByName("windshield");
+  if (windshield) windshield.visible = mode !== "cab";
+
   if (mode === "cab") {
     const anchor = train.getObjectByName("cabAnchor");
     if (anchor) {

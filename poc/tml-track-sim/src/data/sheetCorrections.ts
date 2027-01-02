@@ -36,8 +36,9 @@ const RADIUS_SIGN_FIXES: Array<{
 ];
 
 /**
- * Move a control's plan XY only (chainage unchanged). Applied on sheet rows
- * before sense-normalize — e.g. pull a tip onto a host control.
+ * Move a control's plan XY (and optionally chainage). Applied on sheet rows
+ * before sense-normalize — e.g. pull a tip onto a host control and fix Δch
+ * when the sheet station disagrees with the plan chord.
  */
 const TIP_XY_MOVES: Array<{
   name: string;
@@ -45,16 +46,21 @@ const TIP_XY_MOVES: Array<{
   type: string;
   northing: number;
   easting: number;
+  /** If set, also rewrite sheet chainage (keeps tip match atomic with XY). */
+  toChainage?: number;
   note: string;
 }> = [
   {
-    // Sheet POE becomes normalized POB (TT2 tip). XY-only → TT2 PC@92238.201.
+    // Sheet POE → normalized POB on TMC_TT2 PC@92238.201.
+    // Sheet PT→POE Δch was 104.237 m vs plan chord ≈60.274 m → ~44 m
+    // reconstruct overshoot on POB→PC; set POE ch = PT + chord.
     name: "TMC_TT_XOVER_3",
     chainage: 139.2236225,
     type: "POE",
     northing: 825411.9763,
     easting: 835866.4682,
-    note: "POB/POE tip XY → TMC_TT2 PC@92238.201 (chainage unchanged)",
+    toChainage: 95.26080218817086,
+    note: "tip XY → TT2 PC@92238.201; POE ch→PT+chord (fix 44 m overshoot)",
   },
 ];
 
@@ -340,10 +346,21 @@ export function applySheetCorrections(
           if (p.type !== f.type) continue;
           if (Math.abs(p.chainage - f.chainage) > CH_TOL) continue;
           touched = true;
+          const chNote =
+            f.toChainage != null
+              ? ` ch ${p.chainage.toFixed(2)}→${f.toChainage.toFixed(2)}`
+              : "";
           notes.push(
-            `${aln.name}: ${p.type}@${p.chainage.toFixed(2)} XY → N=${f.northing} E=${f.easting} (${f.note})`,
+            `${aln.name}: ${p.type}@${p.chainage.toFixed(2)} XY → N=${f.northing} E=${f.easting}${chNote} (${f.note})`,
           );
-          return { ...p, northing: f.northing, easting: f.easting };
+          return {
+            ...p,
+            northing: f.northing,
+            easting: f.easting,
+            ...(f.toChainage != null
+              ? { chainage: f.toChainage, rawChainage: f.toChainage }
+              : {}),
+          };
         }
         return p;
       };

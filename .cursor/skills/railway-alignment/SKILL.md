@@ -3,10 +3,11 @@ name: railway-alignment
 description: >-
   Reconstruct, validate, and correct railway horizontal and vertical alignments
   from sheet control points (POB/PC/PT/PI/POE, PVC/PVI/PVT, spirals, EQN), tip
-  joins, turnouts (BV8/1:n), yard/depot networks, and 3D elev wiring. Use when
-  working on track / vertical alignment CSVs, tml-track-sim, tml-drive-3d,
-  non-tangent joins, PI fillets, switches, VA grade/elev conflicts, SPHD/PHD
-  combines, or Tai Wai / TMC / PHD / HHS yard geometry.
+  joins, turnouts (BV8/1:n), yard/depot networks, cant/superelevation, and 3D
+  elev/roll wiring. Use when working on track / vertical alignment CSVs,
+  tml-track-sim, tml-drive-3d, non-tangent joins, PI fillets, switches, VA
+  grade/elev conflicts, cant smoothness, SPHD/PHD combines, or Tai Wai / TMC /
+  PHD / HHS yard geometry.
 ---
 
 # Railway alignment worker
@@ -74,6 +75,34 @@ break** (accept unless user says otherwise).
 toe ~tangent to through → `PC`→`PT` → straight at frog angle. Same θ often means
 **1:n** frog: \(θ = \arctan(1/n)\) (e.g. **1:8 → ~7.15°**).
 
+### Cant (HA sheet)
+
+HA CSV **Cant** column (after Radius): applied cant in **mm**, **unsigned**
+(curve hand stays in signed R / κ). Sheet usually labels full cant on **SC**
+(and sometimes **CC**); **TS/CS/ST** blank. Gauge **G = 1.435 m**.
+
+**TML application:** raise the **outer** rail; **inner** rail is the low-rail
+datum (VA elev = inner when both are wired). Roll
+\(\phi = \mathrm{atan}(c_{\mathrm{m}}/G)\), bank into curve with \(\mathrm{sign}(\kappa)\).
+Centreline sits at inner \(z + c/2\). Roll does **not** flip with travel sense.
+
+**Smoothness (locked — no sudden ΔC):**
+
+| Geometry | Cant along element |
+| --- | --- |
+| `TS→SC` | linear 0 → C |
+| Circular arc | constant C |
+| Compound mid `CS→SC` (same-hand, no tangent / no SS) | linear C₁ → C₂ (hold if equal) |
+| `CS→ST` | linear C → 0 |
+| `SS` (typically reverse) | κ = 0 **and** cant = 0 at SS |
+| `CC` with same cant both sides | hold — **normal**, no extra transition |
+| Documented short run-out (e.g. CC→PT note) | linear C → 0 on that station interval |
+| Undocumented ΔC with no spiral / run-out | **abrupt** — walk with user |
+
+Do not invent fake ramp lengths. Walk report: `.local/cant_spiral_exceptions.md`.
+**PHD_W1** drawing notes: hold 25 mm on CS@238.59–SC@253.59; CC@2619.70 C=20 →
+PT@2631.82 C=0 run-out (sheet R +1600; drawing “−1600” = hand wording).
+
 ## Turnouts (BV8 / 1:n)
 
 - **BV8** ≈ British **1:8** product family (flat-bottom vertical), not “both roads
@@ -123,7 +152,8 @@ When tip sits on host in plan but heading differs:
 ## Vertical alignment workflow
 
 ```
-parse VA CSV (+ EQN) → validate vs HA continuous span/EQN
+parse VA CSV (+ EQN) → remap if HA was MOS-reversed
+    → validate vs HA continuous span/EQN
     → walk fails with user (sheet lookup: prefix + chainage + original)
     → correct CSV / HA typo → re-validate → apply elev to network → 3D
 ```
@@ -164,14 +194,30 @@ PVI on grade lines (not ill-conditioned intersection when \(A\) tiny),
 - Live: `loadLive` imports both CSVs; prebuild writes `elevKnots` into  
   `.local/tml_network.json`.
 - `Pose.z` / `pitch`; drive-3d ribbons + train use elev. 2D plan stays plan-only.
+- Through-trim: if a VA donor loses a tip stub onto a
+  `THROUGH_CONTINUITY_PAIRS` host, paint that truncated VA onto the host
+  along the coincident corridor (pass sheet alignments into
+  `applyVerticalElevationToNetwork`).
 - Public/stub: no VA CSV in bundle.
+
+### Cant workflow (when implementing / validating)
+
+```
+parse HA Cant (mm) → build cant profile from spirals/arcs (rules above)
+    → named holds/run-outs (drawing notes) → validate abrupt ΔC
+    → pose.cantMm / roll → 3D bank (outer up) + HUD
+```
+
+Walk: refresh `.local/cant_spiral_exceptions.md`. Code: `cantMm` on controls,
+`cantProfile` / `cantKnots` hydrate, drive-3d roll + HUD; validate via
+`scripts/validate_cant.mjs`.
 
 ## Workflow (this repo / similar POCs)
 
 ```
 parse HA CSV → omit legacy → sheetCorrections → sense-normalize → combines
     → build network → apply VA elev → inventory tips → UI / 3D check
-    → iterate corrections
+    → iterate corrections (+ cant smoothness when touching roll)
 ```
 
 ### Typical agent loop
@@ -199,9 +245,10 @@ sources. Validate first (stub ≠ overlay). Shared throats: trim branches, keep 
 
 | Path | Role |
 | --- | --- |
-| `src/data/tml_alignment.csv` | Horizontal sheet |
+| `src/data/tml_alignment.csv` | Horizontal sheet (**Cant** mm on SC/CC) |
 | `src/data/tml_vertical_alignment.csv` | Vertical sheet (mains) |
 | `src/data/parseAlignmentCsv.ts` | HA parse + EQN + omit + corrections |
+| `.local/cant_spiral_exceptions.md` | Cant smoothness walk (abrupt ΔC) |
 | `src/data/parseVerticalAlignmentCsv.ts` | VA parse + EQN |
 | `src/data/applyVerticalElevation.ts` | Profiles → network `z` / knots |
 | `src/data/omitLegacyAlignments.ts` | Exact + prefix omits |

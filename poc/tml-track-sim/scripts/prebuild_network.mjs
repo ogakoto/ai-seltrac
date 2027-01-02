@@ -10,6 +10,7 @@ import {
   applyVerticalElevationToNetwork,
   profilesFromVerticalCsv,
 } from "../src/data/applyVerticalElevation.ts";
+import { applyCantToNetwork } from "../src/data/applyCant.ts";
 import { buildTrackNetwork } from "../src/network/trackNetwork.ts";
 import { serializeTrackNetwork } from "../src/network/serializeNetwork.ts";
 
@@ -36,8 +37,13 @@ const prepared = prepareTmlAlignments(csv);
 let network = buildTrackNetwork(prepared.alignments, SAMPLE_STEP);
 network = applyVerticalElevationToNetwork(
   network,
-  profilesFromVerticalCsv(vaCsv),
+  profilesFromVerticalCsv(vaCsv, {
+    haAlignments: prepared.alignments,
+    reversedNames: prepared.reversed,
+  }),
+  prepared.alignments,
 );
+network = applyCantToNetwork(network, prepared.alignments);
 const payload = serializeTrackNetwork(network, SAMPLE_STEP);
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, JSON.stringify(payload));

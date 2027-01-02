@@ -1,29 +1,44 @@
 import type { TrackNetwork } from "@tml/network/trackNetwork";
+import { GAUGE_M } from "@tml/geometry/cantProfile";
 import * as THREE from "three";
 import { FAMILY_COLOR, familyOf, xyToWorld } from "./world";
 
 const SAMPLE_STEP_M = 4;
+const RAIL_HALF = GAUGE_M / 2;
+
+type SamplePt = {
+  x: number;
+  y: number;
+  z?: number;
+  kappa?: number;
+  cantMm?: number;
+  roll?: number;
+  heading?: number;
+};
 
 function downsampleSamples(
-  samples: Array<{ x: number; y: number; z?: number }>,
+  samples: SamplePt[],
   stepM: number,
-): THREE.Vector3[] {
+): SamplePt[] {
   if (samples.length < 2) return [];
-  const elev = (p: { z?: number }) => (p.z ?? 0) + 0.02;
-  const out: THREE.Vector3[] = [
-    xyToWorld(samples[0].x, samples[0].y, elev(samples[0])),
-  ];
+  const out: SamplePt[] = [samples[0]];
   let acc = 0;
   for (let i = 1; i < samples.length; i++) {
     const a = samples[i - 1];
     const b = samples[i];
     acc += Math.hypot(b.x - a.x, b.y - a.y);
     if (acc >= stepM || i === samples.length - 1) {
-      out.push(xyToWorld(b.x, b.y, elev(b)));
+      out.push(b);
       acc = 0;
     }
   }
   return out;
+}
+
+function centerWorld(p: SamplePt): THREE.Vector3 {
+  const cantM = (p.cantMm ?? 0) / 1000;
+  const inner = p.z ?? 0;
+  return xyToWorld(p.x, p.y, inner + cantM * 0.5);
 }
 
 function ribbonGeometry(
@@ -81,7 +96,8 @@ export function buildTrackMeshes(network: TrackNetwork): THREE.Group {
   for (const id of network.trackOrder) {
     const track = network.tracks[id];
     if (!track) continue;
-    const pts = downsampleSamples(track.samples, SAMPLE_STEP_M);
+    const samples = downsampleSamples(track.samples, SAMPLE_STEP_M);
+    const pts = samples.map(centerWorld);
     // Ballast bed + colored center strip
     const ballast = ribbonGeometry(pts, 1.55);
     if (ballast) {
@@ -106,20 +122,29 @@ export function buildTrackMeshes(network: TrackNetwork): THREE.Group {
     mesh.receiveShadow = true;
     group.add(mesh);
 
-    // Thin dual rail lines (lighter than tubes for full network)
+    // Dual rails: outer up (κ>0 left-hand → right rail high)
     const left: number[] = [];
     const right: number[] = [];
-    for (let i = 0; i < pts.length; i++) {
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i];
       const p = pts[i];
       const prev = pts[Math.max(0, i - 1)];
       const next = pts[Math.min(pts.length - 1, i + 1)];
       const tx = next.x - prev.x;
       const tz = next.z - prev.z;
       const len = Math.hypot(tx, tz) || 1;
-      const nx = (-tz / len) * 0.72;
-      const nz = (tx / len) * 0.72;
-      left.push(p.x + nx, p.y + 0.05, p.z + nz);
-      right.push(p.x - nx, p.y + 0.05, p.z - nz);
+      const nx = (-tz / len) * RAIL_HALF;
+      const nz = (tx / len) * RAIL_HALF;
+      const cantM = (s.cantMm ?? 0) / 1000;
+      const inner = s.z ?? 0;
+      // Prefer stamped roll (keeps hand through spiral κ→0); +roll → right outer
+      const roll = s.roll ?? 0;
+      const rightOuter = roll > 1e-8;
+      const leftOuter = roll < -1e-8;
+      const leftY = inner + (leftOuter ? cantM : 0) + 0.05;
+      const rightY = inner + (rightOuter ? cantM : 0) + 0.05;
+      left.push(p.x + nx, leftY, p.z + nz);
+      right.push(p.x - nx, rightY, p.z - nz);
     }
     const railMat = new THREE.LineBasicMaterial({ color: 0xc0c6d0 });
     for (const arr of [left, right]) {
@@ -150,7 +175,9 @@ export function buildSwitchMarkers(network: TrackNetwork): {
     });
     const mesh = new THREE.Mesh(geo, mat);
     const host = network.tracks[sw.trackId];
-    const elev = host ? (host.poseAt(sw.chainage).z ?? 0) : 0;
+    const pose = host?.poseAt(sw.chainage);
+    const elev =
+      (pose?.z ?? 0) + ((pose?.cantMm ?? 0) / 1000) * 0.5;
     mesh.position.copy(xyToWorld(sw.x, sw.y, elev));
     mesh.userData.switchId = sw.id;
     mesh.name = sw.id;

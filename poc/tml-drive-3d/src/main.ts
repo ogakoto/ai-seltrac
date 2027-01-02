@@ -150,16 +150,10 @@ const preferredSpawns = [
   "PHD_W1",
   "HHS_Launching_Track",
 ];
-for (const id of preferredSpawns) {
-  if (network.tracks[id]) {
-    const opt = document.createElement("option");
-    opt.value = id;
-    opt.textContent = id;
-    spawnSelect.appendChild(opt);
-  }
-}
-for (const id of network.trackOrder) {
-  if (preferredSpawns.includes(id)) continue;
+const sortedTrackIds = [...network.trackOrder].sort((a, b) =>
+  a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }),
+);
+for (const id of sortedTrackIds) {
   const opt = document.createElement("option");
   opt.value = id;
   opt.textContent = id;
@@ -167,10 +161,9 @@ for (const id of network.trackOrder) {
 }
 
 const defaultSpawn =
-  spawnSelect.value ||
-  network.tracks.TML_Down?.name ||
-  network.tracks.DEMO_Down?.name ||
-  network.trackOrder[0];
+  preferredSpawns.find((id) => network.tracks[id]) ||
+  sortedTrackIds[0];
+if (defaultSpawn) spawnSelect.value = defaultSpawn;
 let train: TrainState = createTrain(network, defaultSpawn);
 let cameraMode: CameraMode = "chase";
 let focusedSwitchId: string | null = null;
